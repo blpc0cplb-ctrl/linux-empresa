@@ -1,0 +1,19 @@
+
+# Sitio generado por MkDocs
+site/
+
+# Entornos virtuales de Python
+.venv/
+venv/
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+
+# Variables de entorno y datos sensibles
+.env
+.env.*
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db

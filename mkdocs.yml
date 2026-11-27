@@ -1,0 +1,41 @@
+site_name: Linux
+site_description: Guía práctica de uso, administración y seguridad de Linux en entornos profesionales
+site_author: Alberto Ruiz Galera y Blanca Pacheco Cabrera
+
+theme:
+  name: material
+  language: es
+  features:
+    - content.code.copy
+    - content.code.annotate
+
+nav:
+  - Inicio: index.md
+  - Introducción a Linux: introduccion.md
+  - Laboratorio de Markdown: pruebas_markdown.md
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - attr_list
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - footnotes
+  - pymdownx.mark
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - tables
+  
+
