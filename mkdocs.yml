@@ -42,6 +42,11 @@ nav:
       - Principales distribuciones: introduccion/distribuciones.md
       - Windows, GUI y terminal: introduccion/windows-linux.md
       - Sistema de archivos: introduccion/sistema-archivos.md
+  - Primeros pasos:
+      - primeros-pasos/index.md
+      - Instalación y requisitos: primeros-pasos/instalacion.md
+      - Primeros pasos con la terminal: primeros-pasos/terminal.md
+      - Gestión de archivos y directorios: primeros-pasos/archivos-directorios.md  
   - Recursos:
       - Glosario y referencias: recursos/glosario-referencias.md
       - Laboratorio de Markdown: pruebas_markdown.md
