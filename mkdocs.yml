@@ -5,17 +5,58 @@ site_author: Alberto Ruiz Galera y Blanca Pacheco Cabrera
 theme:
   name: material
   language: es
+  # logo: imagenes/logo-linux-empresa.png
+  favicon: imagenes/favicon.png
+  palette:
+    - scheme: default
+      primary: blue grey
+      accent: cyan
+      toggle:
+        icon: material/weather-night
+        name: Cambiar a modo oscuro
+    - scheme: slate
+      primary: blue grey
+      accent: cyan
+      toggle:
+        icon: material/weather-sunny
+        name: Cambiar a modo claro
   features:
+    - navigation.tabs
+    - navigation.indexes
+    - navigation.footer
+    - navigation.top
+    - toc.follow
+    - search.suggest
+    - search.highlight
     - content.code.copy
     - content.code.annotate
+    - content.tabs.link
+  plugins:
+  - search:
+      lang: es
 
 nav:
   - Inicio: index.md
-  - Introducción a Linux: introduccion.md
-  - Laboratorio de Markdown: pruebas_markdown.md
+  - Conocer Linux:
+      - introduccion/index.md
+      - Principales distribuciones: introduccion/distribuciones.md
+      - Windows, GUI y terminal: introduccion/windows-linux.md
+      - Sistema de archivos: introduccion/sistema-archivos.md
+  - Recursos:
+      - Glosario y referencias: recursos/glosario-referencias.md
+      - Laboratorio de Markdown: pruebas_markdown.md
+
 
 markdown_extensions:
+  - abbr
   - admonition
+  - attr_list
+  - md_in_html
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+      title: En esta página
   - pymdownx.details
   - pymdownx.superfences:
       custom_fences:
@@ -24,18 +65,20 @@ markdown_extensions:
           format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.tabbed:
       alternate_style: true
-  - attr_list
   - pymdownx.emoji:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - pymdownx.tasklist:
       custom_checkbox: true
-  - footnotes
   - pymdownx.mark
+  - pymdownx.keys
+  - pymdownx.inlinehilite
   - pymdownx.highlight:
       anchor_linenums: true
       line_spans: __span
       pygments_lang_class: true
-  - tables
-  
-
+  - pymdownx.snippets:
+      auto_append:
+        - docs/includes/abreviaturas.md
+exclude_docs: |
+  includes/
