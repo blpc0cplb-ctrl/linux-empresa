@@ -34,7 +34,6 @@ theme:
   plugins:
   - search:
       lang: es
-
 nav:
   - Inicio: index.md
   - Conocer Linux:
@@ -42,7 +41,6 @@ nav:
       - Principales distribuciones: introduccion/distribuciones.md
       - Windows, GUI y terminal: introduccion/windows-linux.md
       - Sistema de archivos: introduccion/sistema-archivos.md
-
   - Primeros pasos:
       - primeros-pasos/index.md
       - Instalación de Debian:
@@ -50,14 +48,16 @@ nav:
           - Preparación de VirtualBox: primeros-pasos/instalacion/virtualbox.md
           - Instalación paso a paso: primeros-pasos/instalacion/debian.md
           - Comprobaciones y puesta a punto: primeros-pasos/instalacion/comprobaciones.md
-      - Primeros pasos con la terminal: primeros-pasos/terminal.md
+      - Primeros pasos con la terminal:
+          - primeros-pasos/terminal/index.md
+          - Fundamentos y primeros comandos: primeros-pasos/terminal/fundamentos.md
+          - Explorar archivos y directorios: primeros-pasos/terminal/exploracion.md
+          - Navegar entre directorios: primeros-pasos/terminal/navegacion.md
+          - Ayuda e historial: primeros-pasos/terminal/ayuda-historial.md
       - Gestión de archivos y directorios: primeros-pasos/archivos-directorios.md
-
   - Recursos:
       - Glosario y referencias: recursos/glosario-referencias.md
       - Laboratorio de Markdown: pruebas_markdown.md
-
-
 markdown_extensions:
   - abbr
   - admonition
