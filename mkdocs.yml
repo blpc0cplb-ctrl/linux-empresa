@@ -34,7 +34,6 @@ theme:
   plugins:
   - search:
       lang: es
-
 nav:
   - Inicio: index.md
   - Conocer Linux:
@@ -45,13 +44,16 @@ nav:
   - Primeros pasos:
       - primeros-pasos/index.md
       - Instalación y requisitos: primeros-pasos/instalacion.md
-      - Primeros pasos con la terminal: primeros-pasos/terminal.md
-      - Gestión de archivos y directorios: primeros-pasos/archivos-directorios.md  
+      - Primeros pasos con la terminal:
+          - primeros-pasos/terminal/index.md
+          - Fundamentos y primeros comandos: primeros-pasos/terminal/fundamentos.md
+          - Explorar archivos y directorios: primeros-pasos/terminal/exploracion.md
+          - Navegar entre directorios: primeros-pasos/terminal/navegacion.md
+          - Ayuda e historial: primeros-pasos/terminal/ayuda-historial.md
+      - Gestión de archivos y directorios: primeros-pasos/archivos-directorios.md
   - Recursos:
       - Glosario y referencias: recursos/glosario-referencias.md
       - Laboratorio de Markdown: pruebas_markdown.md
-
-
 markdown_extensions:
   - abbr
   - admonition
