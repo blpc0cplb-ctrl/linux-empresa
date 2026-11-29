@@ -43,7 +43,11 @@ nav:
       - Sistema de archivos: introduccion/sistema-archivos.md
   - Primeros pasos:
       - primeros-pasos/index.md
-      - Instalación y requisitos: primeros-pasos/instalacion.md
+      - Instalación de Debian:
+          - primeros-pasos/instalacion/index.md
+          - Preparación de VirtualBox: primeros-pasos/instalacion/virtualbox.md
+          - Instalación paso a paso: primeros-pasos/instalacion/debian.md
+          - Comprobaciones y puesta a punto: primeros-pasos/instalacion/comprobaciones.md
       - Primeros pasos con la terminal:
           - primeros-pasos/terminal/index.md
           - Fundamentos y primeros comandos: primeros-pasos/terminal/fundamentos.md
