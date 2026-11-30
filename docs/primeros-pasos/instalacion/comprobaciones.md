@@ -361,4 +361,4 @@ También se ha creado una instantánea inicial y se ha comprobado el estado de l
 
 Con estas verificaciones completadas, el laboratorio de **Migration** queda preparado para comenzar a trabajar con la terminal y realizar operaciones de administración de archivos y directorios.
 
-[Continuar con los primeros pasos en la terminal](../terminal.md)
+[Continuar con los primeros pasos en la terminal](../terminal/index.md)
