@@ -55,6 +55,15 @@ nav:
           - Navegar entre directorios: primeros-pasos/terminal/navegacion.md
           - Ayuda e historial: primeros-pasos/terminal/ayuda-historial.md
       - Gestión de archivos y directorios: primeros-pasos/archivos-directorios.md
+  - Administración del sistema:
+      - administración/index.md
+      - Usuarios, permisos y OpenLDAP: administración/usuarios-permisos.md
+      - Software y servicios: administración/software-servicios.md
+      - Herramientas para la empresa: administración/herramientas-empresa.md
+  - Redes y seguridad:
+      - redes-seguridad/index.md
+      - Redes y DHCP: redes-seguridad/redes-dhcp.md
+      - Ciberseguridad: redes-seguridad/ciberseguridad.md
   - Recursos:
       - Glosario y referencias: recursos/glosario-referencias.md
       - Laboratorio de Markdown: pruebas_markdown.md
