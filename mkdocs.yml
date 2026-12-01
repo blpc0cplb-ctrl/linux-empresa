@@ -57,13 +57,15 @@ nav:
       - Gestión de archivos y directorios: primeros-pasos/archivos-directorios.md
   - Administración del sistema:
       - administración/index.md
-      - Usuarios, permisos y OpenLDAP: administración/usuarios-permisos.md
+      - Usuarios, grupos y permisos: administración/usuarios-permisos.md
+      - Autenticación centralizada con OpenLDAP: administración/openldap.md
       - Software y servicios: administración/software-servicios.md
       - Herramientas para la empresa: administración/herramientas-empresa.md
   - Redes y seguridad:
       - redes-seguridad/index.md
       - Redes y DHCP: redes-seguridad/redes-dhcp.md
-      - Ciberseguridad: redes-seguridad/ciberseguridad.md
+      - Ciberseguridad y mantenimiento del sistema: redes-seguridad/ciberseguridad.md
+      - DNS y resolución de nombres: redes-seguridad/dns.md
   - Recursos:
       - Glosario y referencias: recursos/glosario-referencias.md
       - Laboratorio de Markdown: pruebas_markdown.md
