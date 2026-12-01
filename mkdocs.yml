@@ -54,7 +54,13 @@ nav:
           - Explorar archivos y directorios: primeros-pasos/terminal/exploracion.md
           - Navegar entre directorios: primeros-pasos/terminal/navegacion.md
           - Ayuda e historial: primeros-pasos/terminal/ayuda-historial.md
-      - Gestión de archivos y directorios: primeros-pasos/archivos-directorios.md
+      - Gestión de archivos y directorios:
+          - primeros-pasos/archivos/index.md
+          - Creación de archivos y directorios: primeros-pasos/archivos/creacion.md
+          - Consulta y edición de archivos: primeros-pasos/archivos/consulta-edicion.md
+          - Copia, movimiento y renombrado: primeros-pasos/archivos/copia-movimiento.md
+          - Búsqueda de archivos y contenido: primeros-pasos/archivos/busqueda.md
+          - Eliminación de archivos y directorios: primeros-pasos/archivos/eliminacion.md
   - Recursos:
       - Glosario y referencias: recursos/glosario-referencias.md
       - Laboratorio de Markdown: pruebas_markdown.md
