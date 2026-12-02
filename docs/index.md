@@ -1,21 +1,11 @@
-
 ---
+template: home.html
 hide:
   - navigation
   - toc
 ---
 
-# Migration
-
-## Linux en la empresa
-
-**Guía práctica de uso, administración y seguridad de Linux en entornos profesionales.**
-
-*Una transición progresiva hacia un entorno tecnológico flexible, seguro y adaptado a las necesidades de la organización.*
-
----
-
-## Bienvenida a Migration
+# Bienvenida a Migration
 
 Migration es una empresa ficticia especializada en servicios informáticos, administración de sistemas y redes, y seguridad informática.
 
@@ -24,60 +14,6 @@ Con el objetivo de ampliar sus posibilidades tecnológicas, la organización ha 
 Hasta ahora, gran parte de los empleados ha desarrollado sus tareas habituales en entornos Windows. La incorporación de Linux plantea nuevas necesidades de formación, especialmente en el manejo de herramientas, la organización de archivos y la administración de recursos y servicios.
 
 Esta guía ha sido elaborada para acompañar ese proceso de adaptación.
-
-## Explora nuestra documentación
-
-<div class="grid cards" markdown>
-
--   :material-linux:{ .lg .middle } **Conocer Linux**
-
-    ---
-
-    Descubre los fundamentos del sistema, sus principales distribuciones, las diferencias respecto a Windows y la organización del sistema de archivos.
-
-    [Comenzar a conocer Linux](introduccion/index.md)
-
--   :material-console:{ .lg .middle } **Primeros pasos**
-
-    ---
-
-    Aprende a instalar Debian, utilizar la terminal y gestionar archivos y directorios mediante procedimientos prácticos.
-
-    [Comenzar con Debian](primeros-pasos/index.md)
-
--   :material-account-lock:{ .lg .middle } **Usuarios, grupos y permisos**
-
-    ---
-
-    Comprende cómo Linux organiza las identidades, los accesos y la protección de los recursos empresariales.
-
-    [Gestionar usuarios y permisos](usuarios-permisos/index.md)
-
--   :material-cog-outline:{ .lg .middle } **Administración del sistema**
-
-    ---
-
-    Conoce las aplicaciones empresariales, la gestión de software, los servicios y la autenticación centralizada mediante OpenLDAP.
-
-    [Administrar el sistema](administracion/index.md)
-
--   :material-shield-check:{ .lg .middle } **Redes y seguridad**
-
-    ---
-
-    Estudia la conectividad, DHCP, DNS, el acceso remoto y las medidas necesarias para proteger y mantener los sistemas.
-
-    [Explorar redes y seguridad](redes-seguridad/index.md)
-
--   :material-book-open-variant:{ .lg .middle } **Glosario y referencias**
-
-    ---
-
-    Consulta los principales términos técnicos y accede a documentación oficial y recursos complementarios.
-
-    [Consultar recursos](recursos/glosario-referencias.md)
-
-</div>
 
 ## Una guía adaptada a diferentes perfiles
 

@@ -1,0 +1,52 @@
+{% extends "main.html" %}
+
+{#- Portada de Migration: cabecera ilustrada y tarjetas de los capítulos -#}
+{% block tabs %}
+  {{ super() }}
+  <section class="mg-hero">
+    <div class="mg-hero__inner md-grid">
+      <div class="mg-hero__texto">
+        <span class="mg-esquina mg-esquina--sup" aria-hidden="true"></span>
+        <p class="mg-kicker">Guía técnica</p>
+        <h1 class="mg-hero__titulo">Linux en la empresa</h1>
+        <p class="mg-hero__subtitulo">Uso, administración y seguridad en entornos profesionales.</p>
+        <p class="mg-hero__descripcion">
+          Una guía práctica para acompañar la incorporación de Linux en Migration,
+          desde sus fundamentos hasta la gestión de servicios y la seguridad.
+        </p>
+        <a href="{{ 'introduccion/' | url }}" class="mg-boton">Comenzar la migración <span aria-hidden="true">→</span></a>
+        <span class="mg-esquina mg-esquina--inf" aria-hidden="true"></span>
+      </div>
+      <div class="mg-hero__ilustracion">
+        <img src="{{ 'imagenes/identidad/hero-migration.webp' | url }}"
+             alt="Ilustración retro de un ordenador con una terminal de Linux, un servidor y la red de la empresa">
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
+{% block content %}
+  <section class="mg-explora">
+    <h2 class="mg-seccion">Explora la documentación</h2>
+    <div class="mg-tarjetas">
+      {% set capitulos = [
+        ("01", "Conocer Linux", "Fundamentos, distribuciones y sistema de archivos.", "introduccion/", "verde", "conocer-linux"),
+        ("02", "Primeros pasos", "Instalación de Debian, terminal y gestión de archivos.", "primeros-pasos/", "naranja", "primeros-pasos"),
+        ("03", "Usuarios y permisos", "Identidades, grupos, permisos y administración segura.", "usuarios-permisos/", "verde", "usuarios-permisos"),
+        ("04", "Administración", "Software, servicios y autenticación con OpenLDAP.", "administracion/", "naranja", "administracion"),
+        ("05", "Redes y seguridad", "Conectividad, DHCP, DNS y protección de los sistemas.", "redes-seguridad/", "verde", "redes-seguridad"),
+        ("06", "Recursos", "Glosario, referencias y documentación adicional.", "recursos/glosario-referencias/", "naranja", "recursos")
+      ] %}
+      {% for num, titulo, texto, enlace, color, icono in capitulos %}
+        <a class="mg-tarjeta mg-tarjeta--{{ color }}" href="{{ enlace | url }}">
+          <img class="mg-tarjeta__icono" src="{{ ('imagenes/identidad/icono-' ~ icono ~ '.webp') | url }}" alt="" loading="lazy">
+          <span class="mg-tarjeta__num">{{ num }}</span>
+          <span class="mg-tarjeta__titulo">{{ titulo }}</span>
+          <span class="mg-tarjeta__texto">{{ texto }}</span>
+          <span class="mg-tarjeta__flecha" aria-hidden="true">→</span>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+  {{ super() }}
+{% endblock %}
