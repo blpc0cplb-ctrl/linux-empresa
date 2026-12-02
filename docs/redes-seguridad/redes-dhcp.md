@@ -40,32 +40,32 @@ traceroute -n 8.8.8.8
 
 ## Funcionamiento del protocolo DHCP en redes modernas
 
-El protocolo **DHCP** (*Dynamic Host Configuration Protocol*) permite asignar automáticamente direcciones IP y otros parámetros de configuración TCP/IP a los equipos cliente, evitando configuraciones manuales repetitivas y reduciendo errores de duplicidad de IP o de escritura en redes de tamaño medio y grande[cite: 16].
+El protocolo **DHCP** (*Dynamic Host Configuration Protocol*) permite asignar automáticamente direcciones IP y otros parámetros de configuración TCP/IP a los equipos cliente, evitando configuraciones manuales repetitivas y reduciendo errores de duplicidad de IP o de escritura en redes de tamaño medio y grande.
 
 ### Ciclo de concesión (DORA) y tiempos de alquiler
 
-Cuando un cliente se conecta a la red y solicita configuración automática, negocia con el servidor DHCP mediante cuatro mensajes principales (ciclo **DORA**) sobre los puertos UDP `67` (servidor) y `68` (cliente)[cite: 16]:
+Cuando un cliente se conecta a la red y solicita configuración automática, negocia con el servidor DHCP mediante cuatro mensajes principales (ciclo **DORA**) sobre los puertos UDP `67` (servidor) y `68` (cliente):
 
-1. **DHCPDISCOVER:** El cliente emite un mensaje de difusión (*broadcast*) buscando servidores DHCP disponibles en la red cuando aún no tiene dirección IP asignada[cite: 16].
-2. **DHCPOFFER:** El servidor DHCP responde proponiendo una dirección IP disponible del ámbito y los parámetros de red asociados[cite: 16].
-3. **DHCPREQUEST:** El cliente solicita formalmente la dirección ofrecida (indicando qué oferta acepta si recibió más de una)[cite: 16].
-4. **DHCPACK:** El servidor confirma la asignación, registra la concesión y entrega los parámetros definitivos para que el cliente configure su interfaz[cite: 16].
+1. **DHCPDISCOVER:** El cliente emite un mensaje de difusión (*broadcast*) buscando servidores DHCP disponibles en la red cuando aún no tiene dirección IP asignada.
+2. **DHCPOFFER:** El servidor DHCP responde proponiendo una dirección IP disponible del ámbito y los parámetros de red asociados.
+3. **DHCPREQUEST:** El cliente solicita formalmente la dirección ofrecida (indicando qué oferta acepta si recibió más de una).
+4. **DHCPACK:** El servidor confirma la asignación, registra la concesión y entrega los parámetros definitivos para que el cliente configure su interfaz.
 
-La asignación no es indefinida, sino que está sujeta a un **tiempo de concesión** (*lease time*)[cite: 16], junto con los intervalos de renovación (*renewal time*, habitualmente al 50 % del tiempo de concesión) y reconexión (*rebinding time*, en torno al 87,5 %)[cite: 17]. Si el equipo se desconecta o no renueva a tiempo, la dirección vuelve a quedar disponible en el rango (*pool*) para otros dispositivos.
+La asignación no es indefinida, sino que está sujeta a un **tiempo de concesión** (*lease time*), junto con los intervalos de renovación (*renewal time*, habitualmente al 50 % del tiempo de concesión) y reconexión (*rebinding time*, en torno al 87,5 %). Si el equipo se desconecta o no renueva a tiempo, la dirección vuelve a quedar disponible en el rango (*pool*) para otros dispositivos.
 
 ### Parámetros obligatorios, opcionales, reservas y DHCP Relay
 
-Además de la dirección IP y la máscara de subred, el servidor puede entregar mediante opciones DHCP (como las definidas en la RFC 2132) otros datos de red[cite: 16, 17]:
+Además de la dirección IP y la máscara de subred, el servidor puede entregar mediante opciones DHCP (como las definidas en la RFC 2132) otros datos de red:
 
 | Tipo de parámetro | Ejemplos habituales | Función en la red |
 | :--- | :--- | :--- |
-| **Habituales / obligatorios en la concesión** | Dirección IP, máscara de subred, puerta de enlace (*router*), tiempo de concesión (*lease time*) | Permiten que el host se comunique dentro de su subred y salga hacia otras redes[cite: 16, 17] |
-| **Opcionales (opciones DHCP)** | Servidores DNS, nombre de dominio DNS, dirección de *broadcast*, servidores SMTP/WINS, MTU | Completan la configuración de red y servicios de la organización según el escenario[cite: 16, 17] |
+| **Habituales / obligatorios en la concesión** | Dirección IP, máscara de subred, puerta de enlace (*router*), tiempo de concesión (*lease time*) | Permiten que el host se comunique dentro de su subred y salga hacia otras redes|
+| **Opcionales (opciones DHCP)** | Servidores DNS, nombre de dominio DNS, dirección de *broadcast*, servidores SMTP/WINS, MTU | Completan la configuración de red y servicios de la organización según el escenario|
 
 En redes corporativas o educativas también se emplean:
 
 * **Reservas (asignación fija por MAC):** Asocian una dirección IP concreta a la dirección física (`MAC`) de un equipo (por ejemplo, una impresora de red, un servidor o un puesto concreto) para que conserve siempre la misma IP gestionada centralmente.
-* **Agentes de retransmisión (*DHCP Relay*):** Como los mensajes iniciales de difusión (`DHCPDISCOVER`) no atraviesan normalmente los *routers* entre distintas subredes o VLANs, un agente *DHCP Relay* reenvía las peticiones hacia un servidor DHCP centralizado situado en otra red, evitando tener que desplegar un servidor independiente en cada subred[cite: 16].
+* **Agentes de retransmisión (*DHCP Relay*):** Como los mensajes iniciales de difusión (`DHCPDISCOVER`) no atraviesan normalmente los *routers* entre distintas subredes o VLANs, un agente *DHCP Relay* reenvía las peticiones hacia un servidor DHCP centralizado situado en otra red, evitando tener que desplegar un servidor independiente en cada subred.
 
 ## Configuración del servidor DHCP y Netplan
 
@@ -80,7 +80,7 @@ subnet 192.168.10.0 netmask 255.255.255.0 {
 }
 ```
 
-Cuando se configura una interfaz estática en Ubuntu mediante **Netplan** (por ejemplo, en `/etc/netplan/00-installer-config.yaml`), es conveniente realizar primero una copia de seguridad del archivo y respetar estrictamente la indentación con espacios (nunca tabuladores) antes de aplicar los cambios[cite: 18]:
+Cuando se configura una interfaz estática en Ubuntu mediante **Netplan** (por ejemplo, en `/etc/netplan/00-installer-config.yaml`), es conveniente realizar primero una copia de seguridad del archivo y respetar estrictamente la indentación con espacios (nunca tabuladores) antes de aplicar los cambios:
 
 ```bash
 # Hacer copia de seguridad antes de editar la configuración de Netplan
