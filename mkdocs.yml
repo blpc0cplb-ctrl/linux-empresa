@@ -61,6 +61,19 @@ nav:
           - Copia, movimiento y renombrado: primeros-pasos/archivos/copia-movimiento.md
           - Búsqueda de archivos y contenido: primeros-pasos/archivos/busqueda.md
           - Eliminación de archivos y directorios: primeros-pasos/archivos/eliminacion.md
+  - Usuarios, grupos y permisos:
+      - usuarios-permisos/index.md
+      - Gestión de usuarios:
+          - usuarios-permisos/usuarios/index.md
+          - Identificación y consulta: usuarios-permisos/usuarios/identificacion.md
+          - Creación de cuentas: usuarios-permisos/usuarios/creacion.md
+          - Cambio de identidad: usuarios-permisos/usuarios/cambio-identidad.md
+          - Gestión de cuentas: usuarios-permisos/usuarios/gestion-cuentas.md
+          - Eliminación de cuentas: usuarios-permisos/usuarios/eliminacion.md
+      - Gestión de grupos: usuarios-permisos/grupos.md
+      - Propiedad de archivos y directorios: usuarios-permisos/propiedad.md
+      - Gestión de permisos: usuarios-permisos/permisos.md
+      - Privilegios administrativos: usuarios-permisos/privilegios.md          
   - Recursos:
       - Glosario y referencias: recursos/glosario-referencias.md
       - Laboratorio de Markdown: pruebas_markdown.md

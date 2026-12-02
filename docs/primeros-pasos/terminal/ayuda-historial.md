@@ -116,4 +116,4 @@ Para ampliar información, puede consultarse la [documentación oficial de GNU B
 
 Conocemos ya los comandos básicos de consulta, navegación y ayuda. El siguiente paso es aprender a **crear, copiar, mover, editar y eliminar archivos y directorios**, operaciones para las que conviene saber siempre en qué ubicación estamos trabajando.
 
-[Continuar con Gestión de archivos y directorios](../archivos-directorios.md)
+[Continuar con Gestión de archivos y directorios](../archivos/index.md)
