@@ -133,3 +133,5 @@ Los comandos de este ejemplo no modifican archivos ni configuraciones del sistem
     Antes de modificar, mover o eliminar archivos fuera del directorio personal, debemos conocer su función y comprobar que disponemos de los permisos adecuados.
 
     Una modificación incorrecta en determinadas ubicaciones, como `/etc` o `/boot`, podría provocar problemas de funcionamiento.
+
+[Continuar con los primeros pasos en Linux](../primeros-pasos/index.md)

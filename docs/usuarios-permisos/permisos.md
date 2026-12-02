@@ -226,6 +226,66 @@ Este comportamiento es coherente con los permisos iniciales observados en los do
 
     Los permisos resultantes también dependen de los permisos solicitados por la aplicación que crea el recurso.
 
+## Permisos especiales
+
+Además de los permisos básicos de lectura, escritura y ejecución, Linux dispone de permisos especiales que permiten controlar determinados comportamientos de los archivos y directorios.
+
+Estos mecanismos resultan especialmente útiles en entornos donde varios usuarios trabajan sobre recursos compartidos.
+
+| Permiso | Notación simbólica | Valor octal | Función |
+| :--- | :---: | :---: | :--- |
+| SUID | `u+s` | 4000 | Permite ejecutar determinados archivos binarios con la identidad efectiva de su propietario. |
+| SGID | `g+s` | 2000 | En directorios, permite que los nuevos elementos hereden el grupo propietario del directorio. |
+| Sticky Bit | `+t` | 1000 | En directorios compartidos, restringe la eliminación y el renombrado de elementos por otros usuarios. |
+
+### SGID en directorios departamentales
+
+En los directorios compartidos de Migration puede resultar útil que los nuevos documentos hereden automáticamente el grupo correspondiente al departamento.
+
+Por ejemplo, podríamos aplicar SGID al directorio de Administración:
+
+```bash
+sudo chmod g+s /srv/migration/administracion
+```
+
+El equivalente mediante notación octal, conservando los permisos 770, sería:
+
+```bash
+sudo chmod 2770 /srv/migration/administracion
+```
+
+Al consultar los permisos, podríamos obtener una representación como la siguiente:
+
+```text
+drwxrws---
+```
+
+La letra `s` indica que se encuentra establecido SGID junto con el permiso de ejecución del grupo.
+
+### Sticky Bit en directorios compartidos
+
+En un directorio donde varios empleados tienen permiso de escritura, Sticky Bit permite restringir la eliminación y el renombrado de los elementos.
+
+Por ejemplo:
+
+```bash
+sudo chmod +t /srv/migration/comun
+```
+
+Con este permiso, generalmente solo podrán eliminar o renombrar un elemento su propietario, el propietario del directorio o un usuario con los privilegios correspondientes.
+
+Un ejemplo habitual del sistema Linux es el directorio `/tmp`, que permite almacenar archivos temporales de diferentes usuarios.
+
+!!! note "Protección de los archivos compartidos"
+
+    Sticky Bit restringe determinadas operaciones sobre los elementos del directorio, pero no impide modificar el contenido de un archivo si sus propios permisos permiten hacerlo.
+
+!!! warning "Alcance de los ejemplos"
+
+    Estos permisos especiales constituyen posibles ampliaciones de la configuración departamental.
+
+    No se han aplicado durante las comprobaciones prácticas anteriores, por lo que las capturas del laboratorio mantienen los permisos originalmente configurados.
+
 ## Buenas prácticas empresariales
 
 - Aplicar únicamente los permisos necesarios para cada empleado.
