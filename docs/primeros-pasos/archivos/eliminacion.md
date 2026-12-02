@@ -327,3 +327,5 @@ No hemos eliminado archivos empresariales: las operaciones se han limitado a los
 Con estas prácticas terminamos el bloque de **gestión de archivos y directorios**. Hemos aprendido a crear, consultar, copiar, mover, buscar y eliminar elementos, trabajando sobre un mismo laboratorio y comprobando los resultados en cada fase.
 
 **Para repasar:** podemos volver a [Creación de archivos y directorios](creacion.md), [Consulta y edición](consulta-edicion.md), [Copia, movimiento y renombrado](copia-movimiento.md) o [Búsqueda de archivos y contenido](busqueda.md).
+
+[Continuar con usuarios, grupos y permisos](../../usuarios-permisos/index.md)

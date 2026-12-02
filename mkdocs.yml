@@ -1,6 +1,7 @@
-site_name: Linux
-site_description: Guía práctica de uso, administración y seguridad de Linux en entornos profesionales
+site_name: Migration
+site_description: Guía práctica de migración, uso, administración y seguridad de Linux en entornos empresariales
 site_author: Alberto Ruiz Galera y Blanca Pacheco Cabrera
+copyright: Copyright &copy; 2026 Migration · Proyecto académico ASIR
 
 theme:
   name: material
@@ -73,10 +74,19 @@ nav:
       - Gestión de grupos: usuarios-permisos/grupos.md
       - Propiedad de archivos y directorios: usuarios-permisos/propiedad.md
       - Gestión de permisos: usuarios-permisos/permisos.md
-      - Privilegios administrativos: usuarios-permisos/privilegios.md          
+      - Privilegios administrativos: usuarios-permisos/privilegios.md
+  - Administración del sistema:
+      - administracion/index.md
+      - Herramientas para la empresa: administracion/herramientas-empresa.md
+      - Software y servicios: administracion/software-servicios.md
+      - Autenticación centralizada con OpenLDAP: administracion/openldap.md
+  - Redes y seguridad:
+      - redes-seguridad/index.md
+      - Redes y DHCP: redes-seguridad/redes-dhcp.md
+      - DNS y resolución de nombres: redes-seguridad/dns.md
+      - Ciberseguridad y mantenimiento: redes-seguridad/ciberseguridad.md                
   - Recursos:
       - Glosario y referencias: recursos/glosario-referencias.md
-      - Laboratorio de Markdown: pruebas_markdown.md
 markdown_extensions:
   - abbr
   - admonition

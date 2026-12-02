@@ -111,6 +111,22 @@ Las autorizaciones de `sudo` se gestionan principalmente mediante el archivo `/e
 
 Cuando sea necesario modificar estas configuraciones, debe utilizarse una herramienta como `visudo`, que comprueba la sintaxis antes de guardar los cambios.
 
+### Delegación de tareas administrativas
+
+En una organización no todos los empleados del departamento técnico necesitan disponer de privilegios administrativos completos.
+
+Las reglas de `sudo` permiten establecer qué usuarios o grupos pueden ejecutar determinadas operaciones y con qué identidad deben realizarlas.
+
+Para consultar o modificar estas autorizaciones de forma controlada se utiliza:
+
+```bash
+sudo visudo
+```
+
+Esta herramienta comprueba la sintaxis de la configuración y ayuda a evitar errores que puedan impedir el acceso administrativo.
+
+La delegación de tareas concretas permite aplicar el principio de mínimo privilegio sin conceder acceso ilimitado al sistema.
+
 !!! warning "Configuración administrativa"
 
     Una modificación incorrecta de las autorizaciones puede impedir la realización de tareas administrativas o conceder privilegios innecesarios.
@@ -143,3 +159,4 @@ La pertenencia a un departamento empresarial no implica necesariamente disponer 
 Una correcta administración de identidades, grupos, propiedad y permisos permite establecer una base segura para la incorporación de Linux a un entorno empresarial.
 
 [Volver a Usuarios, grupos y permisos](index.md)
+[Continuar con la administración del sistema](../administracion/index.md)
