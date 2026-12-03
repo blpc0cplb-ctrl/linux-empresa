@@ -95,6 +95,7 @@ nav:
       - Ciberseguridad y mantenimiento: redes-seguridad/ciberseguridad.md                
   - Recursos:
       - Glosario y referencias: recursos/glosario-referencias.md
+      - Mejoras futuras: recursos/mejoras-futuras.md
 markdown_extensions:
   - abbr
   - admonition
