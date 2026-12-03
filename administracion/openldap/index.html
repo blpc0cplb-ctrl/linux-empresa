@@ -1,0 +1,3793 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Guía práctica de migración, uso, administración y seguridad de Linux en entornos empresariales">
+      
+      
+        <meta name="author" content="Alberto Ruiz Galera y Blanca Pacheco Cabrera">
+      
+      
+        <link rel="canonical" href="https://blpc0cplb-ctrl.github.io/linux-empresa/administracion/openldap/">
+      
+      
+        <link rel="prev" href="../software-servicios/">
+      
+      
+        <link rel="next" href="../../redes-seguridad/">
+      
+      
+        
+          <link rel="alternate" href="./" hreflang="es">
+        
+          <link rel="alternate" href="../../en/administracion/openldap/" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../../imagenes/identidad/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>Autenticación centralizada con OpenLDAP - Migration</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:300,300i,400,400i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="migration" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#autenticacion-centralizada-con-openldap" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="Migration" class="md-header__button md-logo" aria-label="Migration" data-md-component="logo">
+      
+  <img src="../../imagenes/identidad/logo-migration.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Migration
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Autenticación centralizada con OpenLDAP
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="migration" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Cambiar a modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Cambiar a modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <nav class="md-header__option mg-idioma" aria-label="Seleccionar idioma">
+  
+    
+    <a href="./" hreflang="es" lang="es"
+       class="mg-idioma__opcion mg-idioma__opcion--activa"
+       title="Español" aria-current="true">
+      ES
+    </a>
+  
+    
+    <a href="../../en/administracion/openldap/" hreflang="en" lang="en"
+       class="mg-idioma__opcion"
+       title="English">
+      EN
+    </a>
+  
+</nav>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Pestañas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Inicio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../introduccion/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Conocer Linux
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../primeros-pasos/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Primeros pasos
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../usuarios-permisos/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Usuarios, grupos y permisos
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Administración del sistema
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../redes-seguridad/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Redes y seguridad
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../recursos/glosario-referencias/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Recursos
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Migration" class="md-nav__button md-logo" aria-label="Migration" data-md-component="logo">
+      
+  <img src="../../imagenes/identidad/logo-migration.svg" alt="logo">
+
+    </a>
+    Migration
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../introduccion/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conocer Linux
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Conocer Linux
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../introduccion/distribuciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Principales distribuciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../introduccion/windows-linux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows, GUI y terminal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../introduccion/sistema-archivos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sistema de archivos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../primeros-pasos/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Primeros pasos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Primeros pasos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../primeros-pasos/instalacion/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instalación de Debian
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Instalación de Debian
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/instalacion/virtualbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preparación de VirtualBox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/instalacion/debian/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instalación paso a paso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/instalacion/comprobaciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comprobaciones y puesta a punto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../primeros-pasos/terminal/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Primeros pasos con la terminal
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Primeros pasos con la terminal
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/terminal/fundamentos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentos y primeros comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/terminal/exploracion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explorar archivos y directorios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/terminal/navegacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navegar entre directorios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/terminal/ayuda-historial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ayuda e historial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../primeros-pasos/archivos/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestión de archivos y directorios
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Gestión de archivos y directorios
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/archivos/creacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Creación de archivos y directorios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/archivos/consulta-edicion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consulta y edición de archivos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/archivos/copia-movimiento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Copia, movimiento y renombrado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/archivos/busqueda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Búsqueda de archivos y contenido
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/archivos/eliminacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Eliminación de archivos y directorios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../usuarios-permisos/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usuarios, grupos y permisos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Usuarios, grupos y permisos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../usuarios-permisos/usuarios/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestión de usuarios
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Gestión de usuarios
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/usuarios/identificacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Identificación y consulta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/usuarios/creacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Creación de cuentas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/usuarios/cambio-identidad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cambio de identidad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/usuarios/gestion-cuentas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestión de cuentas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/usuarios/eliminacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Eliminación de cuentas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/grupos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestión de grupos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/propiedad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Propiedad de archivos y directorios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/permisos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestión de permisos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/privilegios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Privilegios administrativos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administración del sistema
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Administración del sistema
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../herramientas-empresa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Herramientas para la empresa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../software-servicios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software y servicios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Autenticación centralizada con OpenLDAP
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Autenticación centralizada con OpenLDAP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="En esta página">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      En esta página
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#que-es-openldap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Qué es OpenLDAP?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="¿Qué es OpenLDAP?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#administracion-local-frente-a-administracion-centralizada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Administración local frente a administración centralizada
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#organizacion-del-directorio-ldap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Organización del directorio LDAP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Organización del directorio LDAP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#elementos-principales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Elementos principales
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clases-de-objeto-y-atributos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clases de objeto y atributos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#escenario-empresarial-de-referencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Escenario empresarial de referencia
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instalacion-y-configuracion-del-servidor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instalación y configuración del servidor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#creacion-de-la-estructura-del-directorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creación de la estructura del directorio
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Creación de la estructura del directorio">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#creacion-de-unidades-organizativas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creación de unidades organizativas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#creacion-de-usuarios-y-grupos-corporativos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creación de usuarios y grupos corporativos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Creación de usuarios y grupos corporativos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#identificadores-propuestos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Identificadores propuestos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creacion-de-un-grupo-ldap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creación de un grupo LDAP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creacion-de-una-cuenta-ldap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creación de una cuenta LDAP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#incorporacion-de-las-entradas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Incorporación de las entradas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consulta-y-administracion-del-directorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consulta y administración del directorio
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#integracion-de-los-clientes-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integración de los clientes Linux
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Integración de los clientes Linux">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nss-y-pam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NSS y PAM
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#instalacion-de-los-paquetes-cliente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instalación de los paquetes cliente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuracion-de-nss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuración de NSS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuracion-de-pam-y-directorios-personales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuración de PAM y directorios personales
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comprobaciones-de-funcionamiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comprobaciones de funcionamiento
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Comprobaciones de funcionamiento">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#consulta-del-directorio-desde-el-cliente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consulta del directorio desde el cliente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resolucion-de-usuarios-y-grupos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resolución de usuarios y grupos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comprobacion-de-las-credenciales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comprobación de las credenciales
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seguridad-en-las-comunicaciones-ldap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seguridad en las comunicaciones LDAP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autenticacion-y-autorizacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Autenticación y autorización
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ventajas-y-consideraciones-empresariales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ventajas y consideraciones empresariales
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#documentacion-de-consulta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentación de consulta
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../redes-seguridad/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Redes y seguridad
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Redes y seguridad
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../redes-seguridad/redes-dhcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Redes y DHCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../redes-seguridad/dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS y resolución de nombres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../redes-seguridad/ciberseguridad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ciberseguridad y mantenimiento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recursos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Recursos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recursos/glosario-referencias/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.5c-1.35-.85-3.8-1.5-5.5-1.5-1.65 0-3.35.3-4.75 1.05-.1.05-.15.05-.25.05-.25 0-.5-.25-.5-.5V6c.6-.45 1.25-.75 2-1 1.11-.35 2.33-.5 3.5-.5 1.95 0 4.05.4 5.5 1.5 1.45-1.1 3.55-1.5 5.5-1.5 1.17 0 2.39.15 3.5.5.75.25 1.4.55 2 1v14.6c0 .25-.25.5-.5.5-.1 0-.15 0-.25-.05-1.4-.75-3.1-1.05-4.75-1.05-1.7 0-4.15.65-5.5 1.5M12 8v11.5c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5V7c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5m1 3.5c1.11-.68 2.6-1 4.5-1 .91 0 1.76.09 2.5.28V9.23c-.87-.15-1.71-.23-2.5-.23q-2.655 0-4.5.84zm4.5.17c-1.71 0-3.21.26-4.5.79v1.69c1.11-.65 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24v-1.5c-.87-.16-1.71-.23-2.5-.23m2.5 2.9c-.87-.16-1.71-.24-2.5-.24-1.83 0-3.33.27-4.5.8v1.69c1.11-.66 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Glosario y referencias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recursos/mejoras-futuras/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mejoras futuras
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="En esta página">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      En esta página
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#que-es-openldap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Qué es OpenLDAP?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="¿Qué es OpenLDAP?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#administracion-local-frente-a-administracion-centralizada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Administración local frente a administración centralizada
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#organizacion-del-directorio-ldap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Organización del directorio LDAP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Organización del directorio LDAP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#elementos-principales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Elementos principales
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clases-de-objeto-y-atributos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clases de objeto y atributos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#escenario-empresarial-de-referencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Escenario empresarial de referencia
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instalacion-y-configuracion-del-servidor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instalación y configuración del servidor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#creacion-de-la-estructura-del-directorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creación de la estructura del directorio
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Creación de la estructura del directorio">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#creacion-de-unidades-organizativas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creación de unidades organizativas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#creacion-de-usuarios-y-grupos-corporativos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creación de usuarios y grupos corporativos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Creación de usuarios y grupos corporativos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#identificadores-propuestos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Identificadores propuestos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creacion-de-un-grupo-ldap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creación de un grupo LDAP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creacion-de-una-cuenta-ldap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creación de una cuenta LDAP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#incorporacion-de-las-entradas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Incorporación de las entradas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consulta-y-administracion-del-directorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consulta y administración del directorio
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#integracion-de-los-clientes-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Integración de los clientes Linux
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Integración de los clientes Linux">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nss-y-pam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NSS y PAM
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#instalacion-de-los-paquetes-cliente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instalación de los paquetes cliente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuracion-de-nss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuración de NSS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuracion-de-pam-y-directorios-personales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuración de PAM y directorios personales
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comprobaciones-de-funcionamiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comprobaciones de funcionamiento
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Comprobaciones de funcionamiento">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#consulta-del-directorio-desde-el-cliente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consulta del directorio desde el cliente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resolucion-de-usuarios-y-grupos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resolución de usuarios y grupos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#comprobacion-de-las-credenciales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comprobación de las credenciales
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seguridad-en-las-comunicaciones-ldap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seguridad en las comunicaciones LDAP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#autenticacion-y-autorizacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Autenticación y autorización
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ventajas-y-consideraciones-empresariales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ventajas y consideraciones empresariales
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#documentacion-de-consulta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentación de consulta
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+  
+  
+                  
+
+
+
+<h1 id="autenticacion-centralizada-con-openldap">Autenticación centralizada con OpenLDAP<a class="headerlink" href="#autenticacion-centralizada-con-openldap" title="Permanent link">&para;</a></h1>
+<p>Cuando una empresa dispone de numerosos equipos y empleados, gestionar las cuentas de usuario de forma independiente en cada ordenador puede resultar complicado.</p>
+<p>Por ejemplo, la incorporación de un empleado podría requerir la creación de su cuenta en varios equipos. Del mismo modo, su baja obligaría a revisar todos los sistemas en los que dispone de acceso.</p>
+<p>Para facilitar estas tareas, existen servicios de directorio que permiten centralizar la información relativa a las identidades de los usuarios.</p>
+<h2 id="que-es-openldap">¿Qué es OpenLDAP?<a class="headerlink" href="#que-es-openldap" title="Permanent link">&para;</a></h2>
+<p><abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr> (Lightweight Directory Access Protocol) es un protocolo que permite acceder y gestionar información almacenada en un servicio de directorio a través de la red.</p>
+<p>OpenLDAP es una implementación libre de este protocolo que permite almacenar y consultar información estructurada sobre usuarios, grupos y otros elementos de una organización.</p>
+<p>En un entorno empresarial Linux, puede utilizarse como parte de una solución de autenticación centralizada.</p>
+<h3 id="administracion-local-frente-a-administracion-centralizada">Administración local frente a administración centralizada<a class="headerlink" href="#administracion-local-frente-a-administracion-centralizada" title="Permanent link">&para;</a></h3>
+<p>En los apartados anteriores hemos trabajado con cuentas locales, cuya información se almacena en cada equipo.</p>
+<p>Mediante un directorio centralizado podemos proporcionar información de identidad a diferentes equipos desde un servicio común.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Administración local</label><label for="__tabbed_1_2">Administración centralizada</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<pre class="mermaid"><code>flowchart TD
+    A["Equipo 1"] --&gt; B["Usuarios locales"]
+    C["Equipo 2"] --&gt; D["Usuarios locales"]
+    E["Equipo 3"] --&gt; F["Usuarios locales"]</code></pre>
+<p>Cada equipo mantiene sus propias cuentas de usuario.</p>
+</div>
+<div class="tabbed-block">
+<pre class="mermaid"><code>flowchart TD
+    A["Servidor OpenLDAP"] --- B["Equipo 1"]
+    A --- C["Equipo 2"]
+    A --- D["Equipo 3"]</code></pre>
+<p>Los equipos cliente pueden consultar las identidades almacenadas en un directorio común.</p>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Administración local</th>
+<th style="text-align: left;">Administración centralizada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Cuentas gestionadas individualmente en cada equipo.</td>
+<td style="text-align: left;">Identidades administradas desde un directorio común.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mayor posibilidad de duplicidades.</td>
+<td style="text-align: left;">Mayor coherencia de los datos de identidad.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cambios realizados equipo por equipo.</td>
+<td style="text-align: left;">Gestión centralizada de las entradas.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Adecuada para equipos independientes.</td>
+<td style="text-align: left;">Especialmente útil en organizaciones con numerosos equipos.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Relación con Active Directory</p>
+<p>En entornos Windows, Active Directory proporciona servicios de directorio y otras funcionalidades de administración centralizada.</p>
+<p>OpenLDAP permite implementar servicios de directorio mediante <abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr>, pero no constituye por sí solo un sustituto completo de Active Directory, que también integra tecnologías como Kerberos y las políticas de grupo.</p>
+</div>
+<h2 id="organizacion-del-directorio-ldap">Organización del directorio <abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr><a class="headerlink" href="#organizacion-del-directorio-ldap" title="Permanent link">&para;</a></h2>
+<p>La información de un directorio <abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr> se organiza mediante una estructura jerárquica denominada <abbr title="Directory Information Tree. Árbol de información del directorio.">DIT</abbr> (Directory Information Tree).</p>
+<p>Cada entrada dispone de atributos que describen sus características y de un nombre distinguido que permite identificarla dentro del directorio.</p>
+<p>Para nuestra empresa utilizaremos el dominio de laboratorio <code>migration.test</code>.</p>
+<pre class="mermaid"><code>flowchart TD
+    A["dc=migration,dc=test"]
+    A --&gt; B["ou=usuarios"]
+    A --&gt; C["ou=grupos"]
+    B --&gt; D["uid=blanca.ldap"]
+    B --&gt; E["uid=alberto.ldap"]
+    B --&gt; F["uid=ana.ldap"]
+    C --&gt; G["cn=administracion"]
+    C --&gt; H["cn=soporte"]
+    C --&gt; I["cn=rrhh"]</code></pre>
+<p>Esta estructura representa una posible organización del directorio de Migration.</p>
+<h3 id="elementos-principales">Elementos principales<a class="headerlink" href="#elementos-principales" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Elemento</th>
+<th style="text-align: left;">Significado</th>
+<th style="text-align: left;">Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><abbr title="Directory Information Tree. Árbol de información del directorio.">DIT</abbr></td>
+<td style="text-align: left;">Árbol de información del directorio.</td>
+<td style="text-align: left;">Estructura completa de Migration.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Distinguished Name. Nombre distinguido de una entrada LDAP.">DN</abbr></td>
+<td style="text-align: left;">Distinguished Name: identifica de forma única una entrada dentro del directorio.</td>
+<td style="text-align: left;"><code>uid=blanca.ldap,ou=usuarios,dc=migration,dc=test</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Domain Component. Componente de dominio.">DC</abbr></td>
+<td style="text-align: left;">Domain Component: componente del nombre de dominio.</td>
+<td style="text-align: left;"><code>dc=migration</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Organizational Unit. Unidad organizativa.">OU</abbr></td>
+<td style="text-align: left;">Organizational Unit: unidad organizativa.</td>
+<td style="text-align: left;"><code>ou=usuarios</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Common Name. Nombre común.">CN</abbr></td>
+<td style="text-align: left;">Common Name: nombre común de una entrada.</td>
+<td style="text-align: left;"><code>cn=administracion</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="User Identifier. Identificador numérico de usuario en Linux.">UID</abbr></td>
+<td style="text-align: left;">Atributo utilizado como identificador de usuario.</td>
+<td style="text-align: left;"><code>uid=blanca.ldap</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title"><abbr title="User Identifier. Identificador numérico de usuario en Linux.">UID</abbr> en Linux y en <abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr></p>
+<p>En Linux, el <abbr title="User Identifier. Identificador numérico de usuario en Linux.">UID</abbr> es el identificador numérico del usuario.</p>
+<p>En una entrada <abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr>, el atributo <code>uid</code> puede contener su nombre de acceso, mientras que <code>uidNumber</code> almacena el identificador numérico utilizado por los sistemas Linux.</p>
+</div>
+<h3 id="clases-de-objeto-y-atributos">Clases de objeto y atributos<a class="headerlink" href="#clases-de-objeto-y-atributos" title="Permanent link">&para;</a></h3>
+<p>Las clases de objeto (objectClass) determinan los atributos obligatorios y opcionales que puede contener una entrada.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Clase de objeto</th>
+<th style="text-align: left;">Finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>organizationalUnit</code></td>
+<td style="text-align: left;">Representar unidades organizativas.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>inetOrgPerson</code></td>
+<td style="text-align: left;">Almacenar información descriptiva sobre personas.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>posixAccount</code></td>
+<td style="text-align: left;">Representar cuentas compatibles con sistemas <abbr title="Portable Operating System Interface.">POSIX</abbr>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>posixGroup</code></td>
+<td style="text-align: left;">Representar grupos compatibles con sistemas <abbr title="Portable Operating System Interface.">POSIX</abbr>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>shadowAccount</code></td>
+<td style="text-align: left;">Incorporar atributos relacionados con información de caducidad de cuentas y contraseñas.</td>
+</tr>
+</tbody>
+</table>
+<p>Para integrar cuentas <abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr> en equipos Linux, resultan especialmente importantes los atributos <code>uidNumber</code>, <code>gidNumber</code>, <code>homeDirectory</code> y <code>loginShell</code>.</p>
+<h2 id="escenario-empresarial-de-referencia">Escenario empresarial de referencia<a class="headerlink" href="#escenario-empresarial-de-referencia" title="Permanent link">&para;</a></h2>
+<p>El siguiente procedimiento describe un posible despliegue de OpenLDAP en un entorno Debian <abbr title="GNU's Not Unix. Proyecto de software libre.">GNU</abbr>/Linux.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Elemento</th>
+<th style="text-align: left;">Configuración propuesta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Empresa</td>
+<td style="text-align: left;">Migration</td>
+</tr>
+<tr>
+<td style="text-align: left;">Servidor de directorio</td>
+<td style="text-align: left;"><code>ldap.migration.test</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Dirección <abbr title="Internet Protocol. Protocolo de Internet.">IP</abbr> del servidor</td>
+<td style="text-align: left;"><code>192.168.10.2</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Red interna de laboratorio</td>
+<td style="text-align: left;"><code>192.168.10.0/24</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Dominio</td>
+<td style="text-align: left;"><code>migration.test</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Distinguished Name. Nombre distinguido de una entrada LDAP.">DN</abbr> base</td>
+<td style="text-align: left;"><code>dc=migration,dc=test</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Administrador del directorio</td>
+<td style="text-align: left;"><code>cn=admin,dc=migration,dc=test</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Sistema cliente</td>
+<td style="text-align: left;">Debian <abbr title="GNU's Not Unix. Proyecto de software libre.">GNU</abbr>/Linux</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>flowchart TD
+    A["Servidor Debian - OpenLDAP"]
+    B["Red interna 192.168.10.0/24"]
+    A --- B
+    B --- C["Cliente Linux - Administración"]
+    B --- D["Cliente Linux - Soporte"]
+    B --- E["Cliente Linux - Recursos Humanos"]</code></pre>
+<div class="admonition info">
+<p class="admonition-title">Escenario de referencia</p>
+<p>La configuración presentada constituye una propuesta de despliegue empresarial.</p>
+<p>Las direcciones <abbr title="Internet Protocol. Protocolo de Internet.">IP</abbr>, nombres de equipo y parámetros deberán adaptarse al entorno donde se realice la instalación. Estos valores no representan necesariamente la configuración actual de nuestra máquina virtual.</p>
+</div>
+<h2 id="instalacion-y-configuracion-del-servidor">Instalación y configuración del servidor<a class="headerlink" href="#instalacion-y-configuracion-del-servidor" title="Permanent link">&para;</a></h2>
+<p>En Debian podemos instalar el servidor OpenLDAP y sus herramientas de administración mediante los paquetes <code>slapd</code> y <code>ldap-utils</code>.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>slapd<span class="w"> </span>ldap-utils
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Paquete</th>
+<th style="text-align: left;">Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>slapd</code></td>
+<td style="text-align: left;">Servicio encargado de atender las peticiones <abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ldap-utils</code></td>
+<td style="text-align: left;">Herramientas de consulta y administración del directorio.</td>
+</tr>
+</tbody>
+</table>
+<p>Para configurar los parámetros iniciales del servidor podemos utilizar:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>dpkg-reconfigure<span class="w"> </span>slapd
+</span></code></pre></div>
+<p>Durante el asistente de configuración se establecerán, entre otros parámetros:</p>
+<ul>
+<li>Nombre de dominio <abbr title="Domain Name System. Sistema de nombres de dominio.">DNS</abbr>: <code>migration.test</code>.</li>
+<li>Nombre de la organización: <code>Migration</code>.</li>
+<li>Contraseña del administrador del directorio.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Reconfiguración del servicio</p>
+<p>Este procedimiento está pensado para una instalación nueva de laboratorio.</p>
+<p>Reconfigurar un servidor <abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr> que ya contiene información puede afectar a sus datos y a su configuración. Antes de hacerlo deben realizarse las copias de seguridad correspondientes.</p>
+</div>
+<p>Podemos consultar el estado del servicio mediante:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>systemctl<span class="w"> </span>status<span class="w"> </span>slapd
+</span></code></pre></div>
+<p>Y comprobar la información publicada en la raíz del directorio:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ldapsearch<span class="w"> </span>-x<span class="w"> </span>-H<span class="w"> </span>ldap://localhost<span class="w"> </span>-s<span class="w"> </span>base<span class="w"> </span>-b<span class="w"> </span><span class="s2">""</span><span class="w"> </span>namingContexts
+</span></code></pre></div>
+<p>El atributo <code>namingContexts</code> permite identificar las bases de datos del directorio anunciadas por el servidor.</p>
+<h2 id="creacion-de-la-estructura-del-directorio">Creación de la estructura del directorio<a class="headerlink" href="#creacion-de-la-estructura-del-directorio" title="Permanent link">&para;</a></h2>
+<p><abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr> permite importar información mediante archivos <abbr title="LDAP Data Interchange Format. Formato de intercambio de datos LDAP.">LDIF</abbr> (<abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr> Data Interchange Format).</p>
+<p>Este formato representa las entradas del directorio mediante atributos y valores.</p>
+<h3 id="creacion-de-unidades-organizativas">Creación de unidades organizativas<a class="headerlink" href="#creacion-de-unidades-organizativas" title="Permanent link">&para;</a></h3>
+<p>Crearemos un archivo denominado <code>base.ldif</code> con el siguiente contenido:</p>
+<div class="language-ldif highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">dn</span><span class="p">:</span><span class="w"> </span><span class="na">ou</span><span class="o">=</span><span class="s">usuarios</span><span class="p">,</span><span class="na">dc</span><span class="o">=</span><span class="s">migration</span><span class="p">,</span><span class="na">dc</span><span class="o">=</span><span class="s">test</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="na">objectClass</span><span class="p">:</span><span class="w"> </span><span class="s">organizationalUnit</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="na">ou</span><span class="p">:</span><span class="w"> </span><span class="s">usuarios</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">dn</span><span class="p">:</span><span class="w"> </span><span class="na">ou</span><span class="o">=</span><span class="s">grupos</span><span class="p">,</span><span class="na">dc</span><span class="o">=</span><span class="s">migration</span><span class="p">,</span><span class="na">dc</span><span class="o">=</span><span class="s">test</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="na">objectClass</span><span class="p">:</span><span class="w"> </span><span class="s">organizationalUnit</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="na">ou</span><span class="p">:</span><span class="w"> </span><span class="s">grupos</span>
+</span></code></pre></div>
+<p>Las entradas se incorporan al directorio mediante <code>ldapadd</code>.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ldapadd<span class="w"> </span>-x<span class="w"> </span>-H<span class="w"> </span>ldap://localhost<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span>-D<span class="w"> </span><span class="s2">"cn=admin,dc=migration,dc=test"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span>-W<span class="w"> </span>-f<span class="w"> </span>base.ldif
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Opción</th>
+<th style="text-align: left;">Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>-x</code></td>
+<td style="text-align: left;">Utiliza autenticación simple.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-H</code></td>
+<td style="text-align: left;">Especifica la <abbr title="Uniform Resource Identifier. Identificador uniforme de recursos.">URI</abbr> del servidor <abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-D</code></td>
+<td style="text-align: left;">Indica el <abbr title="Distinguished Name. Nombre distinguido de una entrada LDAP.">DN</abbr> utilizado para autenticarse.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-W</code></td>
+<td style="text-align: left;">Solicita la contraseña de forma interactiva.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-f</code></td>
+<td style="text-align: left;">Especifica el archivo <abbr title="LDAP Data Interchange Format. Formato de intercambio de datos LDAP.">LDIF</abbr> que se va a importar.</td>
+</tr>
+</tbody>
+</table>
+<p>En este ejemplo utilizamos <code>localhost</code> porque la operación se realiza directamente en el servidor.</p>
+<p>Para comprobar las entradas creadas podemos ejecutar:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>ldapsearch<span class="w"> </span>-x<span class="w"> </span>-H<span class="w"> </span>ldap://localhost<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span>-D<span class="w"> </span><span class="s2">"cn=admin,dc=migration,dc=test"</span><span class="w"> </span>-W<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span>-b<span class="w"> </span><span class="s2">"dc=migration,dc=test"</span><span class="w"> </span><span class="s2">"(objectClass=*)"</span><span class="w"> </span>dn
+</span></code></pre></div>
+<h2 id="creacion-de-usuarios-y-grupos-corporativos">Creación de usuarios y grupos corporativos<a class="headerlink" href="#creacion-de-usuarios-y-grupos-corporativos" title="Permanent link">&para;</a></h2>
+<p>Para mantener la coherencia con los departamentos definidos anteriormente en Migration, utilizaremos los grupos Administración, Soporte técnico y Recursos Humanos.</p>
+<h3 id="identificadores-propuestos">Identificadores propuestos<a class="headerlink" href="#identificadores-propuestos" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Grupo <abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr></th>
+<th style="text-align: left;"><abbr title="Group Identifier. Identificador numérico de grupo.">GID</abbr></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>administracion</code></td>
+<td style="text-align: left;">5001</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>soporte</code></td>
+<td style="text-align: left;">5002</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>rrhh</code></td>
+<td style="text-align: left;">5003</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Usuario <abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr></th>
+<th style="text-align: left;"><abbr title="User Identifier. Identificador numérico de usuario en Linux.">UID</abbr> numérico</th>
+<th style="text-align: left;"><abbr title="Group Identifier. Identificador numérico de grupo.">GID</abbr> principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>blanca.ldap</code></td>
+<td style="text-align: left;">10001</td>
+<td style="text-align: left;">5001</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>alberto.ldap</code></td>
+<td style="text-align: left;">10002</td>
+<td style="text-align: left;">5002</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ana.ldap</code></td>
+<td style="text-align: left;">10003</td>
+<td style="text-align: left;">5003</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Coherencia de identificadores</p>
+<p>Los <abbr title="User Identifier. Identificador numérico de usuario en Linux.">UID</abbr> y <abbr title="Group Identifier. Identificador numérico de grupo.">GID</abbr> asignados en el directorio deben planificarse para evitar coincidencias con las cuentas y grupos locales de los equipos cliente.</p>
+<p>En este escenario utilizaremos nombres de usuario diferenciados y rangos numéricos distintos de los empleados en nuestras prácticas anteriores.</p>
+<p>Si existen grupos locales con los mismos nombres que los grupos <abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr>, deberán revisarse también esas coincidencias antes de integrar los clientes.</p>
+</div>
+<h3 id="creacion-de-un-grupo-ldap">Creación de un grupo <abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr><a class="headerlink" href="#creacion-de-un-grupo-ldap" title="Permanent link">&para;</a></h3>
+<p>Como ejemplo, crearemos el grupo correspondiente al departamento de Administración.</p>
+<p>Archivo <code>grupo-administracion.ldif</code>:</p>
+<div class="language-ldif highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">dn</span><span class="p">:</span><span class="w"> </span><span class="na">cn</span><span class="o">=</span><span class="s">administracion</span><span class="p">,</span><span class="na">ou</span><span class="o">=</span><span class="s">grupos</span><span class="p">,</span><span class="na">dc</span><span class="o">=</span><span class="s">migration</span><span class="p">,</span><span class="na">dc</span><span class="o">=</span><span class="s">test</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="na">objectClass</span><span class="p">:</span><span class="w"> </span><span class="s">posixGroup</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="na">cn</span><span class="p">:</span><span class="w"> </span><span class="s">administracion</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="na">gidNumber</span><span class="p">:</span><span class="w"> </span><span class="s">5001</span>
+</span></code></pre></div>
+<p>La entrada contiene el nombre del grupo y el identificador numérico que utilizarán los sistemas cliente.</p>
+<h3 id="creacion-de-una-cuenta-ldap">Creación de una cuenta <abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr><a class="headerlink" href="#creacion-de-una-cuenta-ldap" title="Permanent link">&para;</a></h3>
+<p>Antes de definir la cuenta, podemos generar un hash de la contraseña mediante:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>slappasswd
+</span></code></pre></div>
+<p>El sistema solicita una contraseña y genera una representación mediante hash que puede incorporarse al atributo <code>userPassword</code>.</p>
+<p>Archivo <code>usuario-blanca.ldif</code>:</p>
+<div class="language-ldif highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">dn</span><span class="p">:</span><span class="w"> </span><span class="na">uid</span><span class="o">=</span><span class="s">blanca.ldap</span><span class="p">,</span><span class="na">ou</span><span class="o">=</span><span class="s">usuarios</span><span class="p">,</span><span class="na">dc</span><span class="o">=</span><span class="s">migration</span><span class="p">,</span><span class="na">dc</span><span class="o">=</span><span class="s">test</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="na">objectClass</span><span class="p">:</span><span class="w"> </span><span class="s">inetOrgPerson</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="na">objectClass</span><span class="p">:</span><span class="w"> </span><span class="s">posixAccount</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="na">objectClass</span><span class="p">:</span><span class="w"> </span><span class="s">shadowAccount</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="na">cn</span><span class="p">:</span><span class="w"> </span><span class="s">Blanca</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="na">sn</span><span class="p">:</span><span class="w"> </span><span class="s">Pacheco</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="na">uid</span><span class="p">:</span><span class="w"> </span><span class="s">blanca.ldap</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="na">uidNumber</span><span class="p">:</span><span class="w"> </span><span class="s">10001</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="na">gidNumber</span><span class="p">:</span><span class="w"> </span><span class="s">5001</span>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="na">homeDirectory</span><span class="p">:</span><span class="w"> </span><span class="s">/home/blanca.ldap</span>
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="na">loginShell</span><span class="p">:</span><span class="w"> </span><span class="s">/bin/bash</span>
+</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="na">userPassword</span><span class="p">:</span><span class="w"> </span><span class="s">SUSTITUIR_POR_HASH_GENERADO</span>
+</span></code></pre></div>
+<p>El valor <code>SUSTITUIR_POR_HASH_GENERADO</code> debe reemplazarse por la salida completa de <code>slappasswd</code> antes de importar el archivo.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Atributo</th>
+<th style="text-align: left;">Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>cn</code></td>
+<td style="text-align: left;">Nombre común del usuario.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sn</code></td>
+<td style="text-align: left;">Apellidos.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>uid</code></td>
+<td style="text-align: left;">Nombre de acceso.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>uidNumber</code></td>
+<td style="text-align: left;">Identificador numérico del usuario.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>gidNumber</code></td>
+<td style="text-align: left;">Identificador numérico del grupo principal.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>homeDirectory</code></td>
+<td style="text-align: left;">Ruta del directorio personal.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>loginShell</code></td>
+<td style="text-align: left;">Shell de inicio de sesión.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>userPassword</code></td>
+<td style="text-align: left;">Información utilizada para la autenticación.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition danger">
+<p class="admonition-title">Protección de las credenciales</p>
+<p>No deben publicarse contraseñas reales ni hashes de usuarios en repositorios GitHub, capturas de pantalla o documentación compartida.</p>
+<p>Los hashes generados para los archivos <abbr title="LDAP Data Interchange Format. Formato de intercambio de datos LDAP.">LDIF</abbr> también deben tratarse como información sensible.</p>
+</div>
+<h3 id="incorporacion-de-las-entradas">Incorporación de las entradas<a class="headerlink" href="#incorporacion-de-las-entradas" title="Permanent link">&para;</a></h3>
+<p>Primero incorporaremos el grupo y posteriormente la cuenta:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>ldapadd<span class="w"> </span>-x<span class="w"> </span>-H<span class="w"> </span>ldap://localhost<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span>-D<span class="w"> </span><span class="s2">"cn=admin,dc=migration,dc=test"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">  </span>-W<span class="w"> </span>-f<span class="w"> </span>grupo-administracion.ldif
+</span></code></pre></div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>ldapadd<span class="w"> </span>-x<span class="w"> </span>-H<span class="w"> </span>ldap://localhost<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span>-D<span class="w"> </span><span class="s2">"cn=admin,dc=migration,dc=test"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">  </span>-W<span class="w"> </span>-f<span class="w"> </span>usuario-blanca.ldif
+</span></code></pre></div>
+<p>Podemos repetir el procedimiento para los demás departamentos y empleados, utilizando los identificadores correspondientes.</p>
+<h2 id="consulta-y-administracion-del-directorio">Consulta y administración del directorio<a class="headerlink" href="#consulta-y-administracion-del-directorio" title="Permanent link">&para;</a></h2>
+<p>Las herramientas <abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr> permiten realizar búsquedas y gestionar las entradas almacenadas.</p>
+<p>Por ejemplo, para localizar una cuenta determinada:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>ldapsearch<span class="w"> </span>-x<span class="w"> </span>-H<span class="w"> </span>ldap://localhost<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span>-D<span class="w"> </span><span class="s2">"cn=admin,dc=migration,dc=test"</span><span class="w"> </span>-W<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">  </span>-b<span class="w"> </span><span class="s2">"ou=usuarios,dc=migration,dc=test"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">  </span><span class="s2">"(uid=blanca.ldap)"</span><span class="w"> </span>uid<span class="w"> </span>uidNumber<span class="w"> </span>gidNumber<span class="w"> </span>homeDirectory
+</span></code></pre></div>
+<p>La consulta utiliza un filtro para localizar la entrada cuyo atributo <code>uid</code> corresponde al usuario indicado.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Herramienta</th>
+<th style="text-align: left;">Finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>ldapadd</code></td>
+<td style="text-align: left;">Incorporar nuevas entradas.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ldapsearch</code></td>
+<td style="text-align: left;">Consultar información del directorio.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ldapmodify</code></td>
+<td style="text-align: left;">Modificar entradas existentes.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ldapdelete</code></td>
+<td style="text-align: left;">Eliminar entradas.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ldappasswd</code></td>
+<td style="text-align: left;">Gestionar contraseñas mediante operaciones <abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ldapwhoami</code></td>
+<td style="text-align: left;">Comprobar la identidad asociada a una conexión autenticada.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>slappasswd</code></td>
+<td style="text-align: left;">Generar hashes de contraseña.</td>
+</tr>
+</tbody>
+</table>
+<p>Estas herramientas permiten administrar las identidades de los empleados desde el directorio centralizado.</p>
+<h2 id="integracion-de-los-clientes-linux">Integración de los clientes Linux<a class="headerlink" href="#integracion-de-los-clientes-linux" title="Permanent link">&para;</a></h2>
+<p>Crear usuarios en OpenLDAP no implica que los equipos cliente puedan utilizarlos automáticamente.</p>
+<p>Es necesario configurar los mecanismos que permiten consultar el directorio y autenticar a los usuarios.</p>
+<h3 id="nss-y-pam"><abbr title="Name Service Switch. Mecanismo de consulta de información del sistema.">NSS</abbr> y <abbr title="Pluggable Authentication Modules. Módulos de autenticación conectables.">PAM</abbr><a class="headerlink" href="#nss-y-pam" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Componente</th>
+<th style="text-align: left;">Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><abbr title="Name Service Switch. Mecanismo de consulta de información del sistema.">NSS</abbr> (Name Service Switch)</td>
+<td style="text-align: left;">Permite consultar información de usuarios, grupos y otras bases de datos del sistema.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Pluggable Authentication Modules. Módulos de autenticación conectables.">PAM</abbr> (Pluggable Authentication Modules)</td>
+<td style="text-align: left;">Gestiona mecanismos de autenticación, cuentas, contraseñas y sesiones.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>nslcd</code></td>
+<td style="text-align: left;">Facilita la comunicación de los módulos <abbr title="Name Service Switch. Mecanismo de consulta de información del sistema.">NSS</abbr> y <abbr title="Pluggable Authentication Modules. Módulos de autenticación conectables.">PAM</abbr> con el servidor <abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr>.</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>flowchart TD
+    A["Equipo cliente Debian"]
+    A --&gt; B["NSS - Consulta de identidades"]
+    A --&gt; C["PAM - Autenticación y sesiones"]
+    B --&gt; D["nslcd"]
+    C --&gt; D
+    D --&gt; E["Servidor OpenLDAP"]</code></pre>
+<p>Esta integración permite que Linux utilice información del directorio sin necesidad de crear previamente todas las cuentas en los archivos locales de cada equipo.</p>
+<h3 id="instalacion-de-los-paquetes-cliente">Instalación de los paquetes cliente<a class="headerlink" href="#instalacion-de-los-paquetes-cliente" title="Permanent link">&para;</a></h3>
+<p>En el equipo cliente instalaremos:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>ldap-utils<span class="w"> </span>libnss-ldapd<span class="w"> </span>libpam-ldapd
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Paquete</th>
+<th style="text-align: left;">Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>ldap-utils</code></td>
+<td style="text-align: left;">Herramientas para consultar el directorio.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>libnss-ldapd</code></td>
+<td style="text-align: left;">Integración de las identidades <abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr> con <abbr title="Name Service Switch. Mecanismo de consulta de información del sistema.">NSS</abbr>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>libpam-ldapd</code></td>
+<td style="text-align: left;">Integración de <abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr> con <abbr title="Pluggable Authentication Modules. Módulos de autenticación conectables.">PAM</abbr>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>nslcd</code></td>
+<td style="text-align: left;">Servicio utilizado por los módulos anteriores, instalado como dependencia.</td>
+</tr>
+</tbody>
+</table>
+<p>Durante la configuración se indicarán los parámetros del directorio:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parámetro</th>
+<th style="text-align: left;">Valor de referencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><abbr title="Uniform Resource Identifier. Identificador uniforme de recursos.">URI</abbr> del servidor</td>
+<td style="text-align: left;"><code>ldap://ldap.migration.test</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Base de búsqueda</td>
+<td style="text-align: left;"><code>dc=migration,dc=test</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Bases de datos <abbr title="Name Service Switch. Mecanismo de consulta de información del sistema.">NSS</abbr></td>
+<td style="text-align: left;"><code>passwd</code> y <code>group</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Seguridad del transporte</td>
+<td style="text-align: left;"><abbr title="Transport Layer Security. Protección criptográfica de comunicaciones.">TLS</abbr></td>
+</tr>
+</tbody>
+</table>
+<p>El cliente debe disponer de conectividad con el servidor y poder resolver correctamente su nombre.</p>
+<p>Los parámetros de conexión de <code>nslcd</code> se almacenan principalmente en <code>/etc/nslcd.conf</code>.</p>
+<h3 id="configuracion-de-nss">Configuración de <abbr title="Name Service Switch. Mecanismo de consulta de información del sistema.">NSS</abbr><a class="headerlink" href="#configuracion-de-nss" title="Permanent link">&para;</a></h3>
+<p>El archivo <code>/etc/nsswitch.conf</code> establece las fuentes de información utilizadas por el sistema.</p>
+<p>La configuración puede incluir <abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr> como fuente adicional de usuarios y grupos.</p>
+<p>Ejemplo simplificado:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>passwd: files ldap
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>group:  files ldap
+</span></code></pre></div>
+<p>Estas líneas son orientativas. Deben conservarse las demás fuentes necesarias que existan en la configuración original del sistema.</p>
+<p>De esta forma, Linux puede consultar tanto las cuentas locales como las almacenadas en el directorio.</p>
+<h3 id="configuracion-de-pam-y-directorios-personales">Configuración de <abbr title="Pluggable Authentication Modules. Módulos de autenticación conectables.">PAM</abbr> y directorios personales<a class="headerlink" href="#configuracion-de-pam-y-directorios-personales" title="Permanent link">&para;</a></h3>
+<p>La herramienta <code>pam-auth-update</code> permite gestionar los perfiles de integración con <abbr title="Pluggable Authentication Modules. Módulos de autenticación conectables.">PAM</abbr>.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>sudo<span class="w"> </span>pam-auth-update
+</span></code></pre></div>
+<p>Deberá comprobarse que el perfil de autenticación <abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr> está habilitado, conservando también la autenticación local.</p>
+<p>Podemos habilitar la opción de creación del directorio personal al iniciar sesión:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>Create home directory on login
+</span></code></pre></div>
+<p>Esta opción utiliza el módulo <code>pam_mkhomedir</code>, que permite generar el directorio personal de un usuario cuando inicia sesión por primera vez, si todavía no existe.</p>
+<div class="admonition note">
+<p class="admonition-title">Identidad centralizada y almacenamiento</p>
+<p>OpenLDAP centraliza la información de identidad, pero no almacena automáticamente los documentos personales de los empleados.</p>
+<p>Para disponer de los mismos archivos desde diferentes equipos serían necesarios mecanismos adicionales de almacenamiento compartido, como <abbr title="Network File System. Sistema de archivos en red.">NFS</abbr> o Samba.</p>
+</div>
+<h2 id="comprobaciones-de-funcionamiento">Comprobaciones de funcionamiento<a class="headerlink" href="#comprobaciones-de-funcionamiento" title="Permanent link">&para;</a></h2>
+<p>Una vez configurado el servidor, el cliente y la protección <abbr title="Transport Layer Security. Protección criptográfica de comunicaciones.">TLS</abbr>, podemos realizar diferentes comprobaciones.</p>
+<h3 id="consulta-del-directorio-desde-el-cliente">Consulta del directorio desde el cliente<a class="headerlink" href="#consulta-del-directorio-desde-el-cliente" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>ldapsearch<span class="w"> </span>-x<span class="w"> </span>-ZZ<span class="w"> </span>-H<span class="w"> </span>ldap://ldap.migration.test<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">  </span>-b<span class="w"> </span><span class="s2">"dc=migration,dc=test"</span><span class="w"> </span><span class="s2">"(uid=blanca.ldap)"</span><span class="w"> </span>uid
+</span></code></pre></div>
+<p>Esta consulta comprueba la comunicación con el servidor y la búsqueda de entradas, siempre que las reglas de acceso permitan consultar esa información.</p>
+<h3 id="resolucion-de-usuarios-y-grupos">Resolución de usuarios y grupos<a class="headerlink" href="#resolucion-de-usuarios-y-grupos" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>getent<span class="w"> </span>passwd<span class="w"> </span>blanca.ldap
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>getent<span class="w"> </span>group<span class="w"> </span><span class="m">5001</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>id<span class="w"> </span>blanca.ldap
+</span></code></pre></div>
+<p>Estas consultas permiten verificar que el sistema cliente puede resolver los identificadores y atributos de la cuenta <abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr>.</p>
+<p>Podemos comparar el resultado con una búsqueda en el archivo local:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>grep<span class="w"> </span><span class="s1">'^blanca.ldap:'</span><span class="w"> </span>/etc/passwd
+</span></code></pre></div>
+<p>Si la cuenta únicamente existe en el directorio <abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr>, <code>getent</code> podrá localizarla aunque no exista una entrada correspondiente en <code>/etc/passwd</code>.</p>
+<p>Esta diferencia está relacionada con los conceptos estudiados en el apartado de <a href="../../usuarios-permisos/usuarios/identificacion/">identificación y consulta de usuarios</a>.</p>
+<h3 id="comprobacion-de-las-credenciales">Comprobación de las credenciales<a class="headerlink" href="#comprobacion-de-las-credenciales" title="Permanent link">&para;</a></h3>
+<p>Una consulta mediante <code>getent</code> no demuestra por sí sola que la autenticación funcione correctamente.</p>
+<p>Para comprobar las credenciales directamente frente al directorio podemos utilizar:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>ldapwhoami<span class="w"> </span>-x<span class="w"> </span>-ZZ<span class="w"> </span>-H<span class="w"> </span>ldap://ldap.migration.test<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">  </span>-D<span class="w"> </span><span class="s2">"uid=blanca.ldap,ou=usuarios,dc=migration,dc=test"</span><span class="w"> </span>-W
+</span></code></pre></div>
+<p>Finalmente, desde una cuenta ordinaria del cliente podemos probar el inicio de una shell con la cuenta <abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>su<span class="w"> </span>-<span class="w"> </span>blanca.ldap
+</span></code></pre></div>
+<p>Si la autenticación se realiza correctamente, podremos comprobar su identidad y entorno:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>whoami
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>id
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="nb">pwd</span>
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="nb">echo</span><span class="w"> </span><span class="nv">$HOME</span>
+</span></code></pre></div>
+<pre class="mermaid"><code>flowchart TD
+    A["Servidor LDAP disponible"] --&gt; B["Consulta mediante ldapsearch"]
+    B --&gt; C["Resolución mediante getent"]
+    C --&gt; D["Comprobación de credenciales"]
+    D --&gt; E["Inicio de sesión mediante PAM"]
+    E --&gt; F["Verificación del entorno personal"]</code></pre>
+<h2 id="seguridad-en-las-comunicaciones-ldap">Seguridad en las comunicaciones <abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr><a class="headerlink" href="#seguridad-en-las-comunicaciones-ldap" title="Permanent link">&para;</a></h2>
+<p>Las comunicaciones entre los equipos cliente y el servidor deben protegerse para evitar la exposición de credenciales e información del directorio.</p>
+<p><abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr> admite mecanismos de protección mediante <abbr title="Transport Layer Security. Protección criptográfica de comunicaciones.">TLS</abbr>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Modalidad</th>
+<th style="text-align: left;">Puerto habitual</th>
+<th style="text-align: left;">Características</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr></td>
+<td style="text-align: left;">389</td>
+<td style="text-align: left;">Comunicación <abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr> que requiere protección adicional para garantizar la confidencialidad.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr> con StartTLS</td>
+<td style="text-align: left;">389</td>
+<td style="text-align: left;">Establece una comunicación protegida mediante <abbr title="Transport Layer Security. Protección criptográfica de comunicaciones.">TLS</abbr>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="LDAP protegido mediante TLS desde el inicio de la conexión.">LDAPS</abbr></td>
+<td style="text-align: left;">636</td>
+<td style="text-align: left;">Establece <abbr title="Transport Layer Security. Protección criptográfica de comunicaciones.">TLS</abbr> desde el inicio de la conexión.</td>
+</tr>
+</tbody>
+</table>
+<p>La opción <code>-ZZ</code> de las herramientas <abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr> exige que la negociación StartTLS se complete correctamente.</p>
+<p>Para utilizarla es necesario configurar previamente los certificados del servidor y establecer la confianza correspondiente en los clientes.</p>
+<div class="admonition warning">
+<p class="admonition-title">Seguridad del directorio</p>
+<p>En un entorno empresarial no deben transmitirse credenciales mediante conexiones <abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr> sin protección.</p>
+<p>También deben configurarse adecuadamente los controles de acceso al directorio, proteger las cuentas administrativas y evitar que los usuarios puedan consultar información que no necesitan.</p>
+<p>La configuración completa de certificados, reglas de acceso y políticas de contraseña queda fuera del alcance de este ejemplo introductorio.</p>
+</div>
+<h2 id="autenticacion-y-autorizacion">Autenticación y autorización<a class="headerlink" href="#autenticacion-y-autorizacion" title="Permanent link">&para;</a></h2>
+<p>Es importante diferenciar dos conceptos fundamentales.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Concepto</th>
+<th style="text-align: left;">Pregunta que responde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Identificación</td>
+<td style="text-align: left;">¿Qué usuario pretende acceder al sistema?</td>
+</tr>
+<tr>
+<td style="text-align: left;">Autenticación</td>
+<td style="text-align: left;">¿Puede demostrar que es quien afirma ser?</td>
+</tr>
+<tr>
+<td style="text-align: left;">Autorización</td>
+<td style="text-align: left;">¿Qué operaciones puede realizar sobre los recursos?</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>flowchart LR
+    A["Empleado"] --&gt; B["Identificación"]
+    B --&gt; C["Autenticación"]
+    C --&gt; D["Autorización"]
+    D --&gt; E["Acceso al recurso"]</code></pre>
+<p>OpenLDAP puede formar parte de los mecanismos de identificación y autenticación de los empleados.</p>
+<p>Los permisos de los recursos, como los gestionados mediante <code>chmod</code> y <code>chown</code>, continúan siendo necesarios para controlar las operaciones autorizadas sobre los archivos y directorios.</p>
+<h2 id="ventajas-y-consideraciones-empresariales">Ventajas y consideraciones empresariales<a class="headerlink" href="#ventajas-y-consideraciones-empresariales" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Ventajas</th>
+<th style="text-align: left;">Aspectos que deben tenerse en cuenta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Gestión centralizada de identidades.</td>
+<td style="text-align: left;">Dependencia de la disponibilidad del directorio.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mayor coherencia de usuarios y grupos.</td>
+<td style="text-align: left;">Planificación de identificadores <abbr title="User Identifier. Identificador numérico de usuario en Linux.">UID</abbr> y <abbr title="Group Identifier. Identificador numérico de grupo.">GID</abbr>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Simplificación de altas y bajas.</td>
+<td style="text-align: left;">Protección de las comunicaciones.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Integración de diferentes equipos.</td>
+<td style="text-align: left;">Configuración de <abbr title="Name Service Switch. Mecanismo de consulta de información del sistema.">NSS</abbr> y <abbr title="Pluggable Authentication Modules. Módulos de autenticación conectables.">PAM</abbr> en los clientes.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Administración organizada de las identidades.</td>
+<td style="text-align: left;">Copias de seguridad y mantenimiento del servicio.</td>
+</tr>
+</tbody>
+</table>
+<p>La incorporación de OpenLDAP permite plantear una transición desde la administración individual de equipos hacia un modelo empresarial en el que las identidades se gestionan de manera coordinada.</p>
+<h2 id="documentacion-de-consulta">Documentación de consulta<a class="headerlink" href="#documentacion-de-consulta" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://www.openldap.org/doc/">Documentación oficial de OpenLDAP</a></li>
+<li><a href="https://wiki.debian.org/LDAP/NSS">Integración <abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr> y <abbr title="Name Service Switch. Mecanismo de consulta de información del sistema.">NSS</abbr> en Debian</a></li>
+<li><a href="https://wiki.debian.org/LDAP/PAM">Integración <abbr title="Lightweight Directory Access Protocol. Protocolo de acceso a directorios.">LDAP</abbr> y <abbr title="Pluggable Authentication Modules. Módulos de autenticación conectables.">PAM</abbr> en Debian</a></li>
+<li><a href="https://manpages.debian.org/">Manuales de Debian</a></li>
+</ul>
+<p><a href="../">Volver a Administración del sistema</a>
+<a href="../../redes-seguridad/">Continuar con redes y seguridad</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie" >
+        
+          
+          <a href="../software-servicios/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Software y servicios">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Software y servicios
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../redes-seguridad/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: Redes y seguridad">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                Redes y seguridad
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Migration · Proyecto académico ASIR
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

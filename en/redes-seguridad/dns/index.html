@@ -1,0 +1,3342 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Practical guide to migrating to, using, administering and securing Linux in business environments">
+      
+      
+        <meta name="author" content="Alberto Ruiz Galera and Blanca Pacheco Cabrera">
+      
+      
+        <link rel="canonical" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/redes-seguridad/dns/">
+      
+      
+        <link rel="prev" href="../redes-dhcp/">
+      
+      
+        <link rel="next" href="../ciberseguridad/">
+      
+      
+        
+          <link rel="alternate" href="../../../redes-seguridad/dns/" hreflang="es">
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../../../imagenes/identidad/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>DNS and name resolution - Migration</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:300,300i,400,400i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+    <script>
+      (function () {
+        var abrir = XMLHttpRequest.prototype.open;
+        XMLHttpRequest.prototype.open = function (metodo, url) {
+          var ruta = String(url);
+          if (/\/search\/search_index\.json$/.test(ruta) && ruta.indexOf("/en/search/") === -1) {
+            arguments[1] = ruta.replace(/search\/search_index\.json$/, "en/search/search_index.json");
+          }
+          return abrir.apply(this, arguments);
+        };
+      })();
+    </script>
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="migration" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#dns-and-name-resolution" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../" title="Migration" class="md-header__button md-logo" aria-label="Migration" data-md-component="logo">
+      
+  <img src="../../../imagenes/identidad/logo-migration.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Migration
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              DNS and name resolution
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="migration" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <nav class="md-header__option mg-idioma" aria-label="Select language">
+  
+    
+    <a href="../../../redes-seguridad/dns/" hreflang="es" lang="es"
+       class="mg-idioma__opcion"
+       title="Español">
+      ES
+    </a>
+  
+    
+    <a href="./" hreflang="en" lang="en"
+       class="mg-idioma__opcion mg-idioma__opcion--activa"
+       title="English" aria-current="true">
+      EN
+    </a>
+  
+</nav>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../introduccion/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Getting to know Linux
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../primeros-pasos/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  First steps
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../usuarios-permisos/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Users, groups and permissions
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../administracion/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  System administration
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Networks and security
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../recursos/glosario-referencias/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Resources
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="Migration" class="md-nav__button md-logo" aria-label="Migration" data-md-component="logo">
+      
+  <img src="../../../imagenes/identidad/logo-migration.svg" alt="logo">
+
+    </a>
+    Migration
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../introduccion/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting to know Linux
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting to know Linux
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../introduccion/distribuciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Main distributions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../introduccion/windows-linux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows, GUI and terminal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../introduccion/sistema-archivos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../primeros-pasos/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First steps
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    First steps
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../primeros-pasos/instalacion/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installing Debian
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Installing Debian
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/instalacion/virtualbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preparing VirtualBox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/instalacion/debian/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Step-by-step installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/instalacion/comprobaciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Checks and fine-tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../primeros-pasos/terminal/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First steps with the terminal
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    First steps with the terminal
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/terminal/fundamentos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basics and first commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/terminal/exploracion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exploring files and directories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/terminal/navegacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigating between directories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/terminal/ayuda-historial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Help and history
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../primeros-pasos/archivos/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Managing files and directories
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Managing files and directories
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/archivos/creacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Creating files and directories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/archivos/consulta-edicion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viewing and editing files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/archivos/copia-movimiento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Copying, moving and renaming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/archivos/busqueda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Searching for files and content
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/archivos/eliminacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deleting files and directories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../usuarios-permisos/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users, groups and permissions
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Users, groups and permissions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../usuarios-permisos/usuarios/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User management
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User management
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/usuarios/identificacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Identification and lookup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/usuarios/creacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Creating accounts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/usuarios/cambio-identidad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Switching identity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/usuarios/gestion-cuentas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Account management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/usuarios/eliminacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deleting accounts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/grupos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Group management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/propiedad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File and directory ownership
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/permisos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Permission management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/privilegios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administrative privileges
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../administracion/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System administration
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    System administration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administracion/herramientas-empresa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Business tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administracion/software-servicios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software and services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administracion/openldap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Centralized authentication with OpenLDAP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networks and security
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networks and security
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../redes-dhcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networks and DHCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS and name resolution
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS and name resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-the-dns-service-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the DNS service works
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How the DNS service works">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-name-resolution-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The name resolution process
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#public-dns-and-internal-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public DNS and internal DNS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dns-zones-and-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DNS zones and records
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DNS zones and records">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#main-record-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Main record types
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dns-cache-and-ttl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DNS cache and TTL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#relationship-between-dhcp-and-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relationship between DHCP and DNS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Relationship between DHCP and DNS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dynamic-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dynamic DNS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lookup-and-troubleshooting-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lookup and troubleshooting tools
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Lookup and troubleshooting tools">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#viewing-the-local-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Viewing the local configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resolution-with-getent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resolution with getent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#queries-with-nslookup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Queries with nslookup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#queries-with-dig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Queries with dig
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reverse-resolution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reverse resolution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#example-configuration-of-a-dns-server-with-bind9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example configuration of a DNS server with BIND9
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Example configuration of a DNS server with BIND9">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reference-scenario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference scenario
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installing-bind9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installing BIND9
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#declaring-the-zones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Declaring the zones
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuring-the-forward-zone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuring the forward zone
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuring-the-reverse-zone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuring the reverse zone
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validating-the-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validating the configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#checking-the-zones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking the zones
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting-dns-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting DNS problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#good-business-practices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Good business practices
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reference-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference documentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ciberseguridad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cybersecurity and maintenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Resources
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recursos/glosario-referencias/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.5c-1.35-.85-3.8-1.5-5.5-1.5-1.65 0-3.35.3-4.75 1.05-.1.05-.15.05-.25.05-.25 0-.5-.25-.5-.5V6c.6-.45 1.25-.75 2-1 1.11-.35 2.33-.5 3.5-.5 1.95 0 4.05.4 5.5 1.5 1.45-1.1 3.55-1.5 5.5-1.5 1.17 0 2.39.15 3.5.5.75.25 1.4.55 2 1v14.6c0 .25-.25.5-.5.5-.1 0-.15 0-.25-.05-1.4-.75-3.1-1.05-4.75-1.05-1.7 0-4.15.65-5.5 1.5M12 8v11.5c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5V7c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5m1 3.5c1.11-.68 2.6-1 4.5-1 .91 0 1.76.09 2.5.28V9.23c-.87-.15-1.71-.23-2.5-.23q-2.655 0-4.5.84zm4.5.17c-1.71 0-3.21.26-4.5.79v1.69c1.11-.65 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24v-1.5c-.87-.16-1.71-.23-2.5-.23m2.5 2.9c-.87-.16-1.71-.24-2.5-.24-1.83 0-3.33.27-4.5.8v1.69c1.11-.66 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary and references
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recursos/mejoras-futuras/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future improvements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-the-dns-service-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How the DNS service works
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How the DNS service works">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-name-resolution-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The name resolution process
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#public-dns-and-internal-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public DNS and internal DNS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dns-zones-and-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DNS zones and records
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DNS zones and records">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#main-record-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Main record types
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dns-cache-and-ttl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DNS cache and TTL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#relationship-between-dhcp-and-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relationship between DHCP and DNS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Relationship between DHCP and DNS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dynamic-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dynamic DNS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lookup-and-troubleshooting-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lookup and troubleshooting tools
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Lookup and troubleshooting tools">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#viewing-the-local-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Viewing the local configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resolution-with-getent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resolution with getent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#queries-with-nslookup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Queries with nslookup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#queries-with-dig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Queries with dig
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reverse-resolution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reverse resolution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#example-configuration-of-a-dns-server-with-bind9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example configuration of a DNS server with BIND9
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Example configuration of a DNS server with BIND9">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reference-scenario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference scenario
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installing-bind9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installing BIND9
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#declaring-the-zones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Declaring the zones
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuring-the-forward-zone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuring the forward zone
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuring-the-reverse-zone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuring the reverse zone
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validating-the-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validating the configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#checking-the-zones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking the zones
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting-dns-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting DNS problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#good-business-practices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Good business practices
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reference-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference documentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+  
+  
+                  
+
+
+
+<h1 id="dns-and-name-resolution"><abbr title="Domain Name System.">DNS</abbr> and name resolution<a class="headerlink" href="#dns-and-name-resolution" title="Permanent link">&para;</a></h1>
+<p>As we saw in the <a href="../redes-dhcp/">Networks and <abbr title="Dynamic Host Configuration Protocol.">DHCP</abbr></a> section, computers need a suitable <abbr title="Internet Protocol.">IP</abbr> configuration in order to communicate.</p>
+<p>However, it is easier for employees to access a resource through a name such as <code>intranet.migration.test</code> than to remember its <abbr title="Internet Protocol.">IP</abbr> address.</p>
+<p>The <abbr title="Domain Name System.">DNS</abbr> service (Domain Name System) lets you look up information associated with domain names, including the <abbr title="Internet Protocol.">IP</abbr> addresses of computers and services.</p>
+<p>In a business environment, it makes it easier to access internal resources and avoids having to maintain name resolution files manually on each computer.</p>
+<h2 id="how-the-dns-service-works">How the <abbr title="Domain Name System.">DNS</abbr> service works<a class="headerlink" href="#how-the-dns-service-works" title="Permanent link">&para;</a></h2>
+<p><abbr title="Domain Name System.">DNS</abbr> is a hierarchical and distributed system for organising and looking up information about domain names.</p>
+<p>Its main functions include:</p>
+<ul>
+<li>Forward resolution: obtaining an <abbr title="Internet Protocol.">IP</abbr> address from a name.</li>
+<li>Reverse resolution: obtaining the name associated with an <abbr title="Internet Protocol.">IP</abbr> address.</li>
+<li>Identifying mail servers.</li>
+<li>Locating certain services.</li>
+<li>Creating aliases to make resources easier to access.</li>
+</ul>
+<h3 id="the-name-resolution-process">The name resolution process<a class="headerlink" href="#the-name-resolution-process" title="Permanent link">&para;</a></h3>
+<p>When a user tries to access a resource by its name, the system must obtain the information needed to locate it.</p>
+<p>In a public <abbr title="Domain Name System.">DNS</abbr> query, the process may involve different components.</p>
+<pre class="mermaid"><code>flowchart TD
+    A["Client computer"] --&gt; B["Local resolution"]
+    B --&gt; C{"Name resolved?"}
+    C --&gt;|Yes| H["Answer to the user"]
+    C --&gt;|No| D["DNS resolver"]
+    D --&gt; E{"Answer available in cache?"}
+    E --&gt;|Yes| H
+    E --&gt;|No| F["Query to root and TLD servers"]
+    F --&gt; G["Authoritative server"]
+    G --&gt; D</code></pre>
+<p>The main elements involved are:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Component</th>
+<th style="text-align: left;">Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><abbr title="Domain Name System.">DNS</abbr> client</td>
+<td style="text-align: left;">Requests the resolution of a name.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Recursive resolver</td>
+<td style="text-align: left;">Obtains the answer using the sources available.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Root servers</td>
+<td style="text-align: left;">Direct queries towards the top-level domain servers.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Top-Level Domain.">TLD</abbr> servers</td>
+<td style="text-align: left;">Provide referrals to the servers responsible for the requested domain.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Authoritative server</td>
+<td style="text-align: left;">Provides information about the <abbr title="Domain Name System.">DNS</abbr> zones it manages.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Domain Name System.">DNS</abbr> cache</td>
+<td style="text-align: left;">Temporarily keeps answers obtained earlier.</td>
+</tr>
+</tbody>
+</table>
+<p>Not every query needs to go through the whole hierarchy, since it can be resolved with information stored in cache or with zones known to the server.</p>
+<h2 id="public-dns-and-internal-dns">Public <abbr title="Domain Name System.">DNS</abbr> and internal <abbr title="Domain Name System.">DNS</abbr><a class="headerlink" href="#public-dns-and-internal-dns" title="Permanent link">&para;</a></h2>
+<p>An organisation can use <abbr title="Domain Name System.">DNS</abbr> both to access Internet resources and to locate its own services.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Public <abbr title="Domain Name System.">DNS</abbr></label><label for="__tabbed_1_2">Internal <abbr title="Domain Name System.">DNS</abbr></label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Resolves names available through the public Internet infrastructure.</p>
+<p>Examples:</p>
+<ul>
+<li><code>debian.org</code></li>
+<li><code>www.libreoffice.org</code></li>
+<li><code>www.kernel.org</code></li>
+</ul>
+</div>
+<div class="tabbed-block">
+<p>Organises the names of computers and services in a private infrastructure.</p>
+<p>Migration examples:</p>
+<ul>
+<li><code>server01.migration.test</code></li>
+<li><code>ldap.migration.test</code></li>
+<li><code>intranet.migration.test</code></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Lab domain</p>
+<p>We will use <code>migration.test</code> as the reference domain for our network examples.</p>
+<p>The <code>.test</code> domain is reserved for testing and does not require registering a public domain on the Internet.</p>
+<p>Its resolution must be configured within the lab infrastructure.</p>
+</div>
+<h2 id="dns-zones-and-records"><abbr title="Domain Name System.">DNS</abbr> zones and records<a class="headerlink" href="#dns-zones-and-records" title="Permanent link">&para;</a></h2>
+<p>A <abbr title="Domain Name System.">DNS</abbr> zone contains information about a part of the namespace managed by one or more authoritative servers.</p>
+<p>Within each zone, information is organised in resource records.</p>
+<h3 id="main-record-types">Main record types<a class="headerlink" href="#main-record-types" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Record</th>
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><code>A</code></td>
+<td style="text-align: left;">Associates a name with an <abbr title="Internet Protocol version 4.">IPv4</abbr> address.</td>
+<td style="text-align: left;"><code>server01.migration.test</code> → <code>192.168.10.2</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>AAAA</code></td>
+<td style="text-align: left;">Associates a name with an <abbr title="Internet Protocol version 6.">IPv6</abbr> address.</td>
+<td style="text-align: left;"><code>server01.migration.test</code> → <code>fd00:192:168:10::2</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>PTR</code></td>
+<td style="text-align: left;">Associates an <abbr title="Internet Protocol.">IP</abbr> address with a name through reverse resolution.</td>
+<td style="text-align: left;"><code>192.168.10.2</code> → <code>server01.migration.test</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>CNAME</code></td>
+<td style="text-align: left;">Defines an alias that points to another name.</td>
+<td style="text-align: left;"><code>ldap.migration.test</code> → <code>server01.migration.test</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>MX</code></td>
+<td style="text-align: left;">Identifies a domain's mail servers.</td>
+<td style="text-align: left;"><code>migration.test</code> → <code>mail.migration.test</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>NS</code></td>
+<td style="text-align: left;">Identifies a zone's authoritative servers.</td>
+<td style="text-align: left;"><code>ns1.migration.test</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>SOA</code></td>
+<td style="text-align: left;">Contains administrative information and zone parameters.</td>
+<td style="text-align: left;">Serial number and refresh times.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>TXT</code></td>
+<td style="text-align: left;">Publishes text information associated with a name.</td>
+<td style="text-align: left;">Mail policies or service verifications.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title"><abbr title="Canonical Name. DNS alias record.">CNAME</abbr> records</p>
+<p>A name defined as an alias with a <abbr title="Canonical Name. DNS alias record.">CNAME</abbr> record must not have other ordinary records associated with the same name.</p>
+<p>For example, we must not define both an A record and a <abbr title="Canonical Name. DNS alias record.">CNAME</abbr> record for <code>ldap.migration.test</code>.</p>
+</div>
+<h2 id="dns-cache-and-ttl"><abbr title="Domain Name System.">DNS</abbr> cache and <abbr title="Time To Live.">TTL</abbr><a class="headerlink" href="#dns-cache-and-ttl" title="Permanent link">&para;</a></h2>
+<p>To avoid repeating the same queries over and over, <abbr title="Domain Name System.">DNS</abbr> resolvers can temporarily store the answers they obtain.</p>
+<p>The <abbr title="Time To Live.">TTL</abbr> (Time To Live) parameter indicates how long a record can be kept in cache.</p>
+<p>For example, a <abbr title="Time To Live.">TTL</abbr> of 3600 seconds lets an answer be kept for one hour from when it was obtained, unless an additional policy reduces that time.</p>
+<p>This feature improves name resolution performance, although it also means that certain changes may take a while to become visible to clients that still hold older information in cache.</p>
+<h2 id="relationship-between-dhcp-and-dns">Relationship between <abbr title="Dynamic Host Configuration Protocol.">DHCP</abbr> and <abbr title="Domain Name System.">DNS</abbr><a class="headerlink" href="#relationship-between-dhcp-and-dns" title="Permanent link">&para;</a></h2>
+<p><abbr title="Dynamic Host Configuration Protocol.">DHCP</abbr> provides computers with network configuration parameters, including the addresses of the <abbr title="Domain Name System.">DNS</abbr> servers they should use.</p>
+<p><abbr title="Domain Name System.">DNS</abbr>, for its part, makes it easier to locate resources by name.</p>
+<pre class="mermaid"><code>flowchart TD
+    A["Linux client"] --&gt;|Requests configuration| B["DHCP server"]
+    B --&gt;|IP and DNS parameters| A
+    A --&gt;|Looks up a name| C["DNS server"]
+    C --&gt;|DNS answer| A
+    A --&gt;|Accesses the service| D["Business resource"]</code></pre>
+<p>The two services are independent, but they can work together.</p>
+<h3 id="dynamic-dns">Dynamic <abbr title="Domain Name System.">DNS</abbr><a class="headerlink" href="#dynamic-dns" title="Permanent link">&para;</a></h3>
+<p>Dynamic <abbr title="Domain Name System.">DNS</abbr> (<abbr title="Dynamic DNS. Dynamic updating of DNS records.">DDNS</abbr>) automatically updates certain records when the <abbr title="Internet Protocol.">IP</abbr> configuration of computers changes.</p>
+<p>In a business infrastructure, the <abbr title="Dynamic Host Configuration Protocol.">DHCP</abbr> server or the clients themselves can carry out these updates, provided there is a configuration that authorises them.</p>
+<div class="admonition warning">
+<p class="admonition-title">Dynamic updates</p>
+<p>Using <abbr title="Dynamic Host Configuration Protocol.">DHCP</abbr> does not mean that <abbr title="Domain Name System.">DNS</abbr> records are updated automatically.</p>
+<p>This requires explicitly configuring the update mechanisms and establishing suitable security controls.</p>
+</div>
+<h2 id="lookup-and-troubleshooting-tools">Lookup and troubleshooting tools<a class="headerlink" href="#lookup-and-troubleshooting-tools" title="Permanent link">&para;</a></h2>
+<p>Linux provides various tools for checking name resolution.</p>
+<p>On Debian we can install the <abbr title="Domain Name System.">DNS</abbr> lookup utilities with:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>dnsutils
+</span></code></pre></div>
+<h3 id="viewing-the-local-configuration">Viewing the local configuration<a class="headerlink" href="#viewing-the-local-configuration" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>cat<span class="w"> </span>/etc/resolv.conf
+</span></code></pre></div>
+<p>On computers managed by NetworkManager we can also use:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>nmcli<span class="w"> </span>device<span class="w"> </span>show
+</span></code></pre></div>
+<p>If the system uses systemd-resolved, we can check its status with:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>resolvectl<span class="w"> </span>status
+</span></code></pre></div>
+<h3 id="resolution-with-getent">Resolution with getent<a class="headerlink" href="#resolution-with-getent" title="Permanent link">&para;</a></h3>
+<p>The <code>getent</code> command queries the resolution sources configured on the system through <abbr title="Name Service Switch. Mechanism for looking up system information.">NSS</abbr>.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>getent<span class="w"> </span>hosts<span class="w"> </span>debian.org
+</span></code></pre></div>
+<p>This query may use <abbr title="Domain Name System.">DNS</abbr>, local files or other sources, depending on the configuration of <code>/etc/nsswitch.conf</code>.</p>
+<h3 id="queries-with-nslookup">Queries with nslookup<a class="headerlink" href="#queries-with-nslookup" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>nslookup<span class="w"> </span>debian.org
+</span></code></pre></div>
+<p>We can also choose a specific <abbr title="Domain Name System.">DNS</abbr> server:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>nslookup<span class="w"> </span>ldap.migration.test<span class="w"> </span><span class="m">192</span>.168.10.2
+</span></code></pre></div>
+<p>This second example requires the internal server to be configured and reachable.</p>
+<h3 id="queries-with-dig">Queries with dig<a class="headerlink" href="#queries-with-dig" title="Permanent link">&para;</a></h3>
+<p>The <code>dig</code> command provides detailed information about <abbr title="Domain Name System.">DNS</abbr> answers.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>dig<span class="w"> </span>debian.org<span class="w"> </span>A
+</span></code></pre></div>
+<p>We can make queries of different types:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>dig<span class="w"> </span>debian.org<span class="w"> </span>MX
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>dig<span class="w"> </span>debian.org<span class="w"> </span>NS
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>dig<span class="w"> </span>debian.org<span class="w"> </span>AAAA
+</span></code></pre></div>
+<p>We can also query our reference server directly:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>dig<span class="w"> </span>@192.168.10.2<span class="w"> </span>ldap.migration.test
+</span></code></pre></div>
+<p>The <code>+short</code> option gives a more concise answer.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>dig<span class="w"> </span>debian.org<span class="w"> </span>+short
+</span></code></pre></div>
+<h3 id="reverse-resolution">Reverse resolution<a class="headerlink" href="#reverse-resolution" title="Permanent link">&para;</a></h3>
+<p>To look up the name associated with an <abbr title="Internet Protocol.">IP</abbr> address we will use:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>dig<span class="w"> </span>-x<span class="w"> </span><span class="m">192</span>.168.10.2
+</span></code></pre></div>
+<p>This operation requires the corresponding <abbr title="Pointer. Record used in reverse DNS resolution.">PTR</abbr> record to exist.</p>
+<h2 id="example-configuration-of-a-dns-server-with-bind9">Example configuration of a <abbr title="Domain Name System.">DNS</abbr> server with BIND9<a class="headerlink" href="#example-configuration-of-a-dns-server-with-bind9" title="Permanent link">&para;</a></h2>
+<p>BIND9 is a <abbr title="Domain Name System.">DNS</abbr> server implementation that can manage authoritative zones and carry out recursive resolution, depending on its configuration.</p>
+<p>In this example we will use an authoritative server for Migration's internal names.</p>
+<h3 id="reference-scenario">Reference scenario<a class="headerlink" href="#reference-scenario" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Element</th>
+<th style="text-align: left;">Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><abbr title="Domain Name System.">DNS</abbr> server</td>
+<td style="text-align: left;"><code>ns1.migration.test</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Internet Protocol.">IP</abbr> address</td>
+<td style="text-align: left;"><code>192.168.10.2</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Internal network</td>
+<td style="text-align: left;"><code>192.168.10.0/24</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Forward zone</td>
+<td style="text-align: left;"><code>migration.test</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Reverse zone</td>
+<td style="text-align: left;"><code>10.168.192.in-addr.arpa</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Scope of the example</p>
+<p>The following procedure is a guideline configuration for an isolated lab.</p>
+<p>It does not represent an installation verified on our virtual machine.</p>
+</div>
+<h3 id="installing-bind9">Installing BIND9<a class="headerlink" href="#installing-bind9" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>bind9<span class="w"> </span>bind9-utils<span class="w"> </span>dnsutils
+</span></code></pre></div>
+<p>The configuration files are usually found in <code>/etc/bind/</code>.</p>
+<h3 id="declaring-the-zones">Declaring the zones<a class="headerlink" href="#declaring-the-zones" title="Permanent link">&para;</a></h3>
+<p>In the <code>/etc/bind/named.conf.local</code> file we can declare the zones our server will manage.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>zone "migration.test" {
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    type master;
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    file "/etc/bind/db.migration.test";
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>};
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>zone "10.168.192.in-addr.arpa" {
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>    type master;
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>    file "/etc/bind/db.10.168.192";
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>};
+</span></code></pre></div>
+<p>The first zone resolves names to <abbr title="Internet Protocol.">IP</abbr> addresses.</p>
+<p>The second configures reverse resolution for the addresses in the <code>192.168.10.0/24</code> network.</p>
+<h3 id="configuring-the-forward-zone">Configuring the forward zone<a class="headerlink" href="#configuring-the-forward-zone" title="Permanent link">&para;</a></h3>
+<p>File <code>/etc/bind/db.migration.test</code>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>$TTL 3600
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>@ IN SOA ns1.migration.test. admin.migration.test. (
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>    2026120201 ; Serial
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>    3600       ; Refresh
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    1800       ; Retry
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>    604800     ; Expire
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>    3600       ; Negative caching TTL
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>)
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>
+</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>@        IN NS     ns1.migration.test.
+</span><span id="__span-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>
+</span><span id="__span-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a>ns1      IN A      192.168.10.2
+</span><span id="__span-14-14"><a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>server01 IN A      192.168.10.2
+</span><span id="__span-14-15"><a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>
+</span><span id="__span-14-16"><a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a>ldap     IN CNAME  server01.migration.test.
+</span><span id="__span-14-17"><a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a>intranet IN CNAME  server01.migration.test.
+</span></code></pre></div>
+<p>The file defines the name server, the address of the main server and several aliases associated with it.</p>
+<p>The existence of these records does not mean that the <abbr title="Lightweight Directory Access Protocol.">LDAP</abbr> or web services are installed and running.</p>
+<h3 id="configuring-the-reverse-zone">Configuring the reverse zone<a class="headerlink" href="#configuring-the-reverse-zone" title="Permanent link">&para;</a></h3>
+<p>File <code>/etc/bind/db.10.168.192</code>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>$TTL 3600
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>@ IN SOA ns1.migration.test. admin.migration.test. (
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>    2026120201
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>    3600
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>    1800
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>    604800
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>    3600
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>)
+</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>
+</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>@ IN NS ns1.migration.test.
+</span><span id="__span-15-12"><a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a>
+</span><span id="__span-15-13"><a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a>2 IN PTR server01.migration.test.
+</span></code></pre></div>
+<p>The <abbr title="Pointer. Record used in reverse DNS resolution.">PTR</abbr> record associates the address <code>192.168.10.2</code> with the name <code>server01.migration.test</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Serial number and absolute names</p>
+<p>The serial number in the <abbr title="Start of Authority. Authority record of a DNS zone.">SOA</abbr> record must be incremented whenever the zone is modified.</p>
+<p>Absolute domain names in zone files end with a dot so that the origin domain is not automatically appended to them.</p>
+</div>
+<h3 id="validating-the-configuration">Validating the configuration<a class="headerlink" href="#validating-the-configuration" title="Permanent link">&para;</a></h3>
+<p>Before applying the changes, we must check the syntax.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>sudo<span class="w"> </span>named-checkconf
+</span></code></pre></div>
+<p>We then validate the two zones:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>sudo<span class="w"> </span>named-checkzone<span class="w"> </span>migration.test<span class="w"> </span>/etc/bind/db.migration.test
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>sudo<span class="w"> </span>named-checkzone<span class="w"> </span><span class="m">10</span>.168.192.in-addr.arpa<span class="w"> </span>/etc/bind/db.10.168.192
+</span></code></pre></div>
+<p>Once the configuration has been validated, we can restart the service:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>named
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>systemctl<span class="w"> </span>status<span class="w"> </span>named<span class="w"> </span>--no-pager
+</span></code></pre></div>
+<h3 id="checking-the-zones">Checking the zones<a class="headerlink" href="#checking-the-zones" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>dig<span class="w"> </span>@192.168.10.2<span class="w"> </span>server01.migration.test<span class="w"> </span>A
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>dig<span class="w"> </span>@192.168.10.2<span class="w"> </span>ldap.migration.test
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>dig<span class="w"> </span>@192.168.10.2<span class="w"> </span>migration.test<span class="w"> </span>SOA
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>dig<span class="w"> </span>@192.168.10.2<span class="w"> </span>-x<span class="w"> </span><span class="m">192</span>.168.10.2
+</span></code></pre></div>
+<p>These queries verify the forward records, the aliases, the administrative information and reverse resolution.</p>
+<div class="admonition warning">
+<p class="admonition-title"><abbr title="Domain Name System.">DNS</abbr> server security</p>
+<p>The server should limit queries and recursive access according to the organisation's needs.</p>
+<p>This scenario assumes an isolated internal network.</p>
+<p>A recursive resolver must not be exposed to the Internet without the corresponding access controls.</p>
+</div>
+<h2 id="troubleshooting-dns-problems">Troubleshooting <abbr title="Domain Name System.">DNS</abbr> problems<a class="headerlink" href="#troubleshooting-dns-problems" title="Permanent link">&para;</a></h2>
+<p>When an employee cannot access a resource by its name, it helps to distinguish connectivity problems from resolution problems.</p>
+<pre class="mermaid"><code>flowchart TD
+    A["A resource cannot be accessed"] --&gt; B["Check connectivity by IP"]
+    B --&gt; C{"Is there connectivity?"}
+    C --&gt;|No| D["Review interfaces, routes and firewall"]
+    C --&gt;|Yes| E["Look up the name with dig"]
+    E --&gt; F{"Correct DNS answer?"}
+    F --&gt;|No| G["Review resolver, server and records"]
+    F --&gt;|Yes| H["Check the destination service"]</code></pre>
+<p>You also need to check that the <abbr title="Domain Name System.">DNS</abbr> server is reachable and that the firewall allows the necessary queries on <abbr title="User Datagram Protocol.">UDP</abbr> and <abbr title="Transmission Control Protocol.">TCP</abbr> port 53.</p>
+<h2 id="good-business-practices">Good business practices<a class="headerlink" href="#good-business-practices" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Keep the names and addresses of resources documented.</li>
+<li>Use records that are consistent with the existing services.</li>
+<li>Validate zone files before applying changes.</li>
+<li>Increment the serial number whenever a zone is modified.</li>
+<li>Limit access to internal <abbr title="Domain Name System.">DNS</abbr> services.</li>
+<li>Keep backups of the configuration files.</li>
+</ul>
+<h2 id="reference-documentation">Reference documentation<a class="headerlink" href="#reference-documentation" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://bind9.readthedocs.io/">BIND9 Administrator Reference Manual</a></li>
+<li><a href="https://wiki.debian.org/BIND9">BIND9 on Debian</a></li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc1034"><abbr title="Request for Comments. Series of Internet technical documents.">RFC</abbr> 1034 - Domain Names: Concepts and Facilities</a></li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc1035"><abbr title="Request for Comments. Series of Internet technical documents.">RFC</abbr> 1035 - Domain Names: Implementation and Specification</a></li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc2606"><abbr title="Request for Comments. Series of Internet technical documents.">RFC</abbr> 2606 - Reserved Top Level <abbr title="Domain Name System.">DNS</abbr> Names</a></li>
+</ul>
+<p><a href="../ciberseguridad/">Continue with cybersecurity and maintenance</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../redes-dhcp/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Networks and DHCP">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Networks and DHCP
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../ciberseguridad/" class="md-footer__link md-footer__link--next" aria-label="Next: Cybersecurity and maintenance">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Cybersecurity and maintenance
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Migration · ASIR academic project
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

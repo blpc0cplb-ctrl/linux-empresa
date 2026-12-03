@@ -1,0 +1,3159 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Guía práctica de migración, uso, administración y seguridad de Linux en entornos empresariales">
+      
+      
+        <meta name="author" content="Alberto Ruiz Galera y Blanca Pacheco Cabrera">
+      
+      
+        <link rel="canonical" href="https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/permisos/">
+      
+      
+        <link rel="prev" href="../propiedad/">
+      
+      
+        <link rel="next" href="../privilegios/">
+      
+      
+        
+          <link rel="alternate" href="./" hreflang="es">
+        
+          <link rel="alternate" href="../../en/usuarios-permisos/permisos/" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../../imagenes/identidad/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>Gestión de permisos - Migration</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:300,300i,400,400i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="migration" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#permisos-de-archivos-y-directorios" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="Migration" class="md-header__button md-logo" aria-label="Migration" data-md-component="logo">
+      
+  <img src="../../imagenes/identidad/logo-migration.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Migration
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Gestión de permisos
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="migration" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Cambiar a modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Cambiar a modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <nav class="md-header__option mg-idioma" aria-label="Seleccionar idioma">
+  
+    
+    <a href="./" hreflang="es" lang="es"
+       class="mg-idioma__opcion mg-idioma__opcion--activa"
+       title="Español" aria-current="true">
+      ES
+    </a>
+  
+    
+    <a href="../../en/usuarios-permisos/permisos/" hreflang="en" lang="en"
+       class="mg-idioma__opcion"
+       title="English">
+      EN
+    </a>
+  
+</nav>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Pestañas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Inicio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../introduccion/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Conocer Linux
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../primeros-pasos/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Primeros pasos
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Usuarios, grupos y permisos
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../administracion/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Administración del sistema
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../redes-seguridad/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Redes y seguridad
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../recursos/glosario-referencias/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Recursos
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Migration" class="md-nav__button md-logo" aria-label="Migration" data-md-component="logo">
+      
+  <img src="../../imagenes/identidad/logo-migration.svg" alt="logo">
+
+    </a>
+    Migration
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../introduccion/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conocer Linux
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Conocer Linux
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../introduccion/distribuciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Principales distribuciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../introduccion/windows-linux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows, GUI y terminal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../introduccion/sistema-archivos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sistema de archivos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../primeros-pasos/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Primeros pasos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Primeros pasos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../primeros-pasos/instalacion/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instalación de Debian
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Instalación de Debian
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/instalacion/virtualbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preparación de VirtualBox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/instalacion/debian/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instalación paso a paso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/instalacion/comprobaciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comprobaciones y puesta a punto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../primeros-pasos/terminal/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Primeros pasos con la terminal
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Primeros pasos con la terminal
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/terminal/fundamentos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentos y primeros comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/terminal/exploracion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explorar archivos y directorios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/terminal/navegacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navegar entre directorios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/terminal/ayuda-historial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ayuda e historial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../primeros-pasos/archivos/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestión de archivos y directorios
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Gestión de archivos y directorios
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/archivos/creacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Creación de archivos y directorios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/archivos/consulta-edicion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consulta y edición de archivos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/archivos/copia-movimiento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Copia, movimiento y renombrado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/archivos/busqueda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Búsqueda de archivos y contenido
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/archivos/eliminacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Eliminación de archivos y directorios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usuarios, grupos y permisos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Usuarios, grupos y permisos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../usuarios/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestión de usuarios
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Gestión de usuarios
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../usuarios/identificacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Identificación y consulta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../usuarios/creacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Creación de cuentas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../usuarios/cambio-identidad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cambio de identidad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../usuarios/gestion-cuentas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestión de cuentas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../usuarios/eliminacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Eliminación de cuentas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../grupos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestión de grupos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../propiedad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Propiedad de archivos y directorios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestión de permisos
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestión de permisos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="En esta página">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      En esta página
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tipos-de-permisos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipos de permisos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interpretacion-de-los-permisos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interpretación de los permisos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#notacion-octal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notación octal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuracion-de-los-permisos-departamentales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuración de los permisos departamentales
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comprobacion-de-accesos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comprobación de accesos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Comprobación de accesos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#acceso-autorizado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Acceso autorizado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acceso-denegado-y-utilizacion-del-directorio-comun" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Acceso denegado y utilización del directorio común
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modificacion-de-permisos-de-archivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modificación de permisos de archivos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Modificación de permisos de archivos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#notacion-simbolica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notación simbólica
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#permisos-iniciales-y-umask" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Permisos iniciales y umask
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#permisos-especiales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Permisos especiales
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Permisos especiales">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sgid-en-directorios-departamentales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SGID en directorios departamentales
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sticky-bit-en-directorios-compartidos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sticky Bit en directorios compartidos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#buenas-practicas-empresariales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Buenas prácticas empresariales
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resumen-de-comandos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resumen de comandos
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../privilegios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Privilegios administrativos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../administracion/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administración del sistema
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Administración del sistema
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administracion/herramientas-empresa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Herramientas para la empresa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administracion/software-servicios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software y servicios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administracion/openldap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Autenticación centralizada con OpenLDAP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../redes-seguridad/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Redes y seguridad
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Redes y seguridad
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../redes-seguridad/redes-dhcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Redes y DHCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../redes-seguridad/dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS y resolución de nombres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../redes-seguridad/ciberseguridad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ciberseguridad y mantenimiento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recursos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Recursos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recursos/glosario-referencias/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.5c-1.35-.85-3.8-1.5-5.5-1.5-1.65 0-3.35.3-4.75 1.05-.1.05-.15.05-.25.05-.25 0-.5-.25-.5-.5V6c.6-.45 1.25-.75 2-1 1.11-.35 2.33-.5 3.5-.5 1.95 0 4.05.4 5.5 1.5 1.45-1.1 3.55-1.5 5.5-1.5 1.17 0 2.39.15 3.5.5.75.25 1.4.55 2 1v14.6c0 .25-.25.5-.5.5-.1 0-.15 0-.25-.05-1.4-.75-3.1-1.05-4.75-1.05-1.7 0-4.15.65-5.5 1.5M12 8v11.5c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5V7c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5m1 3.5c1.11-.68 2.6-1 4.5-1 .91 0 1.76.09 2.5.28V9.23c-.87-.15-1.71-.23-2.5-.23q-2.655 0-4.5.84zm4.5.17c-1.71 0-3.21.26-4.5.79v1.69c1.11-.65 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24v-1.5c-.87-.16-1.71-.23-2.5-.23m2.5 2.9c-.87-.16-1.71-.24-2.5-.24-1.83 0-3.33.27-4.5.8v1.69c1.11-.66 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Glosario y referencias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recursos/mejoras-futuras/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mejoras futuras
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="En esta página">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      En esta página
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tipos-de-permisos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipos de permisos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interpretacion-de-los-permisos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interpretación de los permisos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#notacion-octal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notación octal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuracion-de-los-permisos-departamentales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuración de los permisos departamentales
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comprobacion-de-accesos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comprobación de accesos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Comprobación de accesos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#acceso-autorizado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Acceso autorizado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#acceso-denegado-y-utilizacion-del-directorio-comun" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Acceso denegado y utilización del directorio común
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modificacion-de-permisos-de-archivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modificación de permisos de archivos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Modificación de permisos de archivos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#notacion-simbolica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Notación simbólica
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#permisos-iniciales-y-umask" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Permisos iniciales y umask
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#permisos-especiales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Permisos especiales
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Permisos especiales">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sgid-en-directorios-departamentales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SGID en directorios departamentales
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sticky-bit-en-directorios-compartidos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sticky Bit en directorios compartidos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#buenas-practicas-empresariales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Buenas prácticas empresariales
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resumen-de-comandos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resumen de comandos
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+  
+  
+                  
+
+
+
+<h1 id="permisos-de-archivos-y-directorios">Permisos de archivos y directorios<a class="headerlink" href="#permisos-de-archivos-y-directorios" title="Permanent link">&para;</a></h1>
+<p>Los permisos permiten controlar las operaciones que pueden realizar los usuarios sobre los recursos del sistema.</p>
+<p>En un entorno empresarial, su correcta configuración resulta fundamental para proteger la información confidencial, facilitar la colaboración entre empleados y evitar modificaciones no autorizadas.</p>
+<h2 id="tipos-de-permisos">Tipos de permisos<a class="headerlink" href="#tipos-de-permisos" title="Permanent link">&para;</a></h2>
+<p>Linux utiliza tres permisos básicos: lectura, escritura y ejecución.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Permiso</th>
+<th style="text-align: center;">Símbolo</th>
+<th style="text-align: center;">Valor octal</th>
+<th style="text-align: left;">En archivos</th>
+<th style="text-align: left;">En directorios</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Lectura</td>
+<td style="text-align: center;"><code>r</code></td>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">Consultar el contenido.</td>
+<td style="text-align: left;">Listar los nombres de los elementos.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Escritura</td>
+<td style="text-align: center;"><code>w</code></td>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Modificar el contenido.</td>
+<td style="text-align: left;">Crear, eliminar o renombrar elementos, normalmente junto con el permiso de ejecución.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ejecución</td>
+<td style="text-align: center;"><code>x</code></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Ejecutar el archivo como programa.</td>
+<td style="text-align: left;">Atravesar el directorio y acceder a sus elementos.</td>
+</tr>
+</tbody>
+</table>
+<p>Estos permisos se organizan en tres categorías:</p>
+<ul>
+<li>Usuario propietario (<code>u</code>).</li>
+<li>Grupo propietario (<code>g</code>).</li>
+<li>Otros usuarios (<code>o</code>).</li>
+</ul>
+<h2 id="interpretacion-de-los-permisos">Interpretación de los permisos<a class="headerlink" href="#interpretacion-de-los-permisos" title="Permanent link">&para;</a></h2>
+<p>Al ejecutar <code>ls -l</code>, podemos consultar los permisos mediante una representación simbólica.</p>
+<p>Por ejemplo:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>drwxrwx---
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Fragmento</th>
+<th style="text-align: left;">Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><code>d</code></td>
+<td style="text-align: left;">El elemento es un directorio.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>rwx</code></td>
+<td style="text-align: left;">Permisos del usuario propietario.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>rwx</code></td>
+<td style="text-align: left;">Permisos del grupo propietario.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>---</code></td>
+<td style="text-align: left;">Otros usuarios no disponen de permisos.</td>
+</tr>
+</tbody>
+</table>
+<p>En los archivos ordinarios, el primer carácter se representa mediante <code>-</code>, mientras que en los directorios aparece <code>d</code>.</p>
+<h2 id="notacion-octal">Notación octal<a class="headerlink" href="#notacion-octal" title="Permanent link">&para;</a></h2>
+<p>Los permisos también pueden representarse mediante valores numéricos.</p>
+<p>Cada conjunto se obtiene combinando los valores de lectura (4), escritura (2) y ejecución (1).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Valor</th>
+<th style="text-align: center;">Representación</th>
+<th style="text-align: left;">Permisos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><code>---</code></td>
+<td style="text-align: left;">Ninguno.</td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><code>--x</code></td>
+<td style="text-align: left;">Ejecución.</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><code>-w-</code></td>
+<td style="text-align: left;">Escritura.</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"><code>-wx</code></td>
+<td style="text-align: left;">Escritura y ejecución.</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"><code>r--</code></td>
+<td style="text-align: left;">Lectura.</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;"><code>r-x</code></td>
+<td style="text-align: left;">Lectura y ejecución.</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;"><code>rw-</code></td>
+<td style="text-align: left;">Lectura y escritura.</td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;"><code>rwx</code></td>
+<td style="text-align: left;">Lectura, escritura y ejecución.</td>
+</tr>
+</tbody>
+</table>
+<p>Por ejemplo, los permisos <code>770</code> proporcionan todos los permisos al propietario y al grupo propietario, mientras que los demás usuarios no disponen de ninguno.</p>
+<h2 id="configuracion-de-los-permisos-departamentales">Configuración de los permisos departamentales<a class="headerlink" href="#configuracion-de-los-permisos-departamentales" title="Permanent link">&para;</a></h2>
+<p>El comando <code>chmod</code> (Change Mode) permite modificar los permisos de archivos y directorios.</p>
+<p>En nuestra estructura empresarial asignaremos permisos <code>770</code> a los directorios departamentales y <code>775</code> al directorio común.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">770</span><span class="w"> </span>/srv/migration/administracion
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">770</span><span class="w"> </span>/srv/migration/soporte
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">770</span><span class="w"> </span>/srv/migration/rrhh
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">775</span><span class="w"> </span>/srv/migration/comun
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>ls<span class="w"> </span>-l<span class="w"> </span>/srv/migration
+</span></code></pre></div>
+<p><img alt="Configuración de permisos departamentales" src="../../imagenes/usuarios_permisos/propiedad_permisos/configPermisosOctal.png" /></p>
+<p>La configuración obtenida es la siguiente:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Directorio</th>
+<th style="text-align: center;">Permisos</th>
+<th style="text-align: center;">Propietario</th>
+<th style="text-align: center;">Grupo</th>
+<th style="text-align: center;">Otros</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Administración</td>
+<td style="text-align: center;">770</td>
+<td style="text-align: center;">rwx</td>
+<td style="text-align: center;">rwx</td>
+<td style="text-align: center;">---</td>
+</tr>
+<tr>
+<td style="text-align: left;">Soporte</td>
+<td style="text-align: center;">770</td>
+<td style="text-align: center;">rwx</td>
+<td style="text-align: center;">rwx</td>
+<td style="text-align: center;">---</td>
+</tr>
+<tr>
+<td style="text-align: left;">Recursos Humanos</td>
+<td style="text-align: center;">770</td>
+<td style="text-align: center;">rwx</td>
+<td style="text-align: center;">rwx</td>
+<td style="text-align: center;">---</td>
+</tr>
+<tr>
+<td style="text-align: left;">Común</td>
+<td style="text-align: center;">775</td>
+<td style="text-align: center;">rwx</td>
+<td style="text-align: center;">rwx</td>
+<td style="text-align: center;">r-x</td>
+</tr>
+</tbody>
+</table>
+<p>De esta forma, los directorios departamentales quedan restringidos a sus propietarios y miembros del grupo correspondiente, mientras que el directorio común permite también su consulta y acceso por otros usuarios ordinarios.</p>
+<h2 id="comprobacion-de-accesos">Comprobación de accesos<a class="headerlink" href="#comprobacion-de-accesos" title="Permanent link">&para;</a></h2>
+<h3 id="acceso-autorizado">Acceso autorizado<a class="headerlink" href="#acceso-autorizado" title="Permanent link">&para;</a></h3>
+<p>Para verificar el funcionamiento de los permisos, accederemos con la cuenta <code>blanca</code>, perteneciente al departamento de Administración.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>su<span class="w"> </span>-<span class="w"> </span>blanca
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">cd</span><span class="w"> </span>/srv/migration/administracion
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nb">pwd</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"Informe interno de administracion"</span><span class="w"> </span>&gt;<span class="w"> </span>informe.txt
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>ls<span class="w"> </span>-l<span class="w"> </span>informe.txt
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>cat<span class="w"> </span>informe.txt
+</span></code></pre></div>
+<p><img alt="Acceso autorizado y creación de un informe" src="../../imagenes/usuarios_permisos/propiedad_permisos/comprobacionAccesoAutorizado.png" /></p>
+<p>Los resultados confirman que la empleada puede acceder a su departamento, crear documentos y consultar su contenido.</p>
+<h3 id="acceso-denegado-y-utilizacion-del-directorio-comun">Acceso denegado y utilización del directorio común<a class="headerlink" href="#acceso-denegado-y-utilizacion-del-directorio-comun" title="Permanent link">&para;</a></h3>
+<p>Desde la misma cuenta intentaremos acceder a otros departamentos.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ls<span class="w"> </span>/srv/migration/rrhh
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nb">cd</span><span class="w"> </span>/srv/migration/soporte
+</span></code></pre></div>
+<p>Posteriormente, accederemos al espacio común:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nb">cd</span><span class="w"> </span>/srv/migration/comun
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>touch<span class="w"> </span>documento_compartido.txt
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>ls<span class="w"> </span>-l<span class="w"> </span>documento_compartido.txt
+</span></code></pre></div>
+<p><img alt="Comprobación de accesos autorizados y denegados" src="../../imagenes/usuarios_permisos/propiedad_permisos/comprobacionAccesoNoAutorizado.png" /></p>
+<p>Observamos que Linux deniega el acceso a Recursos Humanos y Soporte, pero permite crear documentos en el directorio común gracias a la pertenencia de <code>blanca</code> al grupo <code>users</code>.</p>
+<p>La siguiente tabla representa el acceso previsto según los grupos y permisos configurados:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Usuario</th>
+<th style="text-align: center;">Administración</th>
+<th style="text-align: center;">Soporte</th>
+<th style="text-align: center;">RRHH</th>
+<th style="text-align: center;">Común</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">blanca</td>
+<td style="text-align: center;">Sí</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: left;">alberto</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Sí</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+<tr>
+<td style="text-align: left;">ana</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">Sí</td>
+<td style="text-align: center;">Sí</td>
+</tr>
+</tbody>
+</table>
+<p>La comprobación práctica se ha realizado desde la cuenta <code>blanca</code>.</p>
+<div class="admonition info">
+<p class="admonition-title">Permisos de directorios y archivos</p>
+<p>Poder acceder a un directorio no implica necesariamente poder leer o modificar todos sus documentos.</p>
+<p>Cada archivo dispone de sus propios permisos. También deben tenerse en cuenta los permisos de los directorios que permiten llegar hasta él.</p>
+</div>
+<h2 id="modificacion-de-permisos-de-archivos">Modificación de permisos de archivos<a class="headerlink" href="#modificacion-de-permisos-de-archivos" title="Permanent link">&para;</a></h2>
+<p>Regresamos a nuestra cuenta administrativa mediante <code>exit</code>.</p>
+<p>Configuraremos el informe de Administración con permisos <code>640</code>.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">640</span><span class="w"> </span>/srv/migration/administracion/informe.txt
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>sudo<span class="w"> </span>ls<span class="w"> </span>-l<span class="w"> </span>/srv/migration/administracion/informe.txt
+</span></code></pre></div>
+<p><img alt="Asignación de permisos octales a un documento" src="../../imagenes/usuarios_permisos/propiedad_permisos/modificacionPermisosSimbolicos.png" /></p>
+<p>El propietario dispone de lectura y escritura, el grupo propietario únicamente de lectura y los demás usuarios no tienen permisos.</p>
+<h3 id="notacion-simbolica">Notación simbólica<a class="headerlink" href="#notacion-simbolica" title="Permanent link">&para;</a></h3>
+<p>Además de la representación octal, <code>chmod</code> permite modificar permisos mediante símbolos.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Símbolo</th>
+<th style="text-align: left;">Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><code>u</code></td>
+<td style="text-align: left;">Usuario propietario.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>g</code></td>
+<td style="text-align: left;">Grupo propietario.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>o</code></td>
+<td style="text-align: left;">Otros usuarios.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>a</code></td>
+<td style="text-align: left;">Todas las categorías.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>+</code></td>
+<td style="text-align: left;">Añadir permisos.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>-</code></td>
+<td style="text-align: left;">Retirar permisos.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>=</code></td>
+<td style="text-align: left;">Establecer permisos concretos.</td>
+</tr>
+</tbody>
+</table>
+<p>Añadiremos temporalmente el permiso de escritura al grupo propietario.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>sudo<span class="w"> </span>chmod<span class="w"> </span>g+w<span class="w"> </span>/srv/migration/administracion/informe.txt
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>sudo<span class="w"> </span>ls<span class="w"> </span>-l<span class="w"> </span>/srv/migration/administracion/informe.txt
+</span></code></pre></div>
+<p><img alt="Adición del permiso de escritura al grupo" src="../../imagenes/usuarios_permisos/propiedad_permisos/a%C3%B1adirEscrituraGrupo.png" /></p>
+<p>Posteriormente retiraremos ese permiso.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>sudo<span class="w"> </span>chmod<span class="w"> </span>g-w<span class="w"> </span>/srv/migration/administracion/informe.txt
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>sudo<span class="w"> </span>ls<span class="w"> </span>-l<span class="w"> </span>/srv/migration/administracion/informe.txt
+</span></code></pre></div>
+<p><img alt="Retirada del permiso de escritura al grupo" src="../../imagenes/usuarios_permisos/propiedad_permisos/retirarEscrituraGrupo.png" /></p>
+<p>La secuencia realizada puede representarse de la siguiente manera:</p>
+<pre class="mermaid"><code>flowchart TD
+    A["640 - rw-r-----"] --&gt;|chmod g+w| B["660 - rw-rw----"]
+    B --&gt;|chmod g-w| C["640 - rw-r-----"]</code></pre>
+<p>Durante esta demostración, el grupo propietario del informe era todavía <code>blanca</code>. Posteriormente lo hemos reasignado al grupo <code>administracion</code>, tal como se explica en el apartado de <a href="../propiedad/">propiedad de archivos y directorios</a>.</p>
+<h2 id="permisos-iniciales-y-umask">Permisos iniciales y umask<a class="headerlink" href="#permisos-iniciales-y-umask" title="Permanent link">&para;</a></h2>
+<p>La máscara <code>umask</code> interviene en la asignación de permisos al crear nuevos archivos y directorios.</p>
+<p>Podemos consultar su valor mediante:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nb">umask</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="nb">umask</span><span class="w"> </span>-S
+</span></code></pre></div>
+<p><img alt="Consulta de la máscara de permisos" src="../../imagenes/usuarios_permisos/propiedad_permisos/consultaUmask.png" /></p>
+<p>En la sesión de nuestro usuario <code>migration</code>, obtenemos el valor <code>0002</code>, que elimina el permiso de escritura para otros usuarios de los permisos solicitados inicialmente.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tipo de recurso</th>
+<th style="text-align: center;">Permisos base habituales</th>
+<th style="text-align: center;">Resultado con umask 0002</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Archivo ordinario</td>
+<td style="text-align: center;">666</td>
+<td style="text-align: center;">664</td>
+</tr>
+<tr>
+<td style="text-align: left;">Directorio</td>
+<td style="text-align: center;">777</td>
+<td style="text-align: center;">775</td>
+</tr>
+</tbody>
+</table>
+<p>Este comportamiento es coherente con los permisos iniciales observados en los documentos creados durante nuestras prácticas.</p>
+<div class="admonition note">
+<p class="admonition-title">Alcance de umask</p>
+<p>La máscara actúa durante la creación de nuevos recursos y no modifica los permisos de los archivos existentes.</p>
+<p>Los permisos resultantes también dependen de los permisos solicitados por la aplicación que crea el recurso.</p>
+</div>
+<h2 id="permisos-especiales">Permisos especiales<a class="headerlink" href="#permisos-especiales" title="Permanent link">&para;</a></h2>
+<p>Además de los permisos básicos de lectura, escritura y ejecución, Linux dispone de permisos especiales que permiten controlar determinados comportamientos de los archivos y directorios.</p>
+<p>Estos mecanismos resultan especialmente útiles en entornos donde varios usuarios trabajan sobre recursos compartidos.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Permiso</th>
+<th style="text-align: center;">Notación simbólica</th>
+<th style="text-align: center;">Valor octal</th>
+<th style="text-align: left;">Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><abbr title="Set User ID. Permiso especial asociado a la identidad del propietario.">SUID</abbr></td>
+<td style="text-align: center;"><code>u+s</code></td>
+<td style="text-align: center;">4000</td>
+<td style="text-align: left;">Permite ejecutar determinados archivos binarios con la identidad efectiva de su propietario.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Set Group ID. Permiso especial asociado al grupo propietario.">SGID</abbr></td>
+<td style="text-align: center;"><code>g+s</code></td>
+<td style="text-align: center;">2000</td>
+<td style="text-align: left;">En directorios, permite que los nuevos elementos hereden el grupo propietario del directorio.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Sticky Bit</td>
+<td style="text-align: center;"><code>+t</code></td>
+<td style="text-align: center;">1000</td>
+<td style="text-align: left;">En directorios compartidos, restringe la eliminación y el renombrado de elementos por otros usuarios.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sgid-en-directorios-departamentales"><abbr title="Set Group ID. Permiso especial asociado al grupo propietario.">SGID</abbr> en directorios departamentales<a class="headerlink" href="#sgid-en-directorios-departamentales" title="Permanent link">&para;</a></h3>
+<p>En los directorios compartidos de Migration puede resultar útil que los nuevos documentos hereden automáticamente el grupo correspondiente al departamento.</p>
+<p>Por ejemplo, podríamos aplicar <abbr title="Set Group ID. Permiso especial asociado al grupo propietario.">SGID</abbr> al directorio de Administración:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>sudo<span class="w"> </span>chmod<span class="w"> </span>g+s<span class="w"> </span>/srv/migration/administracion
+</span></code></pre></div>
+<p>El equivalente mediante notación octal, conservando los permisos 770, sería:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">2770</span><span class="w"> </span>/srv/migration/administracion
+</span></code></pre></div>
+<p>Al consultar los permisos, podríamos obtener una representación como la siguiente:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>drwxrws---
+</span></code></pre></div>
+<p>La letra <code>s</code> indica que se encuentra establecido <abbr title="Set Group ID. Permiso especial asociado al grupo propietario.">SGID</abbr> junto con el permiso de ejecución del grupo.</p>
+<h3 id="sticky-bit-en-directorios-compartidos">Sticky Bit en directorios compartidos<a class="headerlink" href="#sticky-bit-en-directorios-compartidos" title="Permanent link">&para;</a></h3>
+<p>En un directorio donde varios empleados tienen permiso de escritura, Sticky Bit permite restringir la eliminación y el renombrado de los elementos.</p>
+<p>Por ejemplo:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>sudo<span class="w"> </span>chmod<span class="w"> </span>+t<span class="w"> </span>/srv/migration/comun
+</span></code></pre></div>
+<p>Con este permiso, generalmente solo podrán eliminar o renombrar un elemento su propietario, el propietario del directorio o un usuario con los privilegios correspondientes.</p>
+<p>Un ejemplo habitual del sistema Linux es el directorio <code>/tmp</code>, que permite almacenar archivos temporales de diferentes usuarios.</p>
+<div class="admonition note">
+<p class="admonition-title">Protección de los archivos compartidos</p>
+<p>Sticky Bit restringe determinadas operaciones sobre los elementos del directorio, pero no impide modificar el contenido de un archivo si sus propios permisos permiten hacerlo.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Alcance de los ejemplos</p>
+<p>Estos permisos especiales constituyen posibles ampliaciones de la configuración departamental.</p>
+<p>No se han aplicado durante las comprobaciones prácticas anteriores, por lo que las capturas del laboratorio mantienen los permisos originalmente configurados.</p>
+</div>
+<h2 id="buenas-practicas-empresariales">Buenas prácticas empresariales<a class="headerlink" href="#buenas-practicas-empresariales" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Aplicar únicamente los permisos necesarios para cada empleado.</li>
+<li>Organizar los accesos mediante grupos departamentales.</li>
+<li>Proteger especialmente los recursos que contienen información confidencial.</li>
+<li>Comprobar los accesos desde cuentas ordinarias.</li>
+<li>Evitar conceder permisos <code>777</code> indiscriminadamente.</li>
+<li>Revisar la propiedad de los documentos junto con sus permisos.</li>
+</ul>
+<h2 id="resumen-de-comandos">Resumen de comandos<a class="headerlink" href="#resumen-de-comandos" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Comando</th>
+<th style="text-align: left;">Finalidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>ls -l</code></td>
+<td style="text-align: left;">Consultar los permisos y la propiedad.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>chmod 770 directorio</code></td>
+<td style="text-align: left;">Establecer permisos mediante notación octal.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>chmod g+w archivo</code></td>
+<td style="text-align: left;">Añadir escritura al grupo propietario.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>chmod g-w archivo</code></td>
+<td style="text-align: left;">Retirar escritura al grupo propietario.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>umask</code></td>
+<td style="text-align: left;">Consultar la máscara en formato octal.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>umask -S</code></td>
+<td style="text-align: left;">Consultar la máscara en formato simbólico.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../privilegios/">Continuar con los privilegios administrativos</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie" >
+        
+          
+          <a href="../propiedad/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Propiedad de archivos y directorios">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Propiedad de archivos y directorios
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../privilegios/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: Privilegios administrativos">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                Privilegios administrativos
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Migration · Proyecto académico ASIR
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

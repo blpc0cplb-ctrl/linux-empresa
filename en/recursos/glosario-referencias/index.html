@@ -1,0 +1,3264 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Practical guide to migrating to, using, administering and securing Linux in business environments">
+      
+      
+        <meta name="author" content="Alberto Ruiz Galera and Blanca Pacheco Cabrera">
+      
+      
+        <link rel="canonical" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/recursos/glosario-referencias/">
+      
+      
+        <link rel="prev" href="../../redes-seguridad/ciberseguridad/">
+      
+      
+        <link rel="next" href="../mejoras-futuras/">
+      
+      
+        
+          <link rel="alternate" href="../../../recursos/glosario-referencias/" hreflang="es">
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../../../imagenes/identidad/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>Glossary and references - Migration</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:300,300i,400,400i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+    <script>
+      (function () {
+        var abrir = XMLHttpRequest.prototype.open;
+        XMLHttpRequest.prototype.open = function (metodo, url) {
+          var ruta = String(url);
+          if (/\/search\/search_index\.json$/.test(ruta) && ruta.indexOf("/en/search/") === -1) {
+            arguments[1] = ruta.replace(/search\/search_index\.json$/, "en/search/search_index.json");
+          }
+          return abrir.apply(this, arguments);
+        };
+      })();
+    </script>
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="migration" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#glossary-and-references" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../" title="Migration" class="md-header__button md-logo" aria-label="Migration" data-md-component="logo">
+      
+  <img src="../../../imagenes/identidad/logo-migration.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Migration
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Glossary and references
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="migration" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <nav class="md-header__option mg-idioma" aria-label="Select language">
+  
+    
+    <a href="../../../recursos/glosario-referencias/" hreflang="es" lang="es"
+       class="mg-idioma__opcion"
+       title="Español">
+      ES
+    </a>
+  
+    
+    <a href="./" hreflang="en" lang="en"
+       class="mg-idioma__opcion mg-idioma__opcion--activa"
+       title="English" aria-current="true">
+      EN
+    </a>
+  
+</nav>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../introduccion/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Getting to know Linux
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../primeros-pasos/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  First steps
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../usuarios-permisos/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Users, groups and permissions
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../administracion/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  System administration
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../redes-seguridad/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Networks and security
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Resources
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="Migration" class="md-nav__button md-logo" aria-label="Migration" data-md-component="logo">
+      
+  <img src="../../../imagenes/identidad/logo-migration.svg" alt="logo">
+
+    </a>
+    Migration
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../introduccion/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting to know Linux
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting to know Linux
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../introduccion/distribuciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Main distributions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../introduccion/windows-linux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows, GUI and terminal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../introduccion/sistema-archivos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../primeros-pasos/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First steps
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    First steps
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../primeros-pasos/instalacion/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installing Debian
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Installing Debian
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/instalacion/virtualbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preparing VirtualBox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/instalacion/debian/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Step-by-step installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/instalacion/comprobaciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Checks and fine-tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../primeros-pasos/terminal/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First steps with the terminal
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    First steps with the terminal
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/terminal/fundamentos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basics and first commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/terminal/exploracion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exploring files and directories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/terminal/navegacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigating between directories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/terminal/ayuda-historial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Help and history
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../primeros-pasos/archivos/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Managing files and directories
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Managing files and directories
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/archivos/creacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Creating files and directories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/archivos/consulta-edicion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viewing and editing files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/archivos/copia-movimiento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Copying, moving and renaming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/archivos/busqueda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Searching for files and content
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/archivos/eliminacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deleting files and directories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../usuarios-permisos/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users, groups and permissions
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Users, groups and permissions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../usuarios-permisos/usuarios/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User management
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User management
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/usuarios/identificacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Identification and lookup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/usuarios/creacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Creating accounts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/usuarios/cambio-identidad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Switching identity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/usuarios/gestion-cuentas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Account management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/usuarios/eliminacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deleting accounts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/grupos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Group management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/propiedad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File and directory ownership
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/permisos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Permission management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/privilegios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administrative privileges
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../administracion/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System administration
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    System administration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administracion/herramientas-empresa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Business tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administracion/software-servicios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software and services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administracion/openldap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Centralized authentication with OpenLDAP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../redes-seguridad/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networks and security
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networks and security
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../redes-seguridad/redes-dhcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networks and DHCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../redes-seguridad/dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS and name resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../redes-seguridad/ciberseguridad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cybersecurity and maintenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Resources
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.5c-1.35-.85-3.8-1.5-5.5-1.5-1.65 0-3.35.3-4.75 1.05-.1.05-.15.05-.25.05-.25 0-.5-.25-.5-.5V6c.6-.45 1.25-.75 2-1 1.11-.35 2.33-.5 3.5-.5 1.95 0 4.05.4 5.5 1.5 1.45-1.1 3.55-1.5 5.5-1.5 1.17 0 2.39.15 3.5.5.75.25 1.4.55 2 1v14.6c0 .25-.25.5-.5.5-.1 0-.15 0-.25-.05-1.4-.75-3.1-1.05-4.75-1.05-1.7 0-4.15.65-5.5 1.5M12 8v11.5c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5V7c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5m1 3.5c1.11-.68 2.6-1 4.5-1 .91 0 1.76.09 2.5.28V9.23c-.87-.15-1.71-.23-2.5-.23q-2.655 0-4.5.84zm4.5.17c-1.71 0-3.21.26-4.5.79v1.69c1.11-.65 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24v-1.5c-.87-.16-1.71-.23-2.5-.23m2.5 2.9c-.87-.16-1.71-.24-2.5-.24-1.83 0-3.33.27-4.5.8v1.69c1.11-.66 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary and references
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.5c-1.35-.85-3.8-1.5-5.5-1.5-1.65 0-3.35.3-4.75 1.05-.1.05-.15.05-.25.05-.25 0-.5-.25-.5-.5V6c.6-.45 1.25-.75 2-1 1.11-.35 2.33-.5 3.5-.5 1.95 0 4.05.4 5.5 1.5 1.45-1.1 3.55-1.5 5.5-1.5 1.17 0 2.39.15 3.5.5.75.25 1.4.55 2 1v14.6c0 .25-.25.5-.5.5-.1 0-.15 0-.25-.05-1.4-.75-3.1-1.05-4.75-1.05-1.7 0-4.15.65-5.5 1.5M12 8v11.5c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5V7c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5m1 3.5c1.11-.68 2.6-1 4.5-1 .91 0 1.76.09 2.5.28V9.23c-.87-.15-1.71-.23-2.5-.23q-2.655 0-4.5.84zm4.5.17c-1.71 0-3.21.26-4.5.79v1.69c1.11-.65 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24v-1.5c-.87-.16-1.71-.23-2.5-.23m2.5 2.9c-.87-.16-1.71-.24-2.5-.24-1.83 0-3.33.27-4.5.8v1.69c1.11-.66 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary and references
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#glossary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Glossary
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Glossary">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#linux-fundamentals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux fundamentals
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#terminal-and-file-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terminal and file system
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#users-groups-and-permissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Users, groups and permissions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#software-and-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Software and services
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#directories-and-centralised-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Directories and centralised authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#networks-and-communications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Networks and communications
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#security-and-maintenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security and maintenance
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="References">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#linux-distributions-and-virtualisation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux, distributions and virtualisation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#file-system-and-administration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File system and administration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#business-applications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Business applications
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#directories-and-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Directories and authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#networks-and-communication-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Networks and communication services
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#security-and-maintenance_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security and maintenance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#further-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Further resources
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#writing-and-publishing-the-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Writing and publishing the documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mejoras-futuras/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future improvements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#glossary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Glossary
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Glossary">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#linux-fundamentals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux fundamentals
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#terminal-and-file-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terminal and file system
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#users-groups-and-permissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Users, groups and permissions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#software-and-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Software and services
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#directories-and-centralised-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Directories and centralised authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#networks-and-communications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Networks and communications
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#security-and-maintenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security and maintenance
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="References">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#linux-distributions-and-virtualisation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux, distributions and virtualisation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#file-system-and-administration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        File system and administration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#business-applications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Business applications
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#directories-and-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Directories and authentication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#networks-and-communication-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Networks and communication services
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#security-and-maintenance_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security and maintenance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#further-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Further resources
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#writing-and-publishing-the-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Writing and publishing the documentation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+  
+  
+                  
+
+
+
+<h1 id="glossary-and-references">Glossary and references<a class="headerlink" href="#glossary-and-references" title="Permanent link">&para;</a></h1>
+<p>This page brings together the main technical terms used in the Migration guide, along with documentation sources for further reading.</p>
+<h2 id="glossary">Glossary<a class="headerlink" href="#glossary" title="Permanent link">&para;</a></h2>
+<h3 id="linux-fundamentals">Linux fundamentals<a class="headerlink" href="#linux-fundamentals" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Term</th>
+<th style="text-align: left;">Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Kernel</td>
+<td style="text-align: left;">Core of the operating system, responsible for managing resources and enabling communication between software and hardware.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="GNU's Not Unix. Free software project.">GNU</abbr>/Linux</td>
+<td style="text-align: left;">Name that highlights the combination of the Linux kernel with the tools of the <abbr title="GNU's Not Unix. Free software project.">GNU</abbr> project.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Distribution</td>
+<td style="text-align: left;">Operating system that integrates the Linux kernel, tools, applications and software management mechanisms.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Long Term Support.">LTS</abbr></td>
+<td style="text-align: left;">Version with long-term support.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Graphical User Interface.">GUI</abbr></td>
+<td style="text-align: left;">Graphical user interface based on windows, icons and menus.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Command-Line Interface.">CLI</abbr></td>
+<td style="text-align: left;">Command-line interface.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Virtual machine</td>
+<td style="text-align: left;">Virtualised computing environment that runs an operating system independently.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../../introduccion/">See Linux fundamentals</a></p>
+<h3 id="terminal-and-file-system">Terminal and file system<a class="headerlink" href="#terminal-and-file-system" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Term</th>
+<th style="text-align: left;">Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Terminal</td>
+<td style="text-align: left;">Application that lets you interact with a shell.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Shell</td>
+<td style="text-align: left;">Interpreter that runs commands and scripts.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Bash</td>
+<td style="text-align: left;">One of the most widely used shells on Linux.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Root directory</td>
+<td style="text-align: left;">Main directory of the system, represented by <code>/</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Home directory</td>
+<td style="text-align: left;">Space assigned to a user for their files and settings.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Absolute path</td>
+<td style="text-align: left;">Location of a resource expressed from the root of the system.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Relative path</td>
+<td style="text-align: left;">Location expressed relative to the current directory.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Filesystem Hierarchy Standard. Standard for organising directories.">FHS</abbr></td>
+<td style="text-align: left;">Standard that describes how directories are organised on Unix and Unix-like systems.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Mounting</td>
+<td style="text-align: left;">Operation that makes a file system accessible from a directory.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Symbolic link</td>
+<td style="text-align: left;">Reference that points to another file or directory.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Wildcard</td>
+<td style="text-align: left;">Character used by the shell to represent name patterns.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../../primeros-pasos/">See first steps with Linux</a></p>
+<h3 id="users-groups-and-permissions">Users, groups and permissions<a class="headerlink" href="#users-groups-and-permissions" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Term</th>
+<th style="text-align: left;">Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">root</td>
+<td style="text-align: left;">Superuser account identified by <abbr title="User Identifier. Numeric user identifier in Linux.">UID</abbr> 0.</td>
+</tr>
+<tr>
+<td style="text-align: left;">sudo</td>
+<td style="text-align: left;">Tool that runs commands with the privileges of another authorised identity.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="User Identifier. Numeric user identifier in Linux.">UID</abbr></td>
+<td style="text-align: left;">Numeric identifier of a user.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Group Identifier. Numeric group identifier.">GID</abbr></td>
+<td style="text-align: left;">Numeric identifier of a group.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Primary group</td>
+<td style="text-align: left;">Group initially associated with the user's identity.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Secondary group</td>
+<td style="text-align: left;">Additional group a user can belong to.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Owner</td>
+<td style="text-align: left;">User to whom a file or directory belongs.</td>
+</tr>
+<tr>
+<td style="text-align: left;">rwx permissions</td>
+<td style="text-align: left;">Read, write and execute permissions.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Octal notation</td>
+<td style="text-align: left;">Numeric representation of permissions.</td>
+</tr>
+<tr>
+<td style="text-align: left;">umask</td>
+<td style="text-align: left;">Mask that limits the initial permissions of new resources.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Set User ID. Special permission associated with the owner's identity.">SUID</abbr></td>
+<td style="text-align: left;">Special permission that can change the effective identity with which a binary file runs.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Set Group ID. Special permission associated with the owning group.">SGID</abbr></td>
+<td style="text-align: left;">Special permission that, applied to a directory, makes it easier to inherit its owning group.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Sticky Bit</td>
+<td style="text-align: left;">Special permission that restricts the deletion or renaming of elements in shared directories.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Access Control List.">ACL</abbr></td>
+<td style="text-align: left;">Mechanism for setting additional access controls.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Least privilege</td>
+<td style="text-align: left;">Principle that limits permissions to those strictly necessary.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../../usuarios-permisos/">See users, groups and permissions</a></p>
+<h3 id="software-and-services">Software and services<a class="headerlink" href="#software-and-services" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Term</th>
+<th style="text-align: left;">Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Package</td>
+<td style="text-align: left;">Unit for distributing and installing software.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Dependency</td>
+<td style="text-align: left;">Component that another package needs in order to work properly.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Repository</td>
+<td style="text-align: left;">Local or remote source from which packages and updates are obtained.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Advanced Package Tool. Package management tools.">APT</abbr></td>
+<td style="text-align: left;">Package management tools used on Debian and derived distributions.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Dandified YUM. Package manager.">DNF</abbr></td>
+<td style="text-align: left;">Package management tool used on distributions such as Fedora.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Process</td>
+<td style="text-align: left;">Instance of a running program.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Process Identifier.">PID</abbr></td>
+<td style="text-align: left;">Numeric identifier of a process.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Daemon</td>
+<td style="text-align: left;">Program that normally runs in the background.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Service</td>
+<td style="text-align: left;">Functionality provided by one or more system components.</td>
+</tr>
+<tr>
+<td style="text-align: left;">systemd</td>
+<td style="text-align: left;">Init system and manager of units and services.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Log</td>
+<td style="text-align: left;">Record of events related to how the system is running.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../../administracion/software-servicios/">See software and services</a></p>
+<h3 id="directories-and-centralised-authentication">Directories and centralised authentication<a class="headerlink" href="#directories-and-centralised-authentication" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Term</th>
+<th style="text-align: left;">Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><abbr title="Lightweight Directory Access Protocol.">LDAP</abbr></td>
+<td style="text-align: left;">Protocol for accessing directory services.</td>
+</tr>
+<tr>
+<td style="text-align: left;">OpenLDAP</td>
+<td style="text-align: left;">Free implementation of the <abbr title="Lightweight Directory Access Protocol.">LDAP</abbr> protocol.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Directory Information Tree.">DIT</abbr></td>
+<td style="text-align: left;">Hierarchical structure of the directory information.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Distinguished Name of an LDAP entry.">DN</abbr></td>
+<td style="text-align: left;">Distinguished name that identifies an <abbr title="Lightweight Directory Access Protocol.">LDAP</abbr> entry.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Domain Component.">DC</abbr></td>
+<td style="text-align: left;">Component commonly used to represent parts of a domain.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Organizational Unit.">OU</abbr></td>
+<td style="text-align: left;">Organisational unit.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Common Name.">CN</abbr></td>
+<td style="text-align: left;">Common name associated with an entry.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="LDAP Data Interchange Format.">LDIF</abbr></td>
+<td style="text-align: left;">Interchange format for <abbr title="Lightweight Directory Access Protocol.">LDAP</abbr> directory information.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Name Service Switch. Mechanism for looking up system information.">NSS</abbr></td>
+<td style="text-align: left;">Mechanism for querying different system information sources.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Pluggable Authentication Modules.">PAM</abbr></td>
+<td style="text-align: left;">Modular architecture for authentication and account and session management.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Authentication</td>
+<td style="text-align: left;">Verifying a user's identity.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Authorisation</td>
+<td style="text-align: left;">Determining the operations an identity can carry out.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../../administracion/openldap/">See centralised authentication with OpenLDAP</a></p>
+<h3 id="networks-and-communications">Networks and communications<a class="headerlink" href="#networks-and-communications" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Term</th>
+<th style="text-align: left;">Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><abbr title="Internet Protocol.">IP</abbr> address</td>
+<td style="text-align: left;">Logical identifier of an interface within an <abbr title="Internet Protocol.">IP</abbr> network.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Media Access Control.">MAC</abbr> address</td>
+<td style="text-align: left;">Identifier used in data-link-layer communication.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Subnet</td>
+<td style="text-align: left;">Logical division of an <abbr title="Internet Protocol.">IP</abbr> network.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Classless Inter-Domain Routing. Prefix-based addressing without classes.">CIDR</abbr></td>
+<td style="text-align: left;">Notation that represents the length of an <abbr title="Internet Protocol.">IP</abbr> network prefix.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Gateway</td>
+<td style="text-align: left;">Device that forwards traffic to other networks.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Network Address Translation.">NAT</abbr></td>
+<td style="text-align: left;">Network address translation mechanism.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Dynamic Host Configuration Protocol.">DHCP</abbr></td>
+<td style="text-align: left;">Protocol for the automatic configuration of network parameters.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Discover, Offer, Request and Acknowledge.">DORA</abbr></td>
+<td style="text-align: left;">Usual sequence of Discover, Offer, Request and Acknowledge messages.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Pool</td>
+<td style="text-align: left;">Set of addresses available for dynamic assignment.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lease</td>
+<td style="text-align: left;">Temporary assignment of a <abbr title="Dynamic Host Configuration Protocol.">DHCP</abbr> address.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Dynamic Host Configuration Protocol.">DHCP</abbr> Relay</td>
+<td style="text-align: left;">Agent that forwards <abbr title="Dynamic Host Configuration Protocol.">DHCP</abbr> messages between networks.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Domain Name System.">DNS</abbr></td>
+<td style="text-align: left;">Distributed domain name system.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Dynamic DNS. Dynamic updating of DNS records.">DDNS</abbr></td>
+<td style="text-align: left;">Mechanism for dynamically updating <abbr title="Domain Name System.">DNS</abbr> information.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Fully Qualified Domain Name.">FQDN</abbr></td>
+<td style="text-align: left;">Fully qualified domain name.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Time To Live.">TTL</abbr></td>
+<td style="text-align: left;">Time during which a <abbr title="Domain Name System.">DNS</abbr> record may be kept in cache, in the context studied.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Secure Shell. Encrypted remote access protocol.">SSH</abbr></td>
+<td style="text-align: left;">Encrypted remote access protocol.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Server Message Block. File sharing protocol.">SMB</abbr></td>
+<td style="text-align: left;">Protocol for accessing shared network resources.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Network File System.">NFS</abbr></td>
+<td style="text-align: left;">Protocol for accessing file systems over the network.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../../redes-seguridad/redes-dhcp/">See networks and <abbr title="Dynamic Host Configuration Protocol.">DHCP</abbr></a> · <a href="../../redes-seguridad/dns/">See <abbr title="Domain Name System.">DNS</abbr></a></p>
+<h3 id="security-and-maintenance">Security and maintenance<a class="headerlink" href="#security-and-maintenance" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Term</th>
+<th style="text-align: left;">Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Firewall</td>
+<td style="text-align: left;">Mechanism that controls network traffic through rules.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Uncomplicated Firewall. Firewall configuration tool.">UFW</abbr></td>
+<td style="text-align: left;">Tool that makes it easier to configure a firewall on Linux.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Transport Layer Security. Cryptographic protection of communications.">TLS</abbr></td>
+<td style="text-align: left;">Cryptographic protocol that protects communications.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hash</td>
+<td style="text-align: left;">Result of a function that transforms data into a fixed-length representation.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Malware</td>
+<td style="text-align: left;">Software developed or used for malicious purposes.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Trojan</td>
+<td style="text-align: left;">Apparently legitimate program that hides malicious activity.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ransomware</td>
+<td style="text-align: left;">Threat that restricts access to information or systems for extortion.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Rootkit</td>
+<td style="text-align: left;">Tools intended to hide unauthorised activities or access.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Backup</td>
+<td style="text-align: left;">Copy intended to make it easier to recover information.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Monitoring</td>
+<td style="text-align: left;">Continuous or periodic observation of the status of systems.</td>
+</tr>
+<tr>
+<td style="text-align: left;">cron</td>
+<td style="text-align: left;">Service for scheduling periodic tasks.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../../redes-seguridad/ciberseguridad/">See cybersecurity and maintenance</a></p>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<p>The following sources complement the explanations, examples and procedures included in the documentation.</p>
+<h3 id="linux-distributions-and-virtualisation">Linux, distributions and virtualisation<a class="headerlink" href="#linux-distributions-and-virtualisation" title="Permanent link">&para;</a></h3>
+<ul>
+<li><a href="https://www.kernel.org/" rel="noopener" target="_blank">The Linux Kernel Archives</a></li>
+<li><a href="https://www.gnu.org/gnu/linux-and-gnu.en.html" rel="noopener" target="_blank">Linux and the <abbr title="GNU's Not Unix. Free software project.">GNU</abbr> System</a></li>
+<li><a href="https://www.redhat.com/en/topics/linux/what-is-linux" rel="noopener" target="_blank">Red Hat: What is Linux?</a></li>
+<li><a href="https://www.debian.org/doc/" rel="noopener" target="_blank">Official Debian documentation</a></li>
+<li><a href="https://www.debian.org/releases/stable/installmanual" rel="noopener" target="_blank">Debian installation guide</a></li>
+<li><a href="https://www.debian.org/doc/manuals/debian-reference/" rel="noopener" target="_blank">Debian reference guide</a></li>
+<li><a href="https://ubuntu.com/" rel="noopener" target="_blank">Ubuntu</a></li>
+<li><a href="https://www.virtualbox.org/" rel="noopener" target="_blank">Oracle VirtualBox</a></li>
+</ul>
+<h3 id="file-system-and-administration">File system and administration<a class="headerlink" href="#file-system-and-administration" title="Permanent link">&para;</a></h3>
+<ul>
+<li><a href="https://refspecs.linuxfoundation.org/fhs.shtml" rel="noopener" target="_blank">Filesystem Hierarchy Standard</a></li>
+<li><a href="https://www.gnu.org/software/bash/manual/" rel="noopener" target="_blank"><abbr title="GNU's Not Unix. Free software project.">GNU</abbr> Bash manual</a></li>
+<li><a href="https://www.gnu.org/software/coreutils/manual/" rel="noopener" target="_blank"><abbr title="GNU's Not Unix. Free software project.">GNU</abbr> Coreutils</a></li>
+<li><a href="https://manpages.debian.org/" rel="noopener" target="_blank">Debian manual pages</a></li>
+<li><a href="https://www.sudo.ws/docs/" rel="noopener" target="_blank">sudo documentation</a></li>
+<li><a href="https://www.freedesktop.org/software/systemd/man/" rel="noopener" target="_blank">systemd documentation</a></li>
+</ul>
+<h3 id="business-applications">Business applications<a class="headerlink" href="#business-applications" title="Permanent link">&para;</a></h3>
+<ul>
+<li><a href="https://www.libreoffice.org/" rel="noopener" target="_blank">LibreOffice</a></li>
+<li><a href="https://www.onlyoffice.com/" rel="noopener" target="_blank">ONLYOFFICE</a></li>
+<li><a href="https://www.thunderbird.net/" rel="noopener" target="_blank">Thunderbird</a></li>
+<li><a href="https://www.mozilla.org/firefox/" rel="noopener" target="_blank">Mozilla Firefox</a></li>
+<li><a href="https://www.gimp.org/" rel="noopener" target="_blank">GIMP</a></li>
+<li><a href="https://www.videolan.org/" rel="noopener" target="_blank">VLC</a></li>
+</ul>
+<h3 id="directories-and-authentication">Directories and authentication<a class="headerlink" href="#directories-and-authentication" title="Permanent link">&para;</a></h3>
+<ul>
+<li><a href="https://www.openldap.org/doc/" rel="noopener" target="_blank">Official OpenLDAP documentation</a></li>
+<li><a href="https://wiki.debian.org/LDAP/NSS" rel="noopener" target="_blank"><abbr title="Lightweight Directory Access Protocol.">LDAP</abbr> and <abbr title="Name Service Switch. Mechanism for looking up system information.">NSS</abbr> integration on Debian</a></li>
+<li><a href="https://wiki.debian.org/LDAP/PAM" rel="noopener" target="_blank"><abbr title="Lightweight Directory Access Protocol.">LDAP</abbr> and <abbr title="Pluggable Authentication Modules.">PAM</abbr> integration on Debian</a></li>
+</ul>
+<h3 id="networks-and-communication-services">Networks and communication services<a class="headerlink" href="#networks-and-communication-services" title="Permanent link">&para;</a></h3>
+<ul>
+<li><a href="https://wiki.debian.org/NetworkConfiguration" rel="noopener" target="_blank">Network configuration on Debian</a></li>
+<li><a href="https://networkmanager.dev/" rel="noopener" target="_blank">NetworkManager</a></li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc2131" rel="noopener" target="_blank"><abbr title="Request for Comments. Series of Internet technical documents.">RFC</abbr> 2131: <abbr title="Dynamic Host Configuration Protocol.">DHCP</abbr></a></li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc2132" rel="noopener" target="_blank"><abbr title="Request for Comments. Series of Internet technical documents.">RFC</abbr> 2132: <abbr title="Dynamic Host Configuration Protocol.">DHCP</abbr> options</a></li>
+<li><a href="https://kea.readthedocs.io/" rel="noopener" target="_blank">Kea <abbr title="Dynamic Host Configuration Protocol.">DHCP</abbr> documentation</a></li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc1034" rel="noopener" target="_blank"><abbr title="Request for Comments. Series of Internet technical documents.">RFC</abbr> 1034: <abbr title="Domain Name System.">DNS</abbr> concepts</a></li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc1035" rel="noopener" target="_blank"><abbr title="Request for Comments. Series of Internet technical documents.">RFC</abbr> 1035: <abbr title="Domain Name System.">DNS</abbr> implementation</a></li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc2606" rel="noopener" target="_blank"><abbr title="Request for Comments. Series of Internet technical documents.">RFC</abbr> 2606: Domains reserved for testing</a></li>
+<li><a href="https://bind9.readthedocs.io/" rel="noopener" target="_blank">BIND9 documentation</a></li>
+<li><a href="https://www.openssh.com/" rel="noopener" target="_blank">OpenSSH</a></li>
+<li><a href="https://www.samba.org/" rel="noopener" target="_blank">Samba</a></li>
+</ul>
+<h3 id="security-and-maintenance_1">Security and maintenance<a class="headerlink" href="#security-and-maintenance_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li><a href="https://www.debian.org/security/" rel="noopener" target="_blank">Debian security</a></li>
+<li><a href="https://www.netfilter.org/" rel="noopener" target="_blank">Netfilter project</a></li>
+<li><a href="https://docs.clamav.net/" rel="noopener" target="_blank">ClamAV documentation</a></li>
+<li><a href="https://rsync.samba.org/documentation.html" rel="noopener" target="_blank">rsync documentation</a></li>
+<li><a href="https://www.incibe.es/" rel="noopener" target="_blank">Spanish National Cybersecurity Institute (INCIBE)</a></li>
+</ul>
+<h3 id="further-resources">Further resources<a class="headerlink" href="#further-resources" title="Permanent link">&para;</a></h3>
+<ul>
+<li><a href="https://www.ionos.es/digitalguide/servidores/know-how/linux-vs-windows-el-gran-cuadro-comparativo/" rel="noopener" target="_blank">Windows and Linux comparison — IONOS (in Spanish)</a></li>
+<li><a href="https://www.godaddy.com/resources/latam/tecnologia/linux-vs-windows-diferencias" rel="noopener" target="_blank">Differences between Windows and Linux — GoDaddy (in Spanish)</a></li>
+<li><a href="https://contabo.com/blog/es/guia-basica-para-navegar-y-gestionar-archivos-en-linux/" rel="noopener" target="_blank">Basic guide to file management — Contabo (in Spanish)</a></li>
+<li><a href="https://www.pccomponentes.com/blog/diferencias-entre-windows-y-linux" rel="noopener" target="_blank">Differences between Windows and Linux — PcComponentes (in Spanish)</a></li>
+</ul>
+<h3 id="writing-and-publishing-the-documentation">Writing and publishing the documentation<a class="headerlink" href="#writing-and-publishing-the-documentation" title="Permanent link">&para;</a></h3>
+<ul>
+<li><a href="https://www.mkdocs.org/" rel="noopener" target="_blank">MkDocs</a></li>
+<li><a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">Material for MkDocs</a></li>
+<li><a href="https://www.markdownguide.org/" rel="noopener" target="_blank">Markdown</a></li>
+<li><a href="https://mermaid.js.org/" rel="noopener" target="_blank">Mermaid</a></li>
+<li><a href="https://git-scm.com/doc" rel="noopener" target="_blank">Official Git documentation</a></li>
+<li><a href="https://docs.github.com/en" rel="noopener" target="_blank">GitHub Docs</a></li>
+<li><a href="https://docs.github.com/en/pages" rel="noopener" target="_blank">GitHub Pages</a></li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">How the guide was written</p>
+<p>This documentation combines technical explanations, exercises carried out on virtual machines and reference scenarios created for training purposes.</p>
+<p>The sources above provide additional information and let you extend the procedures included in the guide.</p>
+</div>
+<p><a href="../../">Back to the home page</a></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../redes-seguridad/ciberseguridad/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Cybersecurity and maintenance">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Cybersecurity and maintenance
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../mejoras-futuras/" class="md-footer__link md-footer__link--next" aria-label="Next: Future improvements">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Future improvements
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Migration · ASIR academic project
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

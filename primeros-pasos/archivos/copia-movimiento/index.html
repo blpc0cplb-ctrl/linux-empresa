@@ -1,0 +1,3054 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Guía práctica de migración, uso, administración y seguridad de Linux en entornos empresariales">
+      
+      
+        <meta name="author" content="Alberto Ruiz Galera y Blanca Pacheco Cabrera">
+      
+      
+        <link rel="canonical" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/archivos/copia-movimiento/">
+      
+      
+        <link rel="prev" href="../consulta-edicion/">
+      
+      
+        <link rel="next" href="../busqueda/">
+      
+      
+        
+          <link rel="alternate" href="./" hreflang="es">
+        
+          <link rel="alternate" href="../../../en/primeros-pasos/archivos/copia-movimiento/" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../../../imagenes/identidad/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>Copia, movimiento y renombrado - Migration</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:300,300i,400,400i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="migration" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#copia-movimiento-y-renombrado-de-archivos-y-directorios" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../.." title="Migration" class="md-header__button md-logo" aria-label="Migration" data-md-component="logo">
+      
+  <img src="../../../imagenes/identidad/logo-migration.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Migration
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Copia, movimiento y renombrado
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="migration" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Cambiar a modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Cambiar a modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <nav class="md-header__option mg-idioma" aria-label="Seleccionar idioma">
+  
+    
+    <a href="./" hreflang="es" lang="es"
+       class="mg-idioma__opcion mg-idioma__opcion--activa"
+       title="Español" aria-current="true">
+      ES
+    </a>
+  
+    
+    <a href="../../../en/primeros-pasos/archivos/copia-movimiento/" hreflang="en" lang="en"
+       class="mg-idioma__opcion"
+       title="English">
+      EN
+    </a>
+  
+</nav>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Pestañas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Inicio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../introduccion/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Conocer Linux
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Primeros pasos
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../usuarios-permisos/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Usuarios, grupos y permisos
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../administracion/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Administración del sistema
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../redes-seguridad/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Redes y seguridad
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../recursos/glosario-referencias/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Recursos
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Migration" class="md-nav__button md-logo" aria-label="Migration" data-md-component="logo">
+      
+  <img src="../../../imagenes/identidad/logo-migration.svg" alt="logo">
+
+    </a>
+    Migration
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../introduccion/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conocer Linux
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Conocer Linux
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../introduccion/distribuciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Principales distribuciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../introduccion/windows-linux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows, GUI y terminal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../introduccion/sistema-archivos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sistema de archivos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Primeros pasos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Primeros pasos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../instalacion/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instalación de Debian
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Instalación de Debian
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../instalacion/virtualbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preparación de VirtualBox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../instalacion/debian/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instalación paso a paso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../instalacion/comprobaciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comprobaciones y puesta a punto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../terminal/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Primeros pasos con la terminal
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Primeros pasos con la terminal
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../terminal/fundamentos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentos y primeros comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../terminal/exploracion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explorar archivos y directorios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../terminal/navegacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navegar entre directorios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../terminal/ayuda-historial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ayuda e historial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestión de archivos y directorios
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Gestión de archivos y directorios
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../creacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Creación de archivos y directorios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../consulta-edicion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consulta y edición de archivos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Copia, movimiento y renombrado
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Copia, movimiento y renombrado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="En esta página">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      En esta página
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-preparar-el-entorno-y-distinguir-las-operaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Preparar el entorno y distinguir las operaciones
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-copiar-un-archivo-con-cp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Copiar un archivo con cp
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Copiar un archivo con cp">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-crear-una-copia-del-registro-de-personal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Crear una copia del registro de personal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-comprobar-la-existencia-y-el-contenido" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Comprobar la existencia y el contenido
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-copiar-un-directorio-completo-con-cp-r" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Copiar un directorio completo con cp -r
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Copiar un directorio completo con cp -r">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-copia-recursiva-de-la-documentacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Copia recursiva de la documentación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-verificar-la-estructura-copiada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Verificar la estructura copiada
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-evitar-sobrescrituras-con-cp-i" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Evitar sobrescrituras con cp -i
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Evitar sobrescrituras con cp -i">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-solicitar-confirmacion-antes-de-reemplazar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Solicitar confirmación antes de reemplazar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-verificar-que-la-copia-no-se-modifico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Verificar que la copia no se modificó
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-renombrar-y-mover-archivos-con-mv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Renombrar y mover archivos con mv
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Renombrar y mover archivos con mv">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-preparar-una-copia-de-trabajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Preparar una copia de trabajo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-renombrar-un-archivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Renombrar un archivo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-mover-el-archivo-a-otro-directorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Mover el archivo a otro directorio
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-evitar-sobrescrituras-con-mv-i" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Evitar sobrescrituras con mv -i
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Evitar sobrescrituras con mv -i">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-preparar-un-archivo-temporal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. Preparar un archivo temporal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-comprobar-que-ambos-archivos-permanecen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Comprobar que ambos archivos permanecen
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-resultado-de-las-practicas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Resultado de las prácticas
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../busqueda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Búsqueda de archivos y contenido
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eliminacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Eliminación de archivos y directorios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../usuarios-permisos/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usuarios, grupos y permisos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Usuarios, grupos y permisos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../usuarios-permisos/usuarios/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestión de usuarios
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Gestión de usuarios
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../usuarios-permisos/usuarios/identificacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Identificación y consulta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../usuarios-permisos/usuarios/creacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Creación de cuentas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../usuarios-permisos/usuarios/cambio-identidad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cambio de identidad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../usuarios-permisos/usuarios/gestion-cuentas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestión de cuentas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../usuarios-permisos/usuarios/eliminacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Eliminación de cuentas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../usuarios-permisos/grupos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestión de grupos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../usuarios-permisos/propiedad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Propiedad de archivos y directorios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../usuarios-permisos/permisos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestión de permisos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../usuarios-permisos/privilegios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Privilegios administrativos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../administracion/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administración del sistema
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Administración del sistema
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../administracion/herramientas-empresa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Herramientas para la empresa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../administracion/software-servicios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software y servicios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../administracion/openldap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Autenticación centralizada con OpenLDAP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../redes-seguridad/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Redes y seguridad
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Redes y seguridad
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../redes-seguridad/redes-dhcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Redes y DHCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../redes-seguridad/dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS y resolución de nombres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../redes-seguridad/ciberseguridad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ciberseguridad y mantenimiento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recursos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Recursos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../recursos/glosario-referencias/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.5c-1.35-.85-3.8-1.5-5.5-1.5-1.65 0-3.35.3-4.75 1.05-.1.05-.15.05-.25.05-.25 0-.5-.25-.5-.5V6c.6-.45 1.25-.75 2-1 1.11-.35 2.33-.5 3.5-.5 1.95 0 4.05.4 5.5 1.5 1.45-1.1 3.55-1.5 5.5-1.5 1.17 0 2.39.15 3.5.5.75.25 1.4.55 2 1v14.6c0 .25-.25.5-.5.5-.1 0-.15 0-.25-.05-1.4-.75-3.1-1.05-4.75-1.05-1.7 0-4.15.65-5.5 1.5M12 8v11.5c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5V7c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5m1 3.5c1.11-.68 2.6-1 4.5-1 .91 0 1.76.09 2.5.28V9.23c-.87-.15-1.71-.23-2.5-.23q-2.655 0-4.5.84zm4.5.17c-1.71 0-3.21.26-4.5.79v1.69c1.11-.65 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24v-1.5c-.87-.16-1.71-.23-2.5-.23m2.5 2.9c-.87-.16-1.71-.24-2.5-.24-1.83 0-3.33.27-4.5.8v1.69c1.11-.66 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Glosario y referencias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../recursos/mejoras-futuras/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mejoras futuras
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="En esta página">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      En esta página
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-preparar-el-entorno-y-distinguir-las-operaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Preparar el entorno y distinguir las operaciones
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-copiar-un-archivo-con-cp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Copiar un archivo con cp
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Copiar un archivo con cp">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-crear-una-copia-del-registro-de-personal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Crear una copia del registro de personal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-comprobar-la-existencia-y-el-contenido" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Comprobar la existencia y el contenido
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-copiar-un-directorio-completo-con-cp-r" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Copiar un directorio completo con cp -r
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Copiar un directorio completo con cp -r">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-copia-recursiva-de-la-documentacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Copia recursiva de la documentación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-verificar-la-estructura-copiada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Verificar la estructura copiada
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-evitar-sobrescrituras-con-cp-i" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Evitar sobrescrituras con cp -i
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Evitar sobrescrituras con cp -i">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-solicitar-confirmacion-antes-de-reemplazar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Solicitar confirmación antes de reemplazar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-verificar-que-la-copia-no-se-modifico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Verificar que la copia no se modificó
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-renombrar-y-mover-archivos-con-mv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Renombrar y mover archivos con mv
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Renombrar y mover archivos con mv">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-preparar-una-copia-de-trabajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Preparar una copia de trabajo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-renombrar-un-archivo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Renombrar un archivo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-mover-el-archivo-a-otro-directorio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Mover el archivo a otro directorio
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-evitar-sobrescrituras-con-mv-i" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Evitar sobrescrituras con mv -i
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Evitar sobrescrituras con mv -i">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-preparar-un-archivo-temporal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1. Preparar un archivo temporal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-comprobar-que-ambos-archivos-permanecen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2. Comprobar que ambos archivos permanecen
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-resultado-de-las-practicas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Resultado de las prácticas
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+  
+  
+                  
+
+
+
+<h1 id="copia-movimiento-y-renombrado-de-archivos-y-directorios">Copia, movimiento y renombrado de archivos y directorios<a class="headerlink" href="#copia-movimiento-y-renombrado-de-archivos-y-directorios" title="Permanent link">&para;</a></h1>
+<p>En los apartados anteriores creamos la estructura de trabajo de <strong>Migration</strong> y aprendimos a introducir y consultar información en nuestros documentos. Ahora vamos a <strong>copiar archivos y carpetas, cambiar nombres y trasladar documentos entre directorios</strong>, comprobando en cada caso qué ocurre con el original.</p>
+<p>Estas operaciones son habituales en una empresa: permiten preparar versiones de trabajo, reorganizar documentación y conservar duplicados antes de introducir cambios. Para comprenderlas utilizaremos los archivos que ya existen en el laboratorio, sin empezar de cero.</p>
+<div class="admonition info">
+<p class="admonition-title">Entorno de prácticas</p>
+<p>Trabajamos en <strong>Debian <abbr title="GNU's Not Unix. Proyecto de software libre.">GNU</abbr>/Linux 13</strong>, con el usuario <code>migration</code>, dentro de <code>/home/migration/migration-lab</code>. Los documentos y los datos de personal e inventario son <strong>ficticios</strong>. Partimos de <code>administracion/empleados.txt</code>, <code>informatica/inventario.csv</code> y <code>proyectos/2026/migracion-linux/documentacion/plan.md</code>, preparados en las prácticas anteriores.</p>
+</div>
+<h2 id="1-preparar-el-entorno-y-distinguir-las-operaciones">1. Preparar el entorno y distinguir las operaciones<a class="headerlink" href="#1-preparar-el-entorno-y-distinguir-las-operaciones" title="Permanent link">&para;</a></h2>
+<p>Antes de comenzar, accedemos a la carpeta principal del laboratorio:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>~/migration-lab
+</span></code></pre></div>
+<p>Aunque <strong>copiar</strong>, <strong>mover</strong> y <strong>renombrar</strong> pueden parecer operaciones similares, sus resultados son diferentes:</p>
+<table>
+<thead>
+<tr>
+<th>Operación</th>
+<th>Comando principal</th>
+<th>¿Qué ocurre con el archivo original?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Copiar</td>
+<td><code>cp</code></td>
+<td>Permanece en su ubicación y se genera otro archivo.</td>
+</tr>
+<tr>
+<td>Copiar un directorio</td>
+<td><code>cp -r</code></td>
+<td>Permanece el directorio original y se copia su contenido.</td>
+</tr>
+<tr>
+<td>Renombrar</td>
+<td><code>mv</code></td>
+<td>El archivo sigue existiendo, pero con otro nombre.</td>
+</tr>
+<tr>
+<td>Mover</td>
+<td><code>mv</code></td>
+<td>El archivo pasa a la ubicación de destino y deja de estar en la anterior.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Cómo leer los ejemplos</p>
+<p>Ejecutamos los comandos <strong>desde <code>~/migration-lab</code></strong>, salvo que se indique lo contrario. Las rutas que empiezan por <code>administracion/</code>, <code>informatica/</code> o <code>copias-seguridad/</code> son <strong>relativas</strong> a ese directorio.</p>
+</div>
+<h2 id="2-copiar-un-archivo-con-cp">2. Copiar un archivo con <code>cp</code><a class="headerlink" href="#2-copiar-un-archivo-con-cp" title="Permanent link">&para;</a></h2>
+<h3 id="21-crear-una-copia-del-registro-de-personal">2.1. Crear una copia del registro de personal<a class="headerlink" href="#21-crear-una-copia-del-registro-de-personal" title="Permanent link">&para;</a></h3>
+<p>Imaginemos que necesitamos conservar un duplicado del registro de empleados de Migration. Utilizamos el comando <code>cp</code> (<em>copy</em>):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>cp<span class="w"> </span>administracion/empleados.txt<span class="w"> </span>copias-seguridad/empleados-respaldo.txt
+</span></code></pre></div>
+<p><img alt="Copia del registro de personal mediante cp" src="../../../imagenes/archivos_linux/copiaArchivo.png" /></p>
+<p><em>Figura 1. Creación de <code>empleados-respaldo.txt</code> a partir del documento de administración.</em></p>
+<p>Su estructura básica es <code>cp origen destino</code>:</p>
+<ul>
+<li><strong><code>administracion/empleados.txt</code>:</strong> archivo de origen que queremos copiar.</li>
+<li><strong><code>copias-seguridad/empleados-respaldo.txt</code>:</strong> ubicación y nombre de la copia que se creará.</li>
+</ul>
+<p>En este caso, la copia recibe un <strong>nombre diferente</strong> del original. El comando termina sin mostrar ningún mensaje, algo habitual cuando se ejecuta correctamente.</p>
+<h3 id="22-comprobar-la-existencia-y-el-contenido">2.2. Comprobar la existencia y el contenido<a class="headerlink" href="#22-comprobar-la-existencia-y-el-contenido" title="Permanent link">&para;</a></h3>
+<p>Para consultar ambos archivos ejecutamos:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ls<span class="w"> </span>-l<span class="w"> </span>administracion/empleados.txt<span class="w"> </span>copias-seguridad/empleados-respaldo.txt
+</span></code></pre></div>
+<p><img alt="Listado del archivo de origen y su copia" src="../../../imagenes/archivos_linux/comprobacionArchivoYCopia.png" /></p>
+<p><em>Figura 2. Comprobación de que el original y la copia existen y ocupan 443 bytes.</em></p>
+<p>En nuestro resultado, los dos archivos tienen <strong>443 bytes</strong>, pero muestran horas de modificación diferentes: <strong>16:07</strong> para el original y <strong>16:47</strong> para la copia. Esto se debe a que <code>cp</code>, por defecto, no conserva necesariamente las marcas temporales del archivo de origen.</p>
+<p>Que ambos tengan el mismo tamaño es una buena señal, pero no demuestra por sí solo que su contenido sea idéntico. Para compararlo utilizamos <code>diff</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>diff<span class="w"> </span>administracion/empleados.txt<span class="w"> </span>copias-seguridad/empleados-respaldo.txt
+</span></code></pre></div>
+<p><img alt="Comparación del contenido original y copiado mediante diff" src="../../../imagenes/archivos_linux/comparacionContenidoCopiaArchivo.png" /></p>
+<p><em>Figura 3. <code>diff</code> no muestra diferencias entre <code>empleados.txt</code> y <code>empleados-respaldo.txt</code>.</em></p>
+<p><strong><code>diff</code> compara el contenido de los archivos de texto</strong>. Si son iguales, no muestra diferencias y vuelve al indicador de la terminal. Si encuentra cambios, muestra las líneas distintas. Esta comprobación se refiere al <strong>contenido</strong>, no a que tengan los mismos permisos o fechas.</p>
+<div class="admonition warning">
+<p class="admonition-title">Una copia en el mismo disco no es una estrategia completa de respaldo</p>
+<p>En este laboratorio utilizamos <code>copias-seguridad/</code> para practicar. Sin embargo, tanto los originales como sus copias siguen dentro del mismo disco virtual. Una avería o pérdida de ese disco podría afectar a ambos. Una política real de copias de seguridad requiere también almacenamiento independiente y procedimientos de recuperación.</p>
+</div>
+<h2 id="3-copiar-un-directorio-completo-con-cp-r">3. Copiar un directorio completo con <code>cp -r</code><a class="headerlink" href="#3-copiar-un-directorio-completo-con-cp-r" title="Permanent link">&para;</a></h2>
+<h3 id="31-copia-recursiva-de-la-documentacion">3.1. Copia recursiva de la documentación<a class="headerlink" href="#31-copia-recursiva-de-la-documentacion" title="Permanent link">&para;</a></h3>
+<p>Cuando necesitamos copiar una carpeta con su contenido, utilizamos la opción <strong><code>-r</code> (recursiva)</strong>. Vamos a duplicar el directorio que contiene el plan de migración:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>cp<span class="w"> </span>-r<span class="w"> </span>proyectos/2026/migracion-linux/documentacion<span class="w"> </span>copias-seguridad/documentacion-migracion
+</span></code></pre></div>
+<p><img alt="Copia recursiva del directorio de documentación" src="../../../imagenes/archivos_linux/copiaRecursivaDocumentacion.png" /></p>
+<p><em>Figura 4. Copia de la carpeta <code>documentacion</code> dentro de <code>copias-seguridad</code>.</em></p>
+<p>La opción <code>-r</code> permite recorrer el directorio de origen y copiar los archivos y subdirectorios que contiene. Como <code>documentacion-migracion</code> no existía previamente, se crea con ese nombre en la ruta indicada.</p>
+<h3 id="32-verificar-la-estructura-copiada">3.2. Verificar la estructura copiada<a class="headerlink" href="#32-verificar-la-estructura-copiada" title="Permanent link">&para;</a></h3>
+<p>Para comprobar el resultado, utilizamos <code>ls -R</code>, que muestra el contenido de los directorios de forma recursiva:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>ls<span class="w"> </span>-R<span class="w"> </span>copias-seguridad
+</span></code></pre></div>
+<p><img alt="Estructura del directorio de copias de seguridad" src="../../../imagenes/archivos_linux/comprobacionResultadoCopiaSeg.png" /></p>
+<p><em>Figura 5. El directorio <code>copias-seguridad</code> contiene el respaldo del personal y la carpeta de documentación, dentro de la cual aparece <code>plan.md</code>.</em></p>
+<p>La copia queda organizada de esta manera:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>copias-seguridad/
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>├── empleados-respaldo.txt
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>└── documentacion-migracion/
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    └── plan.md
+</span></code></pre></div>
+<p>Además, comprobamos el contenido de los dos documentos <code>plan.md</code> mediante:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>diff<span class="w"> </span>proyectos/2026/migracion-linux/documentacion/plan.md<span class="w"> </span>copias-seguridad/documentacion-migracion/plan.md
+</span></code></pre></div>
+<p>Como no se muestran diferencias, verificamos que el documento copiado contiene el mismo texto que el original.</p>
+<div class="admonition info">
+<p class="admonition-title">¿Cuándo necesitamos <code>-r</code>?</p>
+<p>Para copiar <strong>un archivo</strong> basta con <code>cp</code>. Para copiar <strong>un directorio y todo lo que contiene</strong>, utilizamos <code>cp -r</code>. La opción afecta a la forma de recorrer el origen; no significa que se cree automáticamente una copia de seguridad fuera del disco actual.</p>
+</div>
+<h2 id="4-evitar-sobrescrituras-con-cp-i">4. Evitar sobrescrituras con <code>cp -i</code><a class="headerlink" href="#4-evitar-sobrescrituras-con-cp-i" title="Permanent link">&para;</a></h2>
+<h3 id="41-solicitar-confirmacion-antes-de-reemplazar">4.1. Solicitar confirmación antes de reemplazar<a class="headerlink" href="#41-solicitar-confirmacion-antes-de-reemplazar" title="Permanent link">&para;</a></h3>
+<p>En las prácticas anteriores ya creamos <code>empleados-respaldo.txt</code>. ¿Qué ocurre si intentamos copiar de nuevo el archivo original sobre ese mismo destino?</p>
+<p>Para controlar la operación, utilizamos la opción <strong><code>-i</code> (<em>interactive</em>)</strong>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>cp<span class="w"> </span>-i<span class="w"> </span>administracion/empleados.txt<span class="w"> </span>copias-seguridad/empleados-respaldo.txt
+</span></code></pre></div>
+<p>Como el archivo de destino ya existe, Debian solicita confirmación para sobrescribirlo. En nuestra práctica respondimos <strong><code>n</code></strong> para cancelar el reemplazo.</p>
+<p><img alt="Cancelación de una sobrescritura mediante cp interactivo" src="../../../imagenes/archivos_linux/copiaInteractiva.png" /></p>
+<p><em>Figura 6. <code>cp -i</code> pregunta si deseamos sobrescribir el respaldo y la respuesta <code>n</code> rechaza la operación.</em></p>
+<p>A continuación, comprobamos nuevamente la igualdad del contenido mediante <code>diff</code>. No aparecen diferencias, aunque <strong>esta comprobación por sí sola no demostraría que no se sobrescribió</strong>, puesto que los archivos ya eran idénticos antes del intento.</p>
+<h3 id="42-verificar-que-la-copia-no-se-modifico">4.2. Verificar que la copia no se modificó<a class="headerlink" href="#42-verificar-que-la-copia-no-se-modifico" title="Permanent link">&para;</a></h3>
+<p>Por eso también consultamos las marcas de modificación:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>ls<span class="w"> </span>-l<span class="w"> </span>administracion/empleados.txt<span class="w"> </span>copias-seguridad/empleados-respaldo.txt
+</span></code></pre></div>
+<p><img alt="Comprobación de las fechas tras rechazar la sobrescritura" src="../../../imagenes/archivos_linux/confirmacionModificacionCopiaInteract.png" /></p>
+<p><em>Figura 7. El respaldo conserva su hora de modificación anterior tras responder <code>n</code>.</em></p>
+<p>En la captura, <code>empleados-respaldo.txt</code> mantiene las <strong>16:47</strong> como hora de modificación. La confirmación negativa ha evitado reemplazarlo.</p>
+<div class="admonition tip">
+<p class="admonition-title">Uso de <code>cp -i</code></p>
+<p><code>cp -i</code> pide confirmación <strong>si el destino ya existe</strong>. No impide todas las pérdidas de información: si respondemos afirmativamente, la sobrescritura se realizará. Por eso conviene revisar siempre el origen, el destino y el nombre del archivo.</p>
+</div>
+<h2 id="5-renombrar-y-mover-archivos-con-mv">5. Renombrar y mover archivos con <code>mv</code><a class="headerlink" href="#5-renombrar-y-mover-archivos-con-mv" title="Permanent link">&para;</a></h2>
+<p>El comando <code>mv</code> (<em>move</em>) sirve tanto para <strong>cambiar el nombre</strong> de un archivo como para <strong>trasladarlo a otro directorio</strong>. Vamos a comprobar ambas posibilidades con el inventario informático.</p>
+<h3 id="51-preparar-una-copia-de-trabajo">5.1. Preparar una copia de trabajo<a class="headerlink" href="#51-preparar-una-copia-de-trabajo" title="Permanent link">&para;</a></h3>
+<p>Para conservar intacto el inventario original, creamos primero un borrador:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>cp<span class="w"> </span>informatica/inventario.csv<span class="w"> </span>informatica/inventario-borrador.csv
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>ls<span class="w"> </span>-l<span class="w"> </span>informatica
+</span></code></pre></div>
+<p><img alt="Preparación y comprobación de la copia del inventario" src="../../../imagenes/archivos_linux/copiaTrabajoyComprobacion.png" /></p>
+<p><em>Figura 8. <code>informatica</code> contiene el inventario original, el borrador y el registro de incidencias.</em></p>
+<p>En nuestra práctica, tanto <code>inventario.csv</code> como <code>inventario-borrador.csv</code> ocupan <strong>283 bytes</strong>. El original permanecerá sin cambios durante las siguientes operaciones.</p>
+<h3 id="52-renombrar-un-archivo">5.2. Renombrar un archivo<a class="headerlink" href="#52-renombrar-un-archivo" title="Permanent link">&para;</a></h3>
+<p>Imaginemos que hemos terminado la preparación del borrador y queremos identificarlo como inventario revisado. Ejecutamos:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>mv<span class="w"> </span>informatica/inventario-borrador.csv<span class="w"> </span>informatica/inventario-revisado.csv
+</span></code></pre></div>
+<p><img alt="Renombrado de inventario-borrador.csv con mv" src="../../../imagenes/archivos_linux/renombrarArchivo.png" /></p>
+<p><em>Figura 9. Renombrado del borrador sin trasladarlo a otro directorio.</em></p>
+<p>El archivo deja de llamarse <code>inventario-borrador.csv</code> y pasa a llamarse <code>inventario-revisado.csv</code>. <strong>No se genera una segunda copia:</strong> cambia el nombre con el que accedemos a ese archivo.</p>
+<p>Comprobamos el contenido respecto al original:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>diff<span class="w"> </span>informatica/inventario.csv<span class="w"> </span>informatica/inventario-revisado.csv
+</span></code></pre></div>
+<p>Al no aparecer diferencias, verificamos que el cambio de nombre no ha alterado el texto del inventario.</p>
+<h3 id="53-mover-el-archivo-a-otro-directorio">5.3. Mover el archivo a otro directorio<a class="headerlink" href="#53-mover-el-archivo-a-otro-directorio" title="Permanent link">&para;</a></h3>
+<p>Ahora trasladamos el inventario revisado a la carpeta de documentación del proyecto:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>mv<span class="w"> </span>informatica/inventario-revisado.csv<span class="w"> </span>proyectos/2026/migracion-linux/documentacion/
+</span></code></pre></div>
+<p><img alt="Movimiento del inventario revisado a documentación" src="../../../imagenes/archivos_linux/moverArchivo.png" /></p>
+<p><em>Figura 10. Traslado de <code>inventario-revisado.csv</code> desde <code>informatica</code> al directorio de documentación.</em></p>
+<p>El destino termina en <code>/</code> porque estamos indicando <strong>un directorio existente</strong>. El archivo conserva el nombre <code>inventario-revisado.csv</code>, pero cambia de ubicación.</p>
+<p>Para comprobarlo, consultamos el directorio de origen y comparamos el archivo movido con el inventario original:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>ls<span class="w"> </span>-l<span class="w"> </span>informatica
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>diff<span class="w"> </span>informatica/inventario.csv<span class="w"> </span>proyectos/2026/migracion-linux/documentacion/inventario-revisado.csv
+</span></code></pre></div>
+<p><img alt="Comprobación de la ubicación y el contenido del archivo movido" src="../../../imagenes/archivos_linux/comprobacionMovimiento.png" /></p>
+<p><em>Figura 11. El archivo revisado ya no aparece en <code>informatica</code>, mientras que <code>diff</code> confirma que se encuentra en su nueva ubicación con el mismo contenido.</em></p>
+<p>Así distinguimos las dos posibilidades de <code>mv</code>:</p>
+<ul>
+<li>Si indicamos <strong>otra ruta con otro nombre</strong>, podemos renombrar el archivo.</li>
+<li>Si indicamos <strong>un directorio existente</strong>, movemos el archivo a esa ubicación conservando su nombre.</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">¿El movimiento cambia la fecha del archivo?</p>
+<p>En nuestras capturas, el inventario revisado conserva su marca de modificación de las <strong>17:09</strong>. En un movimiento dentro del mismo sistema de archivos, <code>mv</code> normalmente cambia la ubicación o el nombre sin modificar el contenido. Si se mueve entre sistemas de archivos distintos, puede ser necesario copiarlo y eliminar después el origen.</p>
+</div>
+<h2 id="6-evitar-sobrescrituras-con-mv-i">6. Evitar sobrescrituras con <code>mv -i</code><a class="headerlink" href="#6-evitar-sobrescrituras-con-mv-i" title="Permanent link">&para;</a></h2>
+<h3 id="61-preparar-un-archivo-temporal">6.1. Preparar un archivo temporal<a class="headerlink" href="#61-preparar-un-archivo-temporal" title="Permanent link">&para;</a></h3>
+<p>Igual que con <code>cp</code>, un movimiento puede reemplazar un archivo de destino existente. Para demostrar cómo prevenirlo, creamos una copia temporal:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>cp<span class="w"> </span>administracion/empleados.txt<span class="w"> </span>informatica/empleados-temporal.txt
+</span></code></pre></div>
+<p>Después intentamos moverla sobre un respaldo que ya existe, utilizando la opción <strong><code>-i</code></strong>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>mv<span class="w"> </span>-i<span class="w"> </span>informatica/empleados-temporal.txt<span class="w"> </span>copias-seguridad/empleados-respaldo.txt
+</span></code></pre></div>
+<p>Al aparecer la pregunta de confirmación, respondimos <strong><code>n</code></strong>.</p>
+<p><img alt="Rechazo de sobrescritura al utilizar mv interactivo" src="../../../imagenes/archivos_linux/rechazoSobreescritura.png" /></p>
+<p><em>Figura 12. <code>mv -i</code> solicita confirmación y la respuesta negativa cancela el movimiento.</em></p>
+<h3 id="62-comprobar-que-ambos-archivos-permanecen">6.2. Comprobar que ambos archivos permanecen<a class="headerlink" href="#62-comprobar-que-ambos-archivos-permanecen" title="Permanent link">&para;</a></h3>
+<p>Consultamos la existencia de los archivos y comparamos su contenido:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>ls<span class="w"> </span>-l<span class="w"> </span>informatica/empleados-temporal.txt<span class="w"> </span>copias-seguridad/empleados-respaldo.txt
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>diff<span class="w"> </span>informatica/empleados-temporal.txt<span class="w"> </span>copias-seguridad/empleados-respaldo.txt
+</span></code></pre></div>
+<p><img alt="Comprobación posterior al rechazo del movimiento" src="../../../imagenes/archivos_linux/comprobacionArchivossinReemplazo.png" /></p>
+<p><em>Figura 13. Ambos archivos siguen existiendo y tienen el mismo contenido, sin haber reemplazado el respaldo.</em></p>
+<p>El resultado muestra que <strong>los dos archivos conservan sus 443 bytes</strong> y que el respaldo mantiene su hora de modificación anterior. El archivo temporal también continúa en <code>informatica</code>: no se ha trasladado porque rechazamos la operación.</p>
+<p>Para terminar, eliminamos únicamente ese archivo de prueba:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>rm<span class="w"> </span>informatica/empleados-temporal.txt
+</span></code></pre></div>
+<p><code>rm</code> no muestra ningún mensaje cuando finaliza normalmente. Aquí lo utilizamos solo para <strong>limpiar el laboratorio</strong>; estudiaremos el borrado de archivos y directorios, y sus precauciones, en el apartado de <a href="../eliminacion/"><strong>Eliminación de archivos y directorios</strong></a>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Precaución al sobrescribir</p>
+<p>Tanto <code>cp</code> como <code>mv</code> pueden sustituir archivos de destino existentes. Las opciones <code>cp -i</code> y <code>mv -i</code> permiten solicitar confirmación en ese caso, pero siempre debemos comprobar cuidadosamente las rutas antes de responder.</p>
+</div>
+<h2 id="7-resultado-de-las-practicas">7. Resultado de las prácticas<a class="headerlink" href="#7-resultado-de-las-practicas" title="Permanent link">&para;</a></h2>
+<p>Después de las operaciones, los archivos utilizados en este apartado quedan organizados de la siguiente manera:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>migration-lab/
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>├── administracion/
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>│   └── empleados.txt
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>├── informatica/
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>│   ├── incidencias.log
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>│   └── inventario.csv
+</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>├── proyectos/
+</span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a>│   └── 2026/
+</span><span id="__span-19-9"><a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a>│       └── migracion-linux/
+</span><span id="__span-19-10"><a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a>│           └── documentacion/
+</span><span id="__span-19-11"><a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a>│               ├── inventario-revisado.csv
+</span><span id="__span-19-12"><a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a>│               └── plan.md
+</span><span id="__span-19-13"><a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a>└── copias-seguridad/
+</span><span id="__span-19-14"><a id="__codelineno-19-14" name="__codelineno-19-14" href="#__codelineno-19-14"></a>    ├── documentacion-migracion/
+</span><span id="__span-19-15"><a id="__codelineno-19-15" name="__codelineno-19-15" href="#__codelineno-19-15"></a>    │   └── plan.md
+</span><span id="__span-19-16"><a id="__codelineno-19-16" name="__codelineno-19-16" href="#__codelineno-19-16"></a>    └── empleados-respaldo.txt
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Función practicada</th>
+<th>Precaución principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cp origen destino</code></td>
+<td>Duplicar un archivo.</td>
+<td>Puede sobrescribir un destino existente.</td>
+</tr>
+<tr>
+<td><code>cp -r origen destino</code></td>
+<td>Copiar un directorio y su contenido.</td>
+<td>Revisar dónde quedará la carpeta copiada.</td>
+</tr>
+<tr>
+<td><code>cp -i origen destino</code></td>
+<td>Copiar solicitando confirmación si existe el destino.</td>
+<td>Leer la pregunta antes de responder.</td>
+</tr>
+<tr>
+<td><code>mv origen destino</code></td>
+<td>Renombrar o mover un archivo o directorio.</td>
+<td>No conserva necesariamente el elemento en su ruta anterior.</td>
+</tr>
+<tr>
+<td><code>mv -i origen destino</code></td>
+<td>Mover solicitando confirmación si existe el destino.</td>
+<td>Rechazar si no queremos reemplazarlo.</td>
+</tr>
+<tr>
+<td><code>diff archivo1 archivo2</code></td>
+<td>Comparar el contenido de dos archivos de texto.</td>
+<td>No compara todos sus metadatos.</td>
+</tr>
+</tbody>
+</table>
+<p>Hemos practicado las operaciones con documentos reales de nuestro <strong>laboratorio ficticio</strong>, conservando los originales y comprobando los resultados en cada fase. En el siguiente apartado, <a href="../busqueda/"><strong>Búsqueda de archivos y contenido</strong></a>, aprenderemos a localizar estos documentos y encontrar información dentro de ellos.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie" >
+        
+          
+          <a href="../consulta-edicion/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Consulta y edición de archivos">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Consulta y edición de archivos
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../busqueda/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: Búsqueda de archivos y contenido">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                Búsqueda de archivos y contenido
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Migration · Proyecto académico ASIR
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

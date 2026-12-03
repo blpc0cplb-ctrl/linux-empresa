@@ -1,0 +1,3107 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Guía práctica de migración, uso, administración y seguridad de Linux en entornos empresariales">
+      
+      
+        <meta name="author" content="Alberto Ruiz Galera y Blanca Pacheco Cabrera">
+      
+      
+        <link rel="canonical" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/archivos/busqueda/">
+      
+      
+        <link rel="prev" href="../copia-movimiento/">
+      
+      
+        <link rel="next" href="../eliminacion/">
+      
+      
+        
+          <link rel="alternate" href="./" hreflang="es">
+        
+          <link rel="alternate" href="../../../en/primeros-pasos/archivos/busqueda/" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../../../imagenes/identidad/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>Búsqueda de archivos y contenido - Migration</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:300,300i,400,400i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="migration" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#busqueda-de-archivos-y-contenido" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../.." title="Migration" class="md-header__button md-logo" aria-label="Migration" data-md-component="logo">
+      
+  <img src="../../../imagenes/identidad/logo-migration.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Migration
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Búsqueda de archivos y contenido
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="migration" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Cambiar a modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Cambiar a modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <nav class="md-header__option mg-idioma" aria-label="Seleccionar idioma">
+  
+    
+    <a href="./" hreflang="es" lang="es"
+       class="mg-idioma__opcion mg-idioma__opcion--activa"
+       title="Español" aria-current="true">
+      ES
+    </a>
+  
+    
+    <a href="../../../en/primeros-pasos/archivos/busqueda/" hreflang="en" lang="en"
+       class="mg-idioma__opcion"
+       title="English">
+      EN
+    </a>
+  
+</nav>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Pestañas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Inicio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../introduccion/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Conocer Linux
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Primeros pasos
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../usuarios-permisos/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Usuarios, grupos y permisos
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../administracion/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Administración del sistema
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../redes-seguridad/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Redes y seguridad
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../recursos/glosario-referencias/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Recursos
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Migration" class="md-nav__button md-logo" aria-label="Migration" data-md-component="logo">
+      
+  <img src="../../../imagenes/identidad/logo-migration.svg" alt="logo">
+
+    </a>
+    Migration
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../introduccion/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Conocer Linux
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Conocer Linux
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../introduccion/distribuciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Principales distribuciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../introduccion/windows-linux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows, GUI y terminal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../introduccion/sistema-archivos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sistema de archivos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Primeros pasos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Primeros pasos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../instalacion/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instalación de Debian
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Instalación de Debian
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../instalacion/virtualbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preparación de VirtualBox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../instalacion/debian/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instalación paso a paso
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../instalacion/comprobaciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comprobaciones y puesta a punto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../terminal/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Primeros pasos con la terminal
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Primeros pasos con la terminal
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../terminal/fundamentos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentos y primeros comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../terminal/exploracion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Explorar archivos y directorios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../terminal/navegacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navegar entre directorios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../terminal/ayuda-historial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ayuda e historial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestión de archivos y directorios
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Gestión de archivos y directorios
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../creacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Creación de archivos y directorios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../consulta-edicion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consulta y edición de archivos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../copia-movimiento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Copia, movimiento y renombrado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Búsqueda de archivos y contenido
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Búsqueda de archivos y contenido
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="En esta página">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      En esta página
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-preparacion-del-entorno" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Preparación del entorno
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-localizar-archivos-y-directorios-con-find" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Localizar archivos y directorios con find
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Localizar archivos y directorios con find">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-buscar-un-archivo-por-su-nombre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Buscar un archivo por su nombre
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-buscar-por-extension" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Buscar por extensión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-buscar-unicamente-directorios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. Buscar únicamente directorios
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-buscar-texto-dentro-de-archivos-con-grep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Buscar texto dentro de archivos con grep
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Buscar texto dentro de archivos con grep">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-buscar-un-departamento-en-el-inventario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Buscar un departamento en el inventario
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-mostrar-el-numero-de-linea-con-n" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Mostrar el número de línea con -n
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-ignorar-las-mayusculas-y-minusculas-con-i" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Ignorar las mayúsculas y minúsculas con -i
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-buscar-en-varios-archivos-y-filtrar-los-resultados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Buscar en varios archivos y filtrar los resultados
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Buscar en varios archivos y filtrar los resultados">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-busqueda-recursiva-con-grep-r" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Búsqueda recursiva con grep -r
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-limitar-la-busqueda-a-archivos-csv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Limitar la búsqueda a archivos CSV
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-mostrar-solamente-los-archivos-que-contienen-coincidencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3. Mostrar solamente los archivos que contienen coincidencias
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-caso-practico-consulta-de-informacion-en-migration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Caso práctico: consulta de información en Migration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Caso práctico: consulta de información en Migration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-localizar-el-registro-de-incidencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Localizar el registro de incidencias
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-consultar-los-avisos-registrados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Consultar los avisos registrados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-identificar-equipos-en-mantenimiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Identificar equipos en mantenimiento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-consultar-las-referencias-a-debian-en-el-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4. Consultar las referencias a Debian en el plan
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-resumen-y-aplicacion-practica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Resumen y aplicación práctica
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eliminacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Eliminación de archivos y directorios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../usuarios-permisos/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usuarios, grupos y permisos
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Usuarios, grupos y permisos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../usuarios-permisos/usuarios/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestión de usuarios
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Gestión de usuarios
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../usuarios-permisos/usuarios/identificacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Identificación y consulta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../usuarios-permisos/usuarios/creacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Creación de cuentas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../usuarios-permisos/usuarios/cambio-identidad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cambio de identidad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../usuarios-permisos/usuarios/gestion-cuentas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestión de cuentas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../usuarios-permisos/usuarios/eliminacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Eliminación de cuentas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../usuarios-permisos/grupos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestión de grupos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../usuarios-permisos/propiedad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Propiedad de archivos y directorios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../usuarios-permisos/permisos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestión de permisos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../usuarios-permisos/privilegios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Privilegios administrativos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../administracion/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administración del sistema
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Administración del sistema
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../administracion/herramientas-empresa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Herramientas para la empresa
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../administracion/software-servicios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software y servicios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../administracion/openldap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Autenticación centralizada con OpenLDAP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../redes-seguridad/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Redes y seguridad
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Redes y seguridad
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../redes-seguridad/redes-dhcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Redes y DHCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../redes-seguridad/dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS y resolución de nombres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../redes-seguridad/ciberseguridad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ciberseguridad y mantenimiento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recursos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Recursos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../recursos/glosario-referencias/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.5c-1.35-.85-3.8-1.5-5.5-1.5-1.65 0-3.35.3-4.75 1.05-.1.05-.15.05-.25.05-.25 0-.5-.25-.5-.5V6c.6-.45 1.25-.75 2-1 1.11-.35 2.33-.5 3.5-.5 1.95 0 4.05.4 5.5 1.5 1.45-1.1 3.55-1.5 5.5-1.5 1.17 0 2.39.15 3.5.5.75.25 1.4.55 2 1v14.6c0 .25-.25.5-.5.5-.1 0-.15 0-.25-.05-1.4-.75-3.1-1.05-4.75-1.05-1.7 0-4.15.65-5.5 1.5M12 8v11.5c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5V7c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5m1 3.5c1.11-.68 2.6-1 4.5-1 .91 0 1.76.09 2.5.28V9.23c-.87-.15-1.71-.23-2.5-.23q-2.655 0-4.5.84zm4.5.17c-1.71 0-3.21.26-4.5.79v1.69c1.11-.65 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24v-1.5c-.87-.16-1.71-.23-2.5-.23m2.5 2.9c-.87-.16-1.71-.24-2.5-.24-1.83 0-3.33.27-4.5.8v1.69c1.11-.66 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Glosario y referencias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../recursos/mejoras-futuras/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mejoras futuras
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="En esta página">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      En esta página
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-preparacion-del-entorno" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Preparación del entorno
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-localizar-archivos-y-directorios-con-find" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Localizar archivos y directorios con find
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Localizar archivos y directorios con find">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-buscar-un-archivo-por-su-nombre" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Buscar un archivo por su nombre
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-buscar-por-extension" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Buscar por extensión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-buscar-unicamente-directorios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. Buscar únicamente directorios
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-buscar-texto-dentro-de-archivos-con-grep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Buscar texto dentro de archivos con grep
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Buscar texto dentro de archivos con grep">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-buscar-un-departamento-en-el-inventario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1. Buscar un departamento en el inventario
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-mostrar-el-numero-de-linea-con-n" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2. Mostrar el número de línea con -n
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-ignorar-las-mayusculas-y-minusculas-con-i" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3. Ignorar las mayúsculas y minúsculas con -i
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-buscar-en-varios-archivos-y-filtrar-los-resultados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Buscar en varios archivos y filtrar los resultados
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Buscar en varios archivos y filtrar los resultados">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-busqueda-recursiva-con-grep-r" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1. Búsqueda recursiva con grep -r
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-limitar-la-busqueda-a-archivos-csv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2. Limitar la búsqueda a archivos CSV
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-mostrar-solamente-los-archivos-que-contienen-coincidencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3. Mostrar solamente los archivos que contienen coincidencias
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-caso-practico-consulta-de-informacion-en-migration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Caso práctico: consulta de información en Migration
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Caso práctico: consulta de información en Migration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-localizar-el-registro-de-incidencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Localizar el registro de incidencias
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-consultar-los-avisos-registrados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. Consultar los avisos registrados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-identificar-equipos-en-mantenimiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3. Identificar equipos en mantenimiento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-consultar-las-referencias-a-debian-en-el-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4. Consultar las referencias a Debian en el plan
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-resumen-y-aplicacion-practica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Resumen y aplicación práctica
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+  
+  
+                  
+
+
+
+<h1 id="busqueda-de-archivos-y-contenido">Búsqueda de archivos y contenido<a class="headerlink" href="#busqueda-de-archivos-y-contenido" title="Permanent link">&para;</a></h1>
+<p>En un entorno de trabajo es habitual necesitar un documento sin recordar dónde se guardó o localizar información concreta entre numerosos archivos. La terminal de Linux permite realizar ambas tareas de forma rápida, sin abrir uno por uno los documentos.</p>
+<p>En este apartado utilizaremos <strong><code>find</code> para localizar archivos y directorios</strong> y <strong><code>grep</code> para buscar texto dentro de ellos</strong>. Los ejemplos proceden del laboratorio de <strong>Migration</strong>, creado en Debian <abbr title="GNU's Not Unix. Proyecto de software libre.">GNU</abbr>/Linux 13 durante los apartados anteriores.</p>
+<table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>¿Qué busca?</th>
+<th>Ejemplo de necesidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>find</code></td>
+<td>Elementos del sistema de archivos según su nombre, tipo u otras propiedades.</td>
+<td>Encontrar dónde está guardado un inventario.</td>
+</tr>
+<tr>
+<td><code>grep</code></td>
+<td>Líneas cuyo contenido coincide con un patrón de búsqueda.</td>
+<td>Localizar el estado de un equipo en un inventario.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-preparacion-del-entorno">1. Preparación del entorno<a class="headerlink" href="#1-preparacion-del-entorno" title="Permanent link">&para;</a></h2>
+<p>Trabajaremos desde la carpeta que contiene los documentos del laboratorio:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>~/migration-lab
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">pwd</span>
+</span></code></pre></div>
+<p>La segunda instrucción debe mostrar <code>/home/migration/migration-lab</code>. En las siguientes prácticas, el punto (<code>.</code>) representará <strong>este directorio actual</strong>, y la búsqueda podrá recorrer sus subdirectorios.</p>
+<div class="admonition info">
+<p class="admonition-title">Los ejemplos no modifican los documentos</p>
+<p>Los comandos <code>find</code> y <code>grep</code> que vamos a utilizar <strong>consultan</strong> archivos y directorios. No cambian su contenido. Además, aprovecharemos documentos ya creados: <code>inventario.csv</code>, <code>plan.md</code> e <code>incidencias.log</code>.</p>
+</div>
+<h2 id="2-localizar-archivos-y-directorios-con-find">2. Localizar archivos y directorios con <code>find</code><a class="headerlink" href="#2-localizar-archivos-y-directorios-con-find" title="Permanent link">&para;</a></h2>
+<h3 id="21-buscar-un-archivo-por-su-nombre">2.1. Buscar un archivo por su nombre<a class="headerlink" href="#21-buscar-un-archivo-por-su-nombre" title="Permanent link">&para;</a></h3>
+<p>Supongamos que un empleado necesita localizar el inventario informático y no conoce su ubicación. Ejecutamos:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>find<span class="w"> </span>.<span class="w"> </span>-name<span class="w"> </span><span class="s2">"inventario.csv"</span>
+</span></code></pre></div>
+<p>La salida obtenida en Debian es:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>./informatica/inventario.csv
+</span></code></pre></div>
+<p><img alt="Localización de inventario.csv con find por nombre" src="../../../imagenes/archivos_linux/localizacionNombre.png" /></p>
+<p><em>Figura 1. Búsqueda del inventario por su nombre desde el directorio del laboratorio.</em></p>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>find</code></td>
+<td>Inicia la búsqueda de archivos o directorios.</td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>Establece el directorio actual como punto de partida.</td>
+</tr>
+<tr>
+<td><code>-name</code></td>
+<td>Compara el nombre de cada elemento con el patrón indicado; distingue mayúsculas y minúsculas.</td>
+</tr>
+<tr>
+<td><code>"inventario.csv"</code></td>
+<td>Especifica el nombre que queremos encontrar.</td>
+</tr>
+</tbody>
+</table>
+<p>El resultado comienza por <code>./</code> porque es una <strong>ruta relativa</strong> al directorio desde el que hemos iniciado la búsqueda.</p>
+<h3 id="22-buscar-por-extension">2.2. Buscar por extensión<a class="headerlink" href="#22-buscar-por-extension" title="Permanent link">&para;</a></h3>
+<p>Si no conocemos el nombre exacto de un documento, podemos buscar todos los archivos de un mismo formato. En Migration necesitamos localizar los inventarios CSV:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*.csv"</span>
+</span></code></pre></div>
+<p>El resultado incluye los dos documentos del laboratorio:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>./informatica/inventario.csv
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>./proyectos/2026/migracion-linux/documentacion/inventario-revisado.csv
+</span></code></pre></div>
+<p><img alt="Búsqueda por extensión de archivos CSV" src="../../../imagenes/archivos_linux/localizacionExtension.png" /></p>
+<p><em>Figura 2. Localización de los archivos CSV, incluido el inventario revisado que trasladamos anteriormente.</em></p>
+<p>En esta instrucción, <strong><code>-type f</code></strong> limita los resultados a archivos regulares; <strong><code>*.csv</code></strong> coincide con nombres que terminan en <code>.csv</code>. El asterisco (<code>*</code>) representa cualquier secuencia de caracteres, incluida una vacía.</p>
+<div class="admonition tip">
+<p class="admonition-title">¿Por qué escribimos <code>"*.csv"</code> entre comillas?</p>
+<p>Las comillas impiden que Bash expanda el comodín antes de ejecutar el comando. Así es <code>find</code> quien interpreta el patrón y lo aplica en los directorios que está recorriendo.</p>
+</div>
+<h3 id="23-buscar-unicamente-directorios">2.3. Buscar únicamente directorios<a class="headerlink" href="#23-buscar-unicamente-directorios" title="Permanent link">&para;</a></h3>
+<p>También podemos buscar carpetas. Por ejemplo, para localizar el directorio llamado <code>documentacion</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>d<span class="w"> </span>-name<span class="w"> </span><span class="s2">"documentacion"</span>
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>./proyectos/2026/migracion-linux/documentacion
+</span></code></pre></div>
+<p><img alt="Localización de un directorio con find" src="../../../imagenes/archivos_linux/busquedaDirectorNombre.png" /></p>
+<p><em>Figura 3. Búsqueda restringida a directorios mediante <code>-type d</code>.</em></p>
+<p>La opción <strong><code>-type d</code></strong> busca directorios, mientras que <strong><code>-type f</code></strong> busca archivos regulares. La copia del directorio no aparece porque la llamamos <code>documentacion-migracion</code>, que no coincide exactamente con el nombre solicitado.</p>
+<p>Podemos aplicar el mismo procedimiento a los documentos Markdown:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*.md"</span>
+</span></code></pre></div>
+<p>En nuestra práctica aparecieron <code>plan.md</code> y su copia, guardada dentro de <code>copias-seguridad/documentacion-migracion/</code>. El orden de los resultados puede variar.</p>
+<details class="example">
+<summary>Resumen de las búsquedas con <code>find</code></summary>
+<table>
+<thead>
+<tr>
+<th>Necesidad</th>
+<th>Comando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Localizar un nombre concreto</td>
+<td><code>find . -name "inventario.csv"</code></td>
+</tr>
+<tr>
+<td>Localizar archivos CSV</td>
+<td><code>find . -type f -name "*.csv"</code></td>
+</tr>
+<tr>
+<td>Localizar una carpeta</td>
+<td><code>find . -type d -name "documentacion"</code></td>
+</tr>
+<tr>
+<td>Localizar documentos Markdown</td>
+<td><code>find . -type f -name "*.md"</code></td>
+</tr>
+</tbody>
+</table>
+</details>
+<h2 id="3-buscar-texto-dentro-de-archivos-con-grep">3. Buscar texto dentro de archivos con <code>grep</code><a class="headerlink" href="#3-buscar-texto-dentro-de-archivos-con-grep" title="Permanent link">&para;</a></h2>
+<p><code>find</code> nos ayuda a localizar un archivo, pero no nos dice qué información contiene. Para buscar líneas de texto dentro de él utilizamos <strong><code>grep</code></strong>.</p>
+<h3 id="31-buscar-un-departamento-en-el-inventario">3.1. Buscar un departamento en el inventario<a class="headerlink" href="#31-buscar-un-departamento-en-el-inventario" title="Permanent link">&para;</a></h3>
+<p>Queremos identificar los equipos del departamento de Informática:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>grep<span class="w"> </span><span class="s2">"Informatica"</span><span class="w"> </span>informatica/inventario.csv
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>EQ002,Portatil,Informatica,Operativo
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>EQ004,Servidor,Informatica,En pruebas
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>EQ006,Portatil,Informatica,En mantenimiento
+</span></code></pre></div>
+<p><img alt="Búsqueda del departamento Informática con grep" src="../../../imagenes/archivos_linux/filtrarTextoGrep.png" /></p>
+<p><em>Figura 4. <code>grep</code> muestra las líneas completas del inventario que contienen el texto buscado.</em></p>
+<p>La estructura es <code>grep "patrón" archivo</code>. El resultado <strong>no se limita a la palabra encontrada</strong>: se muestra cada línea que contiene una coincidencia. De esta manera podemos ver el identificador, el tipo de equipo y su estado.</p>
+<p>Si necesitamos un equipo concreto, buscamos su identificador:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>grep<span class="w"> </span><span class="s2">"EQ005"</span><span class="w"> </span>informatica/inventario.csv
+</span></code></pre></div>
+<p>La salida identifica a <code>EQ005</code> como una impresora de Administración cuyo estado es <code>Pendiente revision</code>.</p>
+<h3 id="32-mostrar-el-numero-de-linea-con-n">3.2. Mostrar el número de línea con <code>-n</code><a class="headerlink" href="#32-mostrar-el-numero-de-linea-con-n" title="Permanent link">&para;</a></h3>
+<p>Para conocer la ubicación de las coincidencias dentro del documento añadimos <code>-n</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"Informatica"</span><span class="w"> </span>informatica/inventario.csv
+</span></code></pre></div>
+<p>En nuestra práctica obtuvimos:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>4:EQ002,Portatil,Informatica,Operativo
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>6:EQ004,Servidor,Informatica,En pruebas
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>8:EQ006,Portatil,Informatica,En mantenimiento
+</span></code></pre></div>
+<p><img alt="Búsqueda con números de línea" src="../../../imagenes/archivos_linux/buscarNumLinea.png" /></p>
+<p><em>Figura 5. Identificación de las coincidencias en las líneas 4, 6 y 8 del inventario utilizado.</em></p>
+<p>El número que aparece antes de cada línea indica su posición en el archivo. <strong>También se cuentan las líneas vacías</strong>, por lo que debemos tomar como referencia los resultados reales de nuestro documento.</p>
+<h3 id="33-ignorar-las-mayusculas-y-minusculas-con-i">3.3. Ignorar las mayúsculas y minúsculas con <code>-i</code><a class="headerlink" href="#33-ignorar-las-mayusculas-y-minusculas-con-i" title="Permanent link">&para;</a></h3>
+<p>De forma predeterminada, <code>grep</code> distingue entre mayúsculas y minúsculas. Si buscamos <code>informatica</code> en minúsculas, no aparecen resultados porque en el inventario figura <code>Informatica</code>.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>grep<span class="w"> </span><span class="s2">"informatica"</span><span class="w"> </span>informatica/inventario.csv
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>grep<span class="w"> </span>-i<span class="w"> </span><span class="s2">"informatica"</span><span class="w"> </span>informatica/inventario.csv
+</span></code></pre></div>
+<p>Con <strong><code>-i</code></strong> obtenemos los tres equipos del departamento, aunque el texto buscado no tenga la misma combinación de mayúsculas y minúsculas.</p>
+<p><img alt="Comparación de grep con y sin la opción -i" src="../../../imagenes/archivos_linux/distincionMayusMinus.png" /></p>
+<p><em>Figura 6. Comparación de una búsqueda sensible a mayúsculas y otra que las ignora.</em></p>
+<p>Las opciones también pueden combinarse:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>grep<span class="w"> </span>-in<span class="w"> </span><span class="s2">"informatica"</span><span class="w"> </span>informatica/inventario.csv
+</span></code></pre></div>
+<p>Aquí <code>-i</code> ignora las diferencias entre mayúsculas y minúsculas y <code>-n</code> muestra los números de línea. El resultado corresponde nuevamente a las líneas <strong>4, 6 y 8</strong>.</p>
+<h2 id="4-buscar-en-varios-archivos-y-filtrar-los-resultados">4. Buscar en varios archivos y filtrar los resultados<a class="headerlink" href="#4-buscar-en-varios-archivos-y-filtrar-los-resultados" title="Permanent link">&para;</a></h2>
+<h3 id="41-busqueda-recursiva-con-grep-r">4.1. Búsqueda recursiva con <code>grep -r</code><a class="headerlink" href="#41-busqueda-recursiva-con-grep-r" title="Permanent link">&para;</a></h3>
+<p>El identificador <code>EQ005</code> aparece en varios documentos del laboratorio. Para buscarlo en todos los archivos de una carpeta y sus subdirectorios utilizamos <code>-r</code> (<em>recursive</em>):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"EQ005"</span><span class="w"> </span>informatica
+</span></code></pre></div>
+<p>En nuestra práctica se encontraron dos referencias: una en <code>incidencias.log</code>, línea 2, y otra en <code>inventario.csv</code>, línea 7.</p>
+<p><img alt="Búsqueda recursiva en el departamento de Informática" src="../../../imagenes/archivos_linux/busquedaRecursiva.png" /></p>
+<p><em>Figura 7. Localización de un mismo equipo en el registro de incidencias y el inventario.</em></p>
+<p>Para ampliar la consulta a los documentos del proyecto, indicamos ambos directorios:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"EQ005"</span><span class="w"> </span>informatica<span class="w"> </span>proyectos/2026/migracion-linux/documentacion
+</span></code></pre></div>
+<p>La salida incorpora una tercera coincidencia en <code>inventario-revisado.csv</code>. Esto muestra cómo una misma incidencia puede estar relacionada con varios documentos empresariales.</p>
+<h3 id="42-limitar-la-busqueda-a-archivos-csv">4.2. Limitar la búsqueda a archivos CSV<a class="headerlink" href="#42-limitar-la-busqueda-a-archivos-csv" title="Permanent link">&para;</a></h3>
+<p>Si solo nos interesan los inventarios, podemos excluir los demás formatos mediante <code>--include</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>grep<span class="w"> </span>-rn<span class="w"> </span>--include<span class="o">=</span><span class="s2">"*.csv"</span><span class="w"> </span><span class="s2">"EQ005"</span><span class="w"> </span>.
+</span></code></pre></div>
+<p><img alt="Búsqueda recursiva limitada a archivos CSV" src="../../../imagenes/archivos_linux/LimitacionBusqueda.png" /></p>
+<p><em>Figura 8. El filtro por extensión devuelve los dos inventarios, pero no el registro <code>incidencias.log</code>.</em></p>
+<p>En este ejemplo, <code>--include="*.csv"</code> selecciona los archivos cuyo nombre termina en <code>.csv</code> durante la búsqueda recursiva. El resultado contiene dos coincidencias porque consultamos el inventario original y su versión revisada.</p>
+<h3 id="43-mostrar-solamente-los-archivos-que-contienen-coincidencias">4.3. Mostrar solamente los archivos que contienen coincidencias<a class="headerlink" href="#43-mostrar-solamente-los-archivos-que-contienen-coincidencias" title="Permanent link">&para;</a></h3>
+<p>Cuando queremos conocer <strong>qué documentos</strong> contienen el texto, sin mostrar sus líneas, utilizamos <code>-l</code>:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>grep<span class="w"> </span>-rl<span class="w"> </span>--include<span class="o">=</span><span class="s2">"*.csv"</span><span class="w"> </span><span class="s2">"EQ005"</span><span class="w"> </span>.
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>./informatica/inventario.csv
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>./proyectos/2026/migracion-linux/documentacion/inventario-revisado.csv
+</span></code></pre></div>
+<p><img alt="Localización de los archivos con coincidencias" src="../../../imagenes/archivos_linux/busquedaArchCoincidentes.png" /></p>
+<p><em>Figura 9. <code>grep -l</code> devuelve una sola vez la ruta de cada documento donde se ha encontrado el equipo.</em></p>
+<table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-r</code></td>
+<td>Recorre directorios y subdirectorios.</td>
+</tr>
+<tr>
+<td><code>-n</code></td>
+<td>Añade el número de línea a cada resultado.</td>
+</tr>
+<tr>
+<td><code>-i</code></td>
+<td>Ignora mayúsculas y minúsculas.</td>
+</tr>
+<tr>
+<td><code>-l</code></td>
+<td>Muestra las rutas de los archivos con coincidencias, en lugar de las líneas.</td>
+</tr>
+<tr>
+<td><code>--include="*.csv"</code></td>
+<td>Limita los archivos examinados a los nombres que terminan en <code>.csv</code>.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Interpretar correctamente los resultados</p>
+<p>Encontrar dos coincidencias en <code>inventario.csv</code> e <code>inventario-revisado.csv</code> <strong>no significa necesariamente que haya dos equipos distintos</strong>. En nuestro laboratorio se trata del mismo registro, presente en dos versiones del inventario.</p>
+</div>
+<h2 id="5-caso-practico-consulta-de-informacion-en-migration">5. Caso práctico: consulta de información en Migration<a class="headerlink" href="#5-caso-practico-consulta-de-informacion-en-migration" title="Permanent link">&para;</a></h2>
+<p>El departamento de Informática debe revisar algunas incidencias y consultar el plan de migración antes de continuar con el trabajo. Utilizaremos los archivos que ya hemos creado, sin realizar modificaciones.</p>
+<h3 id="51-localizar-el-registro-de-incidencias">5.1. Localizar el registro de incidencias<a class="headerlink" href="#51-localizar-el-registro-de-incidencias" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>find<span class="w"> </span>.<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-name<span class="w"> </span><span class="s2">"*.log"</span>
+</span></code></pre></div>
+<p>El comando identifica <code>./informatica/incidencias.log</code>, el registro que utilizamos durante la práctica de monitorización con <code>tail -f</code>.</p>
+<h3 id="52-consultar-los-avisos-registrados">5.2. Consultar los avisos registrados<a class="headerlink" href="#52-consultar-los-avisos-registrados" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>grep<span class="w"> </span>-rn<span class="w"> </span><span class="s2">"AVISO"</span><span class="w"> </span>informatica/
+</span></code></pre></div>
+<p><img alt="Consulta de los avisos registrados" src="../../../imagenes/archivos_linux/consultaAvisosRegistrados.png" /></p>
+<p><em>Figura 10. El aviso del equipo <code>EQ005</code> aparece en la línea 2 de <code>incidencias.log</code>.</em></p>
+<p>Esta consulta permite localizar el aviso sin tener que abrir y leer todo el registro. En un entorno real, también podríamos aplicar filtros a otros términos, según la información que se necesitase investigar.</p>
+<h3 id="53-identificar-equipos-en-mantenimiento">5.3. Identificar equipos en mantenimiento<a class="headerlink" href="#53-identificar-equipos-en-mantenimiento" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>grep<span class="w"> </span>-rn<span class="w"> </span>--include<span class="o">=</span><span class="s2">"*.csv"</span><span class="w"> </span><span class="s2">"En mantenimiento"</span><span class="w"> </span>.
+</span></code></pre></div>
+<p><img alt="Localización de equipos en mantenimiento en los CSV" src="../../../imagenes/archivos_linux/equiposMantenimiento.png" /></p>
+<p><em>Figura 11. El equipo <code>EQ006</code> aparece en la línea 8 de los dos inventarios disponibles.</em></p>
+<p>Las dos líneas pertenecen al <strong>mismo portátil de Informática</strong>, registrado en el archivo original y en su copia revisada.</p>
+<h3 id="54-consultar-las-referencias-a-debian-en-el-plan">5.4. Consultar las referencias a Debian en el plan<a class="headerlink" href="#54-consultar-las-referencias-a-debian-en-el-plan" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"Debian"</span><span class="w"> </span>proyectos/2026/migracion-linux/documentacion/plan.md
+</span></code></pre></div>
+<p><img alt="Búsqueda de referencias a Debian en el plan del proyecto" src="../../../imagenes/archivos_linux/planifProyecto.png" /></p>
+<p><em>Figura 12. Búsqueda de las tareas que mencionan Debian en las líneas 9 y 18 del plan de migración.</em></p>
+<p>La primera referencia corresponde a la preparación de equipos de prueba con Debian; la segunda, a la instalación del sistema operativo. El resultado nos permite localizar tareas relevantes sin revisar manualmente todo <code>plan.md</code>.</p>
+<h2 id="6-resumen-y-aplicacion-practica">6. Resumen y aplicación práctica<a class="headerlink" href="#6-resumen-y-aplicacion-practica" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Si necesitamos…</th>
+<th>Podemos utilizar…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Saber dónde se encuentra un documento</td>
+<td><code>find . -name "nombre"</code></td>
+</tr>
+<tr>
+<td>Localizar archivos de un formato</td>
+<td><code>find . -type f -name "*.csv"</code></td>
+</tr>
+<tr>
+<td>Encontrar carpetas concretas</td>
+<td><code>find . -type d -name "documentacion"</code></td>
+</tr>
+<tr>
+<td>Consultar líneas que contienen una palabra</td>
+<td><code>grep "texto" archivo</code></td>
+</tr>
+<tr>
+<td>Conocer el número de línea de una coincidencia</td>
+<td><code>grep -n "texto" archivo</code></td>
+</tr>
+<tr>
+<td>Buscar sin distinguir mayúsculas y minúsculas</td>
+<td><code>grep -i "texto" archivo</code></td>
+</tr>
+<tr>
+<td>Buscar dentro de varios directorios</td>
+<td><code>grep -rn "texto" directorio</code></td>
+</tr>
+<tr>
+<td>Conocer qué archivos contienen un dato</td>
+<td><code>grep -rl "texto" directorio</code></td>
+</tr>
+</tbody>
+</table>
+<p>En estas prácticas hemos comprobado que <strong>localizar un archivo</strong> y <strong>localizar información dentro de él</strong> son problemas diferentes, aunque relacionados. <code>find</code> y <code>grep</code> permiten resolverlos de manera complementaria, algo especialmente útil cuando aumenta el número de documentos y registros de una organización.</p>
+<p><strong>Continuación:</strong> <a href="../eliminacion/">Eliminación de archivos y directorios</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie" >
+        
+          
+          <a href="../copia-movimiento/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Copia, movimiento y renombrado">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Copia, movimiento y renombrado
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../eliminacion/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: Eliminación de archivos y directorios">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                Eliminación de archivos y directorios
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Migration · Proyecto académico ASIR
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,591 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/administracion/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/administracion/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/administracion/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/administracion/herramientas-empresa/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/administracion/herramientas-empresa/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/administracion/herramientas-empresa/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/administracion/openldap/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/administracion/openldap/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/administracion/openldap/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/administracion/software-servicios/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/administracion/software-servicios/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/administracion/software-servicios/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/introduccion/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/introduccion/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/introduccion/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/introduccion/distribuciones/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/introduccion/distribuciones/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/introduccion/distribuciones/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/introduccion/sistema-archivos/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/introduccion/sistema-archivos/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/introduccion/sistema-archivos/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/introduccion/windows-linux/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/introduccion/windows-linux/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/introduccion/windows-linux/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/archivos/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/archivos/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/archivos/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/archivos/busqueda/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/archivos/busqueda/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/archivos/busqueda/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/archivos/consulta-edicion/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/archivos/consulta-edicion/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/archivos/consulta-edicion/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/archivos/copia-movimiento/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/archivos/copia-movimiento/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/archivos/copia-movimiento/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/archivos/creacion/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/archivos/creacion/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/archivos/creacion/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/archivos/eliminacion/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/archivos/eliminacion/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/archivos/eliminacion/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/instalacion/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/instalacion/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/instalacion/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/instalacion/comprobaciones/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/instalacion/comprobaciones/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/instalacion/comprobaciones/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/instalacion/debian/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/instalacion/debian/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/instalacion/debian/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/instalacion/virtualbox/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/instalacion/virtualbox/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/instalacion/virtualbox/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/terminal/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/terminal/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/terminal/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/terminal/ayuda-historial/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/terminal/ayuda-historial/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/terminal/ayuda-historial/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/terminal/exploracion/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/terminal/exploracion/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/terminal/exploracion/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/terminal/fundamentos/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/terminal/fundamentos/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/terminal/fundamentos/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/terminal/navegacion/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/terminal/navegacion/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/terminal/navegacion/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/recursos/glosario-referencias/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/recursos/glosario-referencias/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/recursos/glosario-referencias/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/recursos/mejoras-futuras/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/recursos/mejoras-futuras/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/recursos/mejoras-futuras/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/redes-seguridad/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/redes-seguridad/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/redes-seguridad/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/redes-seguridad/ciberseguridad/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/redes-seguridad/ciberseguridad/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/redes-seguridad/ciberseguridad/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/redes-seguridad/dns/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/redes-seguridad/dns/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/redes-seguridad/dns/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/redes-seguridad/redes-dhcp/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/redes-seguridad/redes-dhcp/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/redes-seguridad/redes-dhcp/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/usuarios-permisos/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/grupos/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/grupos/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/usuarios-permisos/grupos/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/permisos/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/permisos/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/usuarios-permisos/permisos/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/privilegios/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/privilegios/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/usuarios-permisos/privilegios/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/propiedad/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/propiedad/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/usuarios-permisos/propiedad/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/usuarios/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/usuarios/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/usuarios-permisos/usuarios/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/usuarios/cambio-identidad/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/usuarios/cambio-identidad/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/usuarios-permisos/usuarios/cambio-identidad/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/usuarios/creacion/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/usuarios/creacion/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/usuarios-permisos/usuarios/creacion/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/usuarios/eliminacion/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/usuarios/eliminacion/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/usuarios-permisos/usuarios/eliminacion/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/usuarios/gestion-cuentas/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/usuarios/gestion-cuentas/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/usuarios-permisos/usuarios/gestion-cuentas/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/usuarios/identificacion/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/usuarios/identificacion/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/usuarios-permisos/usuarios/identificacion/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/administracion/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/administracion/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/administracion/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/administracion/herramientas-empresa/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/administracion/herramientas-empresa/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/administracion/herramientas-empresa/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/administracion/openldap/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/administracion/openldap/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/administracion/openldap/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/administracion/software-servicios/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/administracion/software-servicios/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/administracion/software-servicios/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/introduccion/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/introduccion/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/introduccion/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/introduccion/distribuciones/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/introduccion/distribuciones/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/introduccion/distribuciones/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/introduccion/sistema-archivos/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/introduccion/sistema-archivos/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/introduccion/sistema-archivos/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/introduccion/windows-linux/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/introduccion/windows-linux/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/introduccion/windows-linux/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/archivos/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/archivos/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/archivos/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/archivos/busqueda/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/archivos/busqueda/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/archivos/busqueda/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/archivos/consulta-edicion/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/archivos/consulta-edicion/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/archivos/consulta-edicion/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/archivos/copia-movimiento/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/archivos/copia-movimiento/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/archivos/copia-movimiento/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/archivos/creacion/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/archivos/creacion/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/archivos/creacion/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/archivos/eliminacion/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/archivos/eliminacion/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/archivos/eliminacion/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/instalacion/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/instalacion/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/instalacion/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/instalacion/comprobaciones/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/instalacion/comprobaciones/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/instalacion/comprobaciones/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/instalacion/debian/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/instalacion/debian/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/instalacion/debian/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/instalacion/virtualbox/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/instalacion/virtualbox/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/instalacion/virtualbox/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/terminal/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/terminal/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/terminal/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/terminal/ayuda-historial/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/terminal/ayuda-historial/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/terminal/ayuda-historial/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/terminal/exploracion/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/terminal/exploracion/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/terminal/exploracion/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/terminal/fundamentos/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/terminal/fundamentos/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/terminal/fundamentos/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/terminal/navegacion/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/primeros-pasos/terminal/navegacion/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/primeros-pasos/terminal/navegacion/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/recursos/glosario-referencias/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/recursos/glosario-referencias/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/recursos/glosario-referencias/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/recursos/mejoras-futuras/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/recursos/mejoras-futuras/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/recursos/mejoras-futuras/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/redes-seguridad/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/redes-seguridad/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/redes-seguridad/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/redes-seguridad/ciberseguridad/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/redes-seguridad/ciberseguridad/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/redes-seguridad/ciberseguridad/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/redes-seguridad/dns/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/redes-seguridad/dns/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/redes-seguridad/dns/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/redes-seguridad/redes-dhcp/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/redes-seguridad/redes-dhcp/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/redes-seguridad/redes-dhcp/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/usuarios-permisos/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/usuarios-permisos/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/usuarios-permisos/grupos/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/usuarios-permisos/grupos/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/grupos/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/usuarios-permisos/permisos/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/usuarios-permisos/permisos/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/permisos/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/usuarios-permisos/privilegios/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/usuarios-permisos/privilegios/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/privilegios/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/usuarios-permisos/propiedad/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/usuarios-permisos/propiedad/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/propiedad/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/usuarios-permisos/usuarios/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/usuarios-permisos/usuarios/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/usuarios/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/usuarios-permisos/usuarios/cambio-identidad/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/usuarios-permisos/usuarios/cambio-identidad/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/usuarios/cambio-identidad/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/usuarios-permisos/usuarios/creacion/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/usuarios-permisos/usuarios/creacion/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/usuarios/creacion/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/usuarios-permisos/usuarios/eliminacion/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/usuarios-permisos/usuarios/eliminacion/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/usuarios/eliminacion/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/usuarios-permisos/usuarios/gestion-cuentas/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/usuarios-permisos/usuarios/gestion-cuentas/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/usuarios/gestion-cuentas/"/>
+    </url>
+    <url>
+        <loc>https://blpc0cplb-ctrl.github.io/linux-empresa/en/usuarios-permisos/usuarios/identificacion/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/usuarios-permisos/usuarios/identificacion/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://blpc0cplb-ctrl.github.io/linux-empresa/usuarios-permisos/usuarios/identificacion/"/>
+    </url>
+</urlset>

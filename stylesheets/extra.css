@@ -1,0 +1,737 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap");
+
+/* --------------------------------------------------------------------------
+   1. Paleta
+   -------------------------------------------------------------------------- */
+:root {
+  --mg-petroleo: #102630;
+  --mg-petroleo-2: #17323d;
+  --mg-tinta: #172025;
+  --mg-crema: #f1e5cb;
+  --mg-papel: #f7f0e1;
+  --mg-naranja: #ed883e;
+  --mg-naranja-osc: #c9631c;
+  --mg-verde: #478f88;
+  --mg-verde-claro: #7fc2b9;
+  --mg-linea: rgba(23, 32, 37, 0.18);
+  --mg-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --mg-mono: var(--md-code-font-family, "IBM Plex Mono"), ui-monospace, monospace;
+}
+
+/* Modo claro: papel */
+[data-md-color-scheme="migration"] {
+  --md-primary-fg-color: var(--mg-petroleo);
+  --md-primary-fg-color--light: var(--mg-petroleo-2);
+  --md-primary-fg-color--dark: #0b1b22;
+  --md-primary-bg-color: var(--mg-crema);
+  --md-primary-bg-color--light: rgba(241, 229, 203, 0.7);
+  --md-accent-fg-color: var(--mg-naranja-osc);
+  --md-accent-fg-color--transparent: rgba(237, 136, 62, 0.12);
+
+  --md-default-bg-color: var(--mg-papel);
+  --md-default-fg-color: var(--mg-tinta);
+  --md-default-fg-color--light: rgba(23, 32, 37, 0.72);
+  --md-default-fg-color--lighter: rgba(23, 32, 37, 0.45);
+  --md-default-fg-color--lightest: rgba(23, 32, 37, 0.12);
+
+  --md-typeset-color: var(--mg-tinta);
+  --md-typeset-a-color: #2f6f69;
+  --md-code-bg-color: #ebe1c9;
+  --md-code-fg-color: var(--mg-tinta);
+  --md-typeset-table-color: var(--mg-linea);
+  --md-footer-bg-color: var(--mg-petroleo);
+  --md-footer-bg-color--dark: #0b1b22;
+  --mg-superficie: #fbf6ea;
+  --mg-sombra: var(--mg-tinta);
+}
+
+/* Modo oscuro: petróleo */
+[data-md-color-scheme="slate"][data-md-color-primary="custom"],
+[data-md-color-scheme="slate"] {
+  --md-hue: 197;
+  --md-primary-fg-color: #0b1b22;
+  --md-primary-fg-color--light: var(--mg-petroleo-2);
+  --md-primary-fg-color--dark: #08141a;
+  --md-primary-bg-color: var(--mg-crema);
+  --md-accent-fg-color: var(--mg-naranja);
+  --md-accent-fg-color--transparent: rgba(237, 136, 62, 0.14);
+
+  --md-default-bg-color: var(--mg-petroleo);
+  --md-default-fg-color: var(--mg-crema);
+  --md-default-fg-color--light: rgba(241, 229, 203, 0.75);
+  --md-default-fg-color--lighter: rgba(241, 229, 203, 0.45);
+  --md-default-fg-color--lightest: rgba(241, 229, 203, 0.12);
+
+  --md-typeset-color: #ece2ca;
+  --md-typeset-a-color: var(--mg-verde-claro);
+  --md-code-bg-color: #0b1b22;
+  --md-code-fg-color: #e6dcc4;
+  --md-typeset-table-color: rgba(241, 229, 203, 0.16);
+  --md-footer-bg-color: #0b1b22;
+  --mg-linea: rgba(241, 229, 203, 0.16);
+  --mg-superficie: var(--mg-petroleo-2);
+  --mg-sombra: #050d11;
+}
+
+/* --------------------------------------------------------------------------
+   2. Tipografía
+   -------------------------------------------------------------------------- */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  font-family: var(--mg-serif);
+  color: var(--md-default-fg-color);
+  letter-spacing: -0.01em;
+}
+
+.md-typeset h1 {
+  font-weight: 700;
+  font-size: 2.3rem;
+  line-height: 1.1;
+  margin-bottom: 1.2rem;
+}
+
+/* Etiqueta monoespaciada sobre cada título principal */
+.md-typeset h1::before {
+  content: "MIGRATION / MANUAL TÉCNICO";
+  display: block;
+  font-family: var(--mg-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  color: var(--md-accent-fg-color);
+  margin-bottom: 0.8rem;
+}
+
+.md-typeset h2 {
+  font-weight: 600;
+  font-size: 1.55rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--mg-linea);
+}
+
+.md-typeset h3 {
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+
+.md-typeset h4,
+.md-typeset h5 {
+  font-family: var(--mg-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+}
+
+/* --------------------------------------------------------------------------
+   3. Cabecera y pestañas
+   -------------------------------------------------------------------------- */
+.md-header {
+  background-color: var(--mg-petroleo);
+  color: var(--mg-crema);
+  box-shadow: none;
+  border-bottom: 1px solid rgba(241, 229, 203, 0.18);
+}
+
+.md-header__topic:first-child {
+  font-family: var(--mg-mono);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Cursor parpadeante tras el nombre del sitio: MIGRATION_ */
+.md-header__topic:first-child .md-ellipsis::after {
+  content: "_";
+  color: var(--mg-naranja);
+  animation: mg-cursor 1.1s steps(1) infinite;
+}
+
+@keyframes mg-cursor {
+  50% { opacity: 0; }
+}
+
+.md-header__button.md-logo img {
+  height: 1.6rem;
+}
+
+.md-tabs {
+  background-color: var(--mg-petroleo);
+  color: var(--mg-crema);
+  border-bottom: 1px solid rgba(241, 229, 203, 0.14);
+}
+
+.md-tabs__link {
+  font-family: var(--mg-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  opacity: 0.8;
+}
+
+.md-tabs__item--active .md-tabs__link {
+  color: var(--mg-naranja);
+  opacity: 1;
+}
+
+.md-tabs__item--active {
+  box-shadow: inset 0 -3px 0 var(--mg-naranja);
+}
+
+.md-search__form {
+  background-color: rgba(241, 229, 203, 0.08);
+  border: 1px solid rgba(241, 229, 203, 0.2);
+  border-radius: 0;
+}
+
+/* --------------------------------------------------------------------------
+   4. Navegación lateral
+   -------------------------------------------------------------------------- */
+.md-nav__title {
+  font-family: var(--mg-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.62rem;
+}
+
+.md-nav__link--active,
+.md-nav__item .md-nav__link--active {
+  color: var(--md-accent-fg-color);
+  font-weight: 600;
+}
+
+.md-nav--secondary .md-nav__title {
+  color: var(--md-accent-fg-color);
+}
+
+/* --------------------------------------------------------------------------
+   5. Bloques de código: terminal retro
+   -------------------------------------------------------------------------- */
+.md-typeset pre {
+  position: relative;
+}
+
+.md-typeset pre > code {
+  background-color: #0f2129;
+  color: #e6dcc4;
+  border: 2px solid var(--mg-tinta);
+  border-top-width: 1.6rem;
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 var(--mg-sombra);
+}
+
+/* Barra de ventana con los tres pilotos */
+.md-typeset pre::before {
+  content: "";
+  position: absolute;
+  top: 0.55rem;
+  left: 0.7rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #e0685a;
+  box-shadow: 0.7rem 0 0 var(--mg-naranja), 1.4rem 0 0 var(--mg-verde);
+  z-index: 1;
+}
+
+.md-typeset .highlight .filename {
+  font-family: var(--mg-mono);
+  background-color: var(--mg-tinta);
+  color: var(--mg-crema);
+  border-radius: 6px 6px 0 0;
+}
+
+.md-typeset .highlight .filename + pre::before {
+  display: none;
+}
+
+.md-typeset .highlight .filename + pre > code {
+  border-top-width: 2px;
+  border-radius: 0 0 6px 6px;
+}
+
+/* Colores de sintaxis en todas las variantes */
+.md-typeset pre > code {
+  --md-code-hl-comment-color: #8aa39f;
+  --md-code-hl-keyword-color: var(--mg-naranja);
+  --md-code-hl-string-color: var(--mg-verde-claro);
+  --md-code-hl-name-color: #e6dcc4;
+  --md-code-hl-function-color: #f3c08f;
+  --md-code-hl-number-color: #f3c08f;
+  --md-code-hl-operator-color: #e6dcc4;
+  --md-code-hl-punctuation-color: #c8bda4;
+  --md-code-hl-variable-color: var(--mg-verde-claro);
+  --md-code-hl-constant-color: var(--mg-naranja);
+}
+
+.md-typeset pre .md-clipboard {
+  color: rgba(241, 229, 203, 0.55);
+}
+
+/* Código en línea */
+.md-typeset :not(pre) > code {
+  font-family: var(--mg-mono);
+  border: 1px solid var(--mg-linea);
+  border-radius: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   6. Tablas: ficha técnica
+   -------------------------------------------------------------------------- */
+.md-typeset table:not([class]) {
+  border: 2px solid var(--mg-tinta);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--mg-sombra);
+  background-color: var(--mg-superficie);
+  font-size: 0.72rem;
+}
+
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) {
+  border-color: rgba(241, 229, 203, 0.35);
+}
+
+.md-typeset table:not([class]) th {
+  background-color: var(--mg-petroleo);
+  color: var(--mg-crema);
+  font-family: var(--mg-mono);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.62rem;
+}
+
+.md-typeset table:not([class]) tbody tr:hover {
+  background-color: var(--md-accent-fg-color--transparent);
+}
+
+/* --------------------------------------------------------------------------
+   7. Avisos (admonitions) y bloques desplegables
+   -------------------------------------------------------------------------- */
+.md-typeset .admonition,
+.md-typeset details {
+  border-radius: 0;
+  border-width: 0 0 0 4px;
+  box-shadow: 3px 3px 0 var(--mg-linea);
+  background-color: var(--mg-superficie);
+  font-size: 0.74rem;
+}
+
+.md-typeset .admonition-title,
+.md-typeset summary {
+  font-family: var(--mg-mono);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.64rem;
+}
+
+/* Colores de los avisos dentro de la paleta */
+.md-typeset .admonition.info, .md-typeset details.info,
+.md-typeset .admonition.note, .md-typeset details.note { border-color: var(--mg-verde); }
+.md-typeset .info > .admonition-title, .md-typeset .info > summary,
+.md-typeset .note > .admonition-title, .md-typeset .note > summary { background-color: rgba(71, 143, 136, 0.12); }
+.md-typeset .info > .admonition-title::before, .md-typeset .info > summary::before,
+.md-typeset .note > .admonition-title::before, .md-typeset .note > summary::before { background-color: var(--mg-verde); }
+
+.md-typeset .admonition.tip, .md-typeset details.tip,
+.md-typeset .admonition.example, .md-typeset details.example,
+.md-typeset .admonition.question, .md-typeset details.question { border-color: var(--mg-petroleo-2); }
+[data-md-color-scheme="slate"] .md-typeset .admonition.tip,
+[data-md-color-scheme="slate"] .md-typeset details.tip,
+[data-md-color-scheme="slate"] .md-typeset .admonition.example,
+[data-md-color-scheme="slate"] .md-typeset details.example,
+[data-md-color-scheme="slate"] .md-typeset .admonition.question,
+[data-md-color-scheme="slate"] .md-typeset details.question { border-color: var(--mg-verde-claro); }
+.md-typeset .tip > .admonition-title, .md-typeset .tip > summary,
+.md-typeset .example > .admonition-title, .md-typeset .example > summary,
+.md-typeset .question > .admonition-title, .md-typeset .question > summary { background-color: rgba(16, 38, 48, 0.08); }
+.md-typeset .tip > .admonition-title::before, .md-typeset .tip > summary::before,
+.md-typeset .example > .admonition-title::before, .md-typeset .example > summary::before,
+.md-typeset .question > .admonition-title::before, .md-typeset .question > summary::before { background-color: var(--mg-verde); }
+
+.md-typeset .admonition.warning, .md-typeset details.warning,
+.md-typeset .admonition.danger, .md-typeset details.danger { border-color: var(--mg-naranja); }
+.md-typeset .warning > .admonition-title, .md-typeset .warning > summary,
+.md-typeset .danger > .admonition-title, .md-typeset .danger > summary { background-color: rgba(237, 136, 62, 0.14); }
+.md-typeset .warning > .admonition-title::before, .md-typeset .warning > summary::before,
+.md-typeset .danger > .admonition-title::before, .md-typeset .danger > summary::before { background-color: var(--mg-naranja-osc); }
+
+/* --------------------------------------------------------------------------
+   8. Capturas de pantalla: marco de papel
+   -------------------------------------------------------------------------- */
+.md-typeset p > img,
+.md-typeset figure img {
+  border: 2px solid var(--mg-tinta);
+  box-shadow: 5px 5px 0 var(--mg-sombra);
+  background-color: #fff;
+}
+
+[data-md-color-scheme="slate"] .md-typeset p > img {
+  border-color: rgba(241, 229, 203, 0.35);
+}
+
+/* Pies de figura en cursiva tras una imagen */
+.md-typeset p > em:only-child {
+  display: block;
+  font-family: var(--mg-mono);
+  font-style: normal;
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  color: var(--md-default-fg-color--light);
+}
+
+/* --------------------------------------------------------------------------
+   9. Pestañas de contenido, teclas y tarjetas de Material
+   -------------------------------------------------------------------------- */
+.md-typeset .tabbed-labels > label {
+  font-family: var(--mg-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.md-typeset .keys kbd {
+  font-family: var(--mg-mono);
+}
+
+.md-typeset .grid.cards > ul > li,
+.md-typeset .grid > .card {
+  border: 2px solid var(--mg-tinta);
+  border-radius: 0;
+  background-color: var(--mg-superficie);
+  box-shadow: 4px 4px 0 var(--mg-sombra);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .grid.cards > ul > li {
+  border-color: rgba(241, 229, 203, 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   10. Diagramas Mermaid en la paleta
+   -------------------------------------------------------------------------- */
+:root,
+[data-md-color-scheme="migration"],
+[data-md-color-scheme="slate"] {
+  --md-mermaid-font-family: var(--md-text-font-family), sans-serif;
+  --md-mermaid-edge-color: var(--mg-verde);
+  --md-mermaid-node-bg-color: rgba(71, 143, 136, 0.14);
+  --md-mermaid-node-fg-color: var(--md-default-fg-color);
+  --md-mermaid-label-bg-color: var(--md-default-bg-color);
+  --md-mermaid-label-fg-color: var(--md-default-fg-color);
+}
+
+/* --------------------------------------------------------------------------
+   11. Pie de página
+   -------------------------------------------------------------------------- */
+.md-footer-meta {
+  font-family: var(--mg-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+}
+
+.md-footer__link {
+  font-family: var(--mg-serif);
+}
+
+/* ==========================================================================
+   PORTADA (overrides/home.html)
+   ========================================================================== */
+.mg-hero {
+  background-color: #12242d;
+  color: var(--mg-crema);
+  background-image:
+    linear-gradient(rgba(71, 143, 136, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(71, 143, 136, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border-bottom: 3px solid var(--mg-naranja);
+  overflow: hidden;
+}
+
+.mg-hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 1.5rem;
+  align-items: center;
+  padding: 2.4rem 0.8rem 2rem;
+}
+
+.mg-hero__texto {
+  position: relative;
+  padding: 1.6rem 1.4rem;
+}
+
+.mg-esquina {
+  position: absolute;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-color: var(--mg-naranja);
+  border-style: solid;
+}
+
+.mg-esquina--sup { top: 0; left: 0; border-width: 2px 0 0 2px; }
+.mg-esquina--inf { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
+
+.mg-kicker {
+  font-family: var(--mg-mono);
+  font-style: italic;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  margin: 0 0 0.6rem;
+  color: var(--mg-crema);
+  opacity: 0.85;
+}
+
+.mg-hero__titulo {
+  font-family: var(--mg-serif);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 5.4vw, 4rem);
+  line-height: 0.98;
+  margin: 0 0 1rem;
+  color: var(--mg-crema);
+}
+
+.mg-hero__subtitulo {
+  font-family: var(--mg-mono);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  margin: 0 0 0.8rem;
+}
+
+.mg-hero__descripcion {
+  font-family: var(--mg-mono);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  opacity: 0.85;
+  margin: 0 0 1.4rem;
+  max-width: 30rem;
+}
+
+.mg-boton {
+  display: inline-block;
+  background-color: var(--mg-naranja);
+  color: var(--mg-tinta) !important;
+  font-family: var(--mg-serif);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.55rem 1rem;
+  border: 2px solid var(--mg-tinta);
+  box-shadow: 4px 4px 0 #0b1b22;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.mg-boton:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #0b1b22;
+}
+
+.mg-hero__ilustracion {
+  position: relative;
+}
+
+.mg-hero__ilustracion img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.mg-hero__meta {
+  position: absolute;
+  top: 0;
+  right: 0;
+  margin: 0;
+  font-family: var(--mg-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  line-height: 1.8;
+  text-align: right;
+  border-bottom: 1px solid rgba(241, 229, 203, 0.4);
+  padding-bottom: 0.2rem;
+}
+
+/* Sección de tarjetas */
+.md-typeset .mg-seccion {
+  font-family: var(--mg-mono);
+  font-weight: 500;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  border-top: none;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0;
+}
+
+.md-typeset .mg-seccion::after {
+  content: "/////";
+  flex: 1;
+  text-align: right;
+  letter-spacing: 0.1em;
+  color: var(--mg-naranja);
+  border-top: 1px solid var(--md-default-fg-color);
+  padding-top: 0.2rem;
+  line-height: 0;
+}
+
+.mg-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin: 1.2rem 0 2.4rem;
+}
+
+.md-typeset .mg-tarjeta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-height: 8.5rem;
+  padding: 1rem 1rem 2.2rem;
+  border: 2px solid var(--mg-tinta);
+  background-color: var(--mg-superficie);
+  box-shadow: 4px 4px 0 var(--mg-sombra);
+  color: var(--md-default-fg-color);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .mg-tarjeta {
+  border-color: rgba(241, 229, 203, 0.35);
+}
+
+.md-typeset .mg-tarjeta:hover {
+  color: var(--md-default-fg-color);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--mg-sombra);
+}
+
+/* Esquina de color como en las fichas de archivo */
+.mg-tarjeta::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  border-style: solid;
+  border-width: 0 1.3rem 1.3rem 0;
+}
+
+.mg-tarjeta--verde::after { border-color: transparent var(--mg-verde) transparent transparent; }
+.mg-tarjeta--naranja::after { border-color: transparent var(--mg-naranja) transparent transparent; }
+
+.mg-tarjeta__num {
+  font-family: var(--mg-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--md-accent-fg-color);
+}
+
+.mg-tarjeta__titulo {
+  font-family: var(--mg-serif);
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.mg-tarjeta__texto {
+  font-family: var(--mg-mono);
+  font-size: 0.66rem;
+  line-height: 1.5;
+  color: var(--md-default-fg-color--light);
+}
+
+.mg-tarjeta__flecha {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.7rem;
+  font-size: 1.1rem;
+}
+
+/* En la portada, el contenido de index.md no lleva la etiqueta de manual */
+.mg-explora ~ h1::before {
+  content: "MIGRATION / BIENVENIDA";
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-header__topic:first-child .md-ellipsis::after {
+    animation: none;
+  }
+}
+
+/* Los diagramas Mermaid no llevan el marco de terminal */
+.md-typeset pre.mermaid::before { display: none; }
+.md-typeset pre.mermaid > code { border: none; box-shadow: none; background: transparent; }
+
+/* En modo oscuro, la cabecera de las tablas se separa con una línea naranja */
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) th {
+  background-color: #0b1b22;
+  border-bottom: 2px solid var(--mg-naranja);
+}
+
+/* Iconos ilustrados de las fichas de la portada */
+.md-typeset .mg-tarjeta__icono {
+  height: 3.6rem;
+  width: auto;
+  align-self: flex-start;
+  margin-bottom: 0.3rem;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+}
+
+/* Fichas en tono papel como la referencia */
+[data-md-color-scheme="migration"] .md-typeset .mg-tarjeta {
+  background-color: #f8ecd4;
+}
+
+.mg-hero__inner {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+}
+/* ==========================================================================
+   DOCUMENTACIÓN BILINGÜE (español / inglés)
+   ========================================================================== */
+
+/* Interruptor de idioma ES | EN en la cabecera (overrides/partials/alternate.html) */
+.mg-idioma {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  margin: 0 0.4rem;
+  border: 1px solid rgba(241, 229, 203, 0.35);
+  font-family: var(--mg-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1;
+}
+
+.mg-idioma__opcion {
+  padding: 0.35rem 0.5rem;
+  color: var(--mg-crema);
+  opacity: 0.75;
+  transition: opacity 0.15s, background-color 0.15s, color 0.15s;
+}
+
+.mg-idioma__opcion + .mg-idioma__opcion {
+  border-left: 1px solid rgba(241, 229, 203, 0.35);
+}
+
+.mg-idioma__opcion:hover,
+.mg-idioma__opcion:focus-visible {
+  color: var(--mg-naranja);
+  opacity: 1;
+}
+
+.mg-idioma__opcion--activa,
+.mg-idioma__opcion--activa:hover {
+  background-color: var(--mg-naranja);
+  color: var(--mg-petroleo);
+  opacity: 1;
+}
+
+/* Etiquetas de manual traducidas en las páginas en inglés */
+html[lang="en"] .md-typeset h1::before {
+  content: "MIGRATION / TECHNICAL MANUAL";
+}
+
+html[lang="en"] .mg-explora ~ h1::before {
+  content: "MIGRATION / WELCOME";
+}

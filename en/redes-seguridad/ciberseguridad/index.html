@@ -1,0 +1,3529 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Practical guide to migrating to, using, administering and securing Linux in business environments">
+      
+      
+        <meta name="author" content="Alberto Ruiz Galera and Blanca Pacheco Cabrera">
+      
+      
+        <link rel="canonical" href="https://blpc0cplb-ctrl.github.io/linux-empresa/en/redes-seguridad/ciberseguridad/">
+      
+      
+        <link rel="prev" href="../dns/">
+      
+      
+        <link rel="next" href="../../recursos/glosario-referencias/">
+      
+      
+        
+          <link rel="alternate" href="../../../redes-seguridad/ciberseguridad/" hreflang="es">
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../../../imagenes/identidad/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+    
+    
+      
+        <title>Cybersecurity and maintenance - Migration</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=IBM+Plex+Sans:300,300i,400,400i,700,700i%7CIBM+Plex+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"IBM Plex Sans";--md-code-font:"IBM Plex Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+    <script>
+      (function () {
+        var abrir = XMLHttpRequest.prototype.open;
+        XMLHttpRequest.prototype.open = function (metodo, url) {
+          var ruta = String(url);
+          if (/\/search\/search_index\.json$/.test(ruta) && ruta.indexOf("/en/search/") === -1) {
+            arguments[1] = ruta.replace(/search\/search_index\.json$/, "en/search/search_index.json");
+          }
+          return abrir.apply(this, arguments);
+        };
+      })();
+    </script>
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="migration" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cybersecurity-and-system-maintenance" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../" title="Migration" class="md-header__button md-logo" aria-label="Migration" data-md-component="logo">
+      
+  <img src="../../../imagenes/identidad/logo-migration.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Migration
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cybersecurity and maintenance
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="migration" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <nav class="md-header__option mg-idioma" aria-label="Select language">
+  
+    
+    <a href="../../../redes-seguridad/ciberseguridad/" hreflang="es" lang="es"
+       class="mg-idioma__opcion"
+       title="Español">
+      ES
+    </a>
+  
+    
+    <a href="./" hreflang="en" lang="en"
+       class="mg-idioma__opcion mg-idioma__opcion--activa"
+       title="English" aria-current="true">
+      EN
+    </a>
+  
+</nav>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../introduccion/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Getting to know Linux
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../primeros-pasos/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  First steps
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../usuarios-permisos/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Users, groups and permissions
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../administracion/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  System administration
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Networks and security
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../recursos/glosario-referencias/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Resources
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="Migration" class="md-nav__button md-logo" aria-label="Migration" data-md-component="logo">
+      
+  <img src="../../../imagenes/identidad/logo-migration.svg" alt="logo">
+
+    </a>
+    Migration
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../introduccion/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting to know Linux
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting to know Linux
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../introduccion/distribuciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Main distributions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../introduccion/windows-linux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Windows, GUI and terminal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../introduccion/sistema-archivos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../primeros-pasos/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First steps
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    First steps
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../primeros-pasos/instalacion/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installing Debian
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Installing Debian
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/instalacion/virtualbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preparing VirtualBox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/instalacion/debian/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Step-by-step installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/instalacion/comprobaciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Checks and fine-tuning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../primeros-pasos/terminal/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First steps with the terminal
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    First steps with the terminal
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/terminal/fundamentos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basics and first commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/terminal/exploracion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exploring files and directories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/terminal/navegacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigating between directories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/terminal/ayuda-historial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Help and history
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../primeros-pasos/archivos/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Managing files and directories
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Managing files and directories
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/archivos/creacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Creating files and directories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/archivos/consulta-edicion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Viewing and editing files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/archivos/copia-movimiento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Copying, moving and renaming
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/archivos/busqueda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Searching for files and content
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../primeros-pasos/archivos/eliminacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deleting files and directories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../usuarios-permisos/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users, groups and permissions
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Users, groups and permissions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../usuarios-permisos/usuarios/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User management
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    User management
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/usuarios/identificacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Identification and lookup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/usuarios/creacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Creating accounts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/usuarios/cambio-identidad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Switching identity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/usuarios/gestion-cuentas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Account management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/usuarios/eliminacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deleting accounts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/grupos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Group management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/propiedad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    File and directory ownership
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/permisos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Permission management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usuarios-permisos/privilegios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administrative privileges
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../administracion/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System administration
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    System administration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administracion/herramientas-empresa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Business tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administracion/software-servicios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software and services
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../administracion/openldap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Centralized authentication with OpenLDAP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networks and security
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networks and security
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../redes-dhcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networks and DHCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DNS and name resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cybersecurity and maintenance
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cybersecurity and maintenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#information-security-objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Information security objectives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#updating-the-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating the system
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#firewall-and-traffic-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Firewall and traffic control
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Firewall and traffic control">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#installing-ufw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installing UFW
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#default-policies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Default policies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#allowing-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Allowing services
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#enabling-and-checking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enabling and checking
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#checking-exposed-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking exposed services
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#protecting-remote-access-over-ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protecting remote access over SSH
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Protecting remote access over SSH">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#server-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Server configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validating-the-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validating the changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#protection-against-repeated-attempts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protection against repeated attempts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#malware-and-threats-on-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Malware and threats on Linux
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Malware and threats on Linux">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#main-threats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Main threats
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#common-entry-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common entry points
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prevention-and-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prevention and detection
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#monitoring-processes-and-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Monitoring processes and services
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#basic-incident-response" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Basic incident response
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#backups-and-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Backups and recovery
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Backups and recovery">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-3-2-1-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The 3-2-1 rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creating-compressed-archives-with-tar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creating compressed archives with tar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#synchronising-files-with-rsync" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Synchronising files with rsync
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#difference-between-synchronisation-and-backup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Difference between synchronisation and backup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#automation-with-cron" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automation with cron
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#good-practices-for-employees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Good practices for employees
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#good-practices-for-administrators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Good practices for administrators
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#security-during-the-migration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security during the migration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reference-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference documentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Resources
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recursos/glosario-referencias/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 21.5c-1.35-.85-3.8-1.5-5.5-1.5-1.65 0-3.35.3-4.75 1.05-.1.05-.15.05-.25.05-.25 0-.5-.25-.5-.5V6c.6-.45 1.25-.75 2-1 1.11-.35 2.33-.5 3.5-.5 1.95 0 4.05.4 5.5 1.5 1.45-1.1 3.55-1.5 5.5-1.5 1.17 0 2.39.15 3.5.5.75.25 1.4.55 2 1v14.6c0 .25-.25.5-.5.5-.1 0-.15 0-.25-.05-1.4-.75-3.1-1.05-4.75-1.05-1.7 0-4.15.65-5.5 1.5M12 8v11.5c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5V7c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5m1 3.5c1.11-.68 2.6-1 4.5-1 .91 0 1.76.09 2.5.28V9.23c-.87-.15-1.71-.23-2.5-.23q-2.655 0-4.5.84zm4.5.17c-1.71 0-3.21.26-4.5.79v1.69c1.11-.65 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24v-1.5c-.87-.16-1.71-.23-2.5-.23m2.5 2.9c-.87-.16-1.71-.24-2.5-.24-1.83 0-3.33.27-4.5.8v1.69c1.11-.66 2.6-.99 4.5-.99 1.04 0 1.88.08 2.5.24z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary and references
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recursos/mejoras-futuras/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future improvements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#information-security-objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Information security objectives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#updating-the-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Updating the system
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#firewall-and-traffic-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Firewall and traffic control
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Firewall and traffic control">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#installing-ufw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installing UFW
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#default-policies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Default policies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#allowing-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Allowing services
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#enabling-and-checking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enabling and checking
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#checking-exposed-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking exposed services
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#protecting-remote-access-over-ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protecting remote access over SSH
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Protecting remote access over SSH">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#server-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Server configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#validating-the-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validating the changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#protection-against-repeated-attempts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protection against repeated attempts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#malware-and-threats-on-linux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Malware and threats on Linux
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Malware and threats on Linux">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#main-threats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Main threats
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#common-entry-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common entry points
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prevention-and-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prevention and detection
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#monitoring-processes-and-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Monitoring processes and services
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#basic-incident-response" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Basic incident response
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#backups-and-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Backups and recovery
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Backups and recovery">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-3-2-1-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The 3-2-1 rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creating-compressed-archives-with-tar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creating compressed archives with tar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#synchronising-files-with-rsync" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Synchronising files with rsync
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#difference-between-synchronisation-and-backup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Difference between synchronisation and backup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#automation-with-cron" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Automation with cron
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#good-practices-for-employees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Good practices for employees
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#good-practices-for-administrators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Good practices for administrators
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#security-during-the-migration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security during the migration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reference-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference documentation
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+  
+  
+                  
+
+
+
+<h1 id="cybersecurity-and-system-maintenance">Cybersecurity and system maintenance<a class="headerlink" href="#cybersecurity-and-system-maintenance" title="Permanent link">&para;</a></h1>
+<p>The migration to Linux must be accompanied by measures to protect computers, ensure the availability of services and preserve the organisation's information.</p>
+<p>Although Linux provides privilege separation, access control and centralised software management mechanisms, using it does not by itself guarantee security.</p>
+<p>Responsible administration and good practices for both employees and administrators are needed.</p>
+<h2 id="information-security-objectives">Information security objectives<a class="headerlink" href="#information-security-objectives" title="Permanent link">&para;</a></h2>
+<p>In a business environment, information security rests on three fundamental principles.</p>
+<div class="grid cards">
+<ul>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 17a2 2 0 0 1-2-2c0-1.11.89-2 2-2a2 2 0 0 1 2 2 2 2 0 0 1-2 2m6 3V10H6v10zm0-12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V10c0-1.11.89-2 2-2h1V6a5 5 0 0 1 5-5 5 5 0 0 1 5 5v2zm-6-5a3 3 0 0 0-3 3v2h6V6a3 3 0 0 0-3-3"/></svg></span> <strong>Confidentiality</strong></p>
+<hr />
+<p>Ensure that only authorised people can access information.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m10 17-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9m-6-8L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5z"/></svg></span> <strong>Integrity</strong></p>
+<hr />
+<p>Protect information against unauthorised changes or loss of consistency.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 19h1a1 1 0 0 1 1 1h7v2h-7a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1H2v-2h7a1 1 0 0 1 1-1h1v-2H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-7zM4 3h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1m5 4h1V5H9zm0 8h1v-2H9zM5 5v2h2V5zm0 8v2h2v-2z"/></svg></span> <strong>Availability</strong></p>
+<hr />
+<p>Ensure that systems and resources are accessible when needed.</p>
+</li>
+</ul>
+</div>
+<p>These principles are related to the user, group and permission mechanisms studied in the previous chapters.</p>
+<h2 id="updating-the-system">Updating the system<a class="headerlink" href="#updating-the-system" title="Permanent link">&para;</a></h2>
+<p>Keeping the operating system up to date fixes bugs and reduces exposure to known vulnerabilities.</p>
+<p>On Debian we can check for and install the available updates with:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>upgrade
+</span></code></pre></div>
+<p>There are also mechanisms for automating certain updates, such as the <code>unattended-upgrades</code> package.</p>
+<div class="admonition note">
+<p class="admonition-title">Planning maintenance</p>
+<p>In a company, updates to servers and critical services should be planned taking into account their possible effects on availability.</p>
+<p>It is advisable to make backups and check that services work after applying major changes.</p>
+</div>
+<p>Package management is covered in more depth in the <a href="../../administracion/software-servicios/">Software and services</a> section.</p>
+<h2 id="firewall-and-traffic-control">Firewall and traffic control<a class="headerlink" href="#firewall-and-traffic-control" title="Permanent link">&para;</a></h2>
+<p>A firewall controls network traffic through rules that determine which communications are allowed or denied.</p>
+<p>Linux provides mechanisms such as Netfilter and nftables to apply this kind of control.</p>
+<p>On Debian we can also use <abbr title="Uncomplicated Firewall. Firewall configuration tool.">UFW</abbr> (Uncomplicated Firewall), a tool that makes it easier to configure firewall rules.</p>
+<h3 id="installing-ufw">Installing <abbr title="Uncomplicated Firewall. Firewall configuration tool.">UFW</abbr><a class="headerlink" href="#installing-ufw" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>ufw
+</span></code></pre></div>
+<h3 id="default-policies">Default policies<a class="headerlink" href="#default-policies" title="Permanent link">&para;</a></h3>
+<p>As a starting point, we can set a policy that denies unauthorised incoming connections and allows outgoing ones.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>default<span class="w"> </span>deny<span class="w"> </span>incoming
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>default<span class="w"> </span>allow<span class="w"> </span>outgoing
+</span></code></pre></div>
+<p>We must then explicitly allow the services that are needed.</p>
+<h3 id="allowing-services">Allowing services<a class="headerlink" href="#allowing-services" title="Permanent link">&para;</a></h3>
+<p>In our reference business scenario, we could allow <abbr title="Secure Shell. Encrypted remote access protocol.">SSH</abbr> connections from the internal network:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span>from<span class="w"> </span><span class="m">192</span>.168.10.0/24<span class="w"> </span>to<span class="w"> </span>any<span class="w"> </span>port<span class="w"> </span><span class="m">22</span><span class="w"> </span>proto<span class="w"> </span>tcp
+</span></code></pre></div>
+<p>If the computer provides <abbr title="Domain Name System.">DNS</abbr> services to that network, we could also allow its queries:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span>from<span class="w"> </span><span class="m">192</span>.168.10.0/24<span class="w"> </span>to<span class="w"> </span>any<span class="w"> </span>port<span class="w"> </span><span class="m">53</span><span class="w"> </span>proto<span class="w"> </span>udp
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span>from<span class="w"> </span><span class="m">192</span>.168.10.0/24<span class="w"> </span>to<span class="w"> </span>any<span class="w"> </span>port<span class="w"> </span><span class="m">53</span><span class="w"> </span>proto<span class="w"> </span>tcp
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Service</th>
+<th style="text-align: left;">Usual port</th>
+<th style="text-align: left;">When to allow it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><abbr title="Secure Shell. Encrypted remote access protocol.">SSH</abbr></td>
+<td style="text-align: left;"><abbr title="Transmission Control Protocol.">TCP</abbr> 22</td>
+<td style="text-align: left;">Authorised remote administration.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Domain Name System.">DNS</abbr></td>
+<td style="text-align: left;"><abbr title="User Datagram Protocol.">UDP</abbr>/<abbr title="Transmission Control Protocol.">TCP</abbr> 53</td>
+<td style="text-align: left;">When the computer provides <abbr title="Domain Name System.">DNS</abbr> services.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Hypertext Transfer Protocol.">HTTP</abbr></td>
+<td style="text-align: left;"><abbr title="Transmission Control Protocol.">TCP</abbr> 80</td>
+<td style="text-align: left;">When there is a web service that requires it.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="HTTP protected with TLS.">HTTPS</abbr></td>
+<td style="text-align: left;"><abbr title="Transmission Control Protocol.">TCP</abbr> 443</td>
+<td style="text-align: left;">When there is a web service protected with <abbr title="Transport Layer Security. Cryptographic protection of communications.">TLS</abbr>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="Lightweight Directory Access Protocol.">LDAP</abbr></td>
+<td style="text-align: left;"><abbr title="Transmission Control Protocol.">TCP</abbr> 389</td>
+<td style="text-align: left;">When there is an <abbr title="Lightweight Directory Access Protocol.">LDAP</abbr> directory that uses that port.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><abbr title="LDAP protected with TLS from the start of the connection.">LDAPS</abbr></td>
+<td style="text-align: left;"><abbr title="Transmission Control Protocol.">TCP</abbr> 636</td>
+<td style="text-align: left;">When there is an <abbr title="Lightweight Directory Access Protocol.">LDAP</abbr> service with implicit <abbr title="Transport Layer Security. Cryptographic protection of communications.">TLS</abbr>.</td>
+</tr>
+</tbody>
+</table>
+<p>There is no need to open all these ports on every computer. Each system should allow only the traffic related to the services it provides.</p>
+<h3 id="enabling-and-checking">Enabling and checking<a class="headerlink" href="#enabling-and-checking" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>sudo<span class="w"> </span>ufw<span class="w"> </span><span class="nb">enable</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>status<span class="w"> </span>verbose
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>sudo<span class="w"> </span>ufw<span class="w"> </span>status<span class="w"> </span>numbered
+</span></code></pre></div>
+<div class="admonition danger">
+<p class="admonition-title">Protecting remote access</p>
+<p>Before enabling or modifying a firewall on a remotely administered computer, we must check that the rules allow our <abbr title="Secure Shell. Encrypted remote access protocol.">SSH</abbr> connection.</p>
+<p>An incorrect configuration could prevent us from continuing to administer the system.</p>
+<p>The examples above must be adapted to the interfaces and networks that are actually authorised.</p>
+</div>
+<h3 id="checking-exposed-services">Checking exposed services<a class="headerlink" href="#checking-exposed-services" title="Permanent link">&para;</a></h3>
+<p>We can view the listening sockets and ports with:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>sudo<span class="w"> </span>ss<span class="w"> </span>-tulnp
+</span></code></pre></div>
+<p>This query identifies the services that are waiting for network connections.</p>
+<p>If we detect an unnecessary service, we should consider whether to stop it, limit the interfaces it listens on or restrict access to it with the firewall.</p>
+<h2 id="protecting-remote-access-over-ssh">Protecting remote access over <abbr title="Secure Shell. Encrypted remote access protocol.">SSH</abbr><a class="headerlink" href="#protecting-remote-access-over-ssh" title="Permanent link">&para;</a></h2>
+<p><abbr title="Secure Shell. Encrypted remote access protocol.">SSH</abbr> lets you administer systems remotely through encrypted communications.</p>
+<p>However, an incorrect configuration can make unauthorised authentication attempts easier.</p>
+<h3 id="server-configuration">Server configuration<a class="headerlink" href="#server-configuration" title="Permanent link">&para;</a></h3>
+<p>The OpenSSH server configuration is mainly found in:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>/etc/ssh/sshd_config
+</span></code></pre></div>
+<p>There may also be additional files in:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>/etc/ssh/sshd_config.d/
+</span></code></pre></div>
+<p>Directives that can be used to strengthen remote access include:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Directive</th>
+<th style="text-align: left;">Guideline value</th>
+<th style="text-align: left;">Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>PermitRootLogin</code></td>
+<td style="text-align: left;"><code>no</code></td>
+<td style="text-align: left;">Prevents direct remote login as root.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PubkeyAuthentication</code></td>
+<td style="text-align: left;"><code>yes</code></td>
+<td style="text-align: left;">Allows authentication with public keys.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PasswordAuthentication</code></td>
+<td style="text-align: left;"><code>no</code></td>
+<td style="text-align: left;">Disables password authentication through this method.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>KbdInteractiveAuthentication</code></td>
+<td style="text-align: left;"><code>no</code></td>
+<td style="text-align: left;">Disables keyboard-interactive authentication.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>MaxAuthTries</code></td>
+<td style="text-align: left;"><code>3</code></td>
+<td style="text-align: left;">Limits authentication attempts per connection.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>AllowUsers</code></td>
+<td style="text-align: left;"><code>migration</code></td>
+<td style="text-align: left;">Restricts access to the accounts explicitly listed.</td>
+</tr>
+</tbody>
+</table>
+<p>These values are a reference example. They must be adapted to each organisation's authentication mechanisms and policies.</p>
+<div class="admonition warning">
+<p class="admonition-title">Key-based authentication</p>
+<p>We should not disable password authentication until we have checked that <abbr title="Secure Shell. Encrypted remote access protocol.">SSH</abbr> keys work correctly and that there is an alternative access method in case of problems.</p>
+<p>If the company uses multi-factor authentication through interactive mechanisms, it must keep the configuration needed for it to work.</p>
+</div>
+<h3 id="validating-the-changes">Validating the changes<a class="headerlink" href="#validating-the-changes" title="Permanent link">&para;</a></h3>
+<p>Before applying a change we can check the configuration syntax with:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>sudo<span class="w"> </span>sshd<span class="w"> </span>-t
+</span></code></pre></div>
+<p>We can also view the effective configuration:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>sudo<span class="w"> </span>sshd<span class="w"> </span>-T
+</span></code></pre></div>
+<p>Once the configuration has been checked, we can request a reload:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>reload<span class="w"> </span>ssh
+</span></code></pre></div>
+<p>It is advisable to keep the existing administrative session open and check access from a second session before closing the first.</p>
+<h3 id="protection-against-repeated-attempts">Protection against repeated attempts<a class="headerlink" href="#protection-against-repeated-attempts" title="Permanent link">&para;</a></h3>
+<p>Tools such as Fail2ban monitor certain authentication logs and apply temporary bans against repetitive behaviour that matches their rules.</p>
+<p>How they work depends on the configuration of the logs and the services monitored.</p>
+<p>On Debian, the information may be found in the systemd journal or in files such as <code>/var/log/auth.log</code>, if a logging service generates them.</p>
+<h2 id="malware-and-threats-on-linux">Malware and threats on Linux<a class="headerlink" href="#malware-and-threats-on-linux" title="Permanent link">&para;</a></h2>
+<p>Linux is not immune to malicious software.</p>
+<p>Access control mechanisms and the official repositories help reduce certain risks, but computers can be compromised through vulnerabilities, stolen credentials, insecure configurations or malicious applications.</p>
+<h3 id="main-threats">Main threats<a class="headerlink" href="#main-threats" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Threat</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Possible consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Trojan</td>
+<td style="text-align: left;">Apparently legitimate program that hides malicious behaviour.</td>
+<td style="text-align: left;">Theft of information or unauthorised access.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ransomware</td>
+<td style="text-align: left;">Malicious software that can encrypt files or block access to resources.</td>
+<td style="text-align: left;">Loss of availability and extortion.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Rootkit</td>
+<td style="text-align: left;">Tools intended to hide unauthorised activities or access.</td>
+<td style="text-align: left;">Difficulty detecting a compromised system.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Spyware</td>
+<td style="text-align: left;">Software that collects information without authorisation.</td>
+<td style="text-align: left;">Exposure of data and credentials.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Malicious cryptominer</td>
+<td style="text-align: left;">Unauthorised use of resources to mine cryptocurrency.</td>
+<td style="text-align: left;">Excessive <abbr title="Central Processing Unit.">CPU</abbr> and energy consumption.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Malicious scripts and macros</td>
+<td style="text-align: left;">Instructions included in files or programs of doubtful origin.</td>
+<td style="text-align: left;">Execution of unauthorised operations.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="common-entry-points">Common entry points<a class="headerlink" href="#common-entry-points" title="Permanent link">&para;</a></h3>
+<p>Threats can enter an organisation through:</p>
+<ul>
+<li>Downloads from untrusted sources.</li>
+<li>Documents or links received by email.</li>
+<li>Weak, reused or compromised credentials.</li>
+<li>Exposed services with unpatched vulnerabilities.</li>
+<li>Excessive permissions on shared resources.</li>
+<li>Applications or scripts run without checking where they came from.</li>
+</ul>
+<h3 id="prevention-and-detection">Prevention and detection<a class="headerlink" href="#prevention-and-detection" title="Permanent link">&para;</a></h3>
+<p>To reduce these risks, it is advisable to install software from authorised sources, keep the system up to date and apply suitable permissions.</p>
+<p>In some environments, anti-malware tools such as ClamAV can also be used.</p>
+<p>For example, if it is installed and has up-to-date signatures, we can scan a directory with:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>clamscan<span class="w"> </span>-r<span class="w"> </span>/srv/migration
+</span></code></pre></div>
+<p>Antivirus detection is a complementary measure and does not guarantee that a system is free of threats.</p>
+<div class="admonition tip">
+<p class="admonition-title">Security at the workstation</p>
+<p>Employees should not run unknown commands, install programs without authorisation or give their credentials to services whose identity they have not verified.</p>
+</div>
+<h2 id="monitoring-processes-and-services">Monitoring processes and services<a class="headerlink" href="#monitoring-processes-and-services" title="Permanent link">&para;</a></h2>
+<p>Monitoring makes it possible to detect anomalous behaviour, service failures and problems related to resource usage.</p>
+<p>We can use the tools studied earlier:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Command</th>
+<th style="text-align: left;">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>top</code></td>
+<td style="text-align: left;">Monitor processes and resource usage.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>free -h</code></td>
+<td style="text-align: left;">View memory usage.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>df -h</code></td>
+<td style="text-align: left;">View the space available on file systems.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>uptime</code></td>
+<td style="text-align: left;">View uptime and system load.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>systemctl --failed</code></td>
+<td style="text-align: left;">Identify units that have failed.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sudo ss -tulnp</code></td>
+<td style="text-align: left;">View listening sockets and services.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>sudo journalctl -p err</code></td>
+<td style="text-align: left;">View error events or higher severities.</td>
+</tr>
+</tbody>
+</table>
+<p>We can also identify the processes with the highest <abbr title="Central Processing Unit.">CPU</abbr> usage:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>ps<span class="w"> </span>aux<span class="w"> </span>--sort<span class="o">=</span>-%cpu<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-n<span class="w"> </span><span class="m">15</span>
+</span></code></pre></div>
+<p>Or view the recent logs of a specific service:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>sudo<span class="w"> </span>journalctl<span class="w"> </span>-u<span class="w"> </span>ssh<span class="w"> </span>-n<span class="w"> </span><span class="m">20</span><span class="w"> </span>--no-pager
+</span></code></pre></div>
+<p>These tools provide useful information for investigating incidents, although high usage or an unknown process does not necessarily mean there is an infection.</p>
+<h2 id="basic-incident-response">Basic incident response<a class="headerlink" href="#basic-incident-response" title="Permanent link">&para;</a></h2>
+<p>When an employee detects suspicious behaviour, they should report it to the department responsible for systems.</p>
+<p>The response should be organised, avoiding actions that could make the incident worse or destroy information needed to investigate it.</p>
+<pre class="mermaid"><code>flowchart TD
+    A["Anomaly detected"] --&gt; B["Report to the systems department"]
+    B --&gt; C["Initial assessment"]
+    C --&gt; D["Incident containment"]
+    D --&gt; E["Preservation of logs and evidence"]
+    E --&gt; F["Analysis and removal of the cause"]
+    F --&gt; G["Recovery and verification"]
+    G --&gt; H["Documentation and improvement"]</code></pre>
+<div class="admonition warning">
+<p class="admonition-title">Acting on a possible compromise</p>
+<p>It is not advisable to delete files, run unknown tools or immediately reinstall the system without considering the consequences.</p>
+<p>When a computer needs to be isolated, the procedures established by the organisation should be followed.</p>
+</div>
+<h2 id="backups-and-recovery">Backups and recovery<a class="headerlink" href="#backups-and-recovery" title="Permanent link">&para;</a></h2>
+<p>Backups make it possible to recover information after a failure, an accidental deletion or a security incident.</p>
+<p>A data protection strategy must cover both creating copies and checking that they can be restored correctly.</p>
+<h3 id="the-3-2-1-rule">The 3-2-1 rule<a class="headerlink" href="#the-3-2-1-rule" title="Permanent link">&para;</a></h3>
+<p>A common strategy is to apply the 3-2-1 rule.</p>
+<div class="grid cards">
+<ul>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12z"/></svg></span> <strong>3 copies</strong></p>
+<hr />
+<p>Keep three copies of the information, including the original data.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2m6 2a6 6 0 0 0-6 6c0 3.31 2.69 6 6.1 6l-.88-2.23a1.01 1.01 0 0 1 .37-1.37l.86-.5a1.01 1.01 0 0 1 1.37.37l1.92 2.42A5.98 5.98 0 0 0 18 10a6 6 0 0 0-6-6m0 5a1 1 0 0 1 1 1 1 1 0 0 1-1 1 1 1 0 0 1-1-1 1 1 0 0 1 1-1m-5 9a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1m5.09-4.73 2.49 6.31 2.59-1.5-4.22-5.31z"/></svg></span> <strong>2 media</strong></p>
+<hr />
+<p>Use at least two different types of storage or media.</p>
+</li>
+<li>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.5 20q-2.28 0-3.89-1.57Q1 16.85 1 14.58q0-1.95 1.17-3.48 1.18-1.53 3.08-1.95.63-2.3 2.5-3.72Q9.63 4 12 4q2.93 0 4.96 2.04Q19 8.07 19 11q1.73.2 2.86 1.5 1.14 1.28 1.14 3 0 1.88-1.31 3.19T18.5 20H13q-.82 0-1.41-.59Q11 18.83 11 18v-5.15L9.4 14.4 8 13l4-4 4 4-1.4 1.4-1.6-1.55V18h5.5q1.05 0 1.77-.73.73-.72.73-1.77t-.73-1.77Q19.55 13 18.5 13H17v-2q0-2.07-1.46-3.54Q14.08 6 12 6 9.93 6 8.46 7.46 7 8.93 7 11h-.5q-1.45 0-2.47 1.03Q3 13.05 3 14.5T4.03 17q1.02 1 2.47 1H9v2m3-7"/></svg></span> <strong>1 off-site copy</strong></p>
+<hr />
+<p>Keep at least one copy outside the main location.</p>
+</li>
+</ul>
+</div>
+<p>It is also advisable to have isolated, disconnected or tamper-protected copies.</p>
+<p>This is especially important against threats such as ransomware.</p>
+<h3 id="creating-compressed-archives-with-tar">Creating compressed archives with tar<a class="headerlink" href="#creating-compressed-archives-with-tar" title="Permanent link">&para;</a></h3>
+<p>The <code>tar</code> command groups files and directories into a single file.</p>
+<p>For example, we can create a compressed copy of the <code>/etc</code> configuration directory.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>sudo<span class="w"> </span>install<span class="w"> </span>-d<span class="w"> </span>-m<span class="w"> </span><span class="m">700</span><span class="w"> </span>/var/backups/migration
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>sudo<span class="w"> </span>tar<span class="w"> </span>-czf<span class="w"> </span>/var/backups/migration/etc-<span class="k">$(</span>date<span class="w"> </span>+%F<span class="k">)</span>.tar.gz<span class="w"> </span>/etc
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>/var/backups/migration/etc-<span class="k">$(</span>date<span class="w"> </span>+%F<span class="k">)</span>.tar.gz
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Option</th>
+<th style="text-align: left;">Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>-c</code></td>
+<td style="text-align: left;">Creates a new archive.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-z</code></td>
+<td style="text-align: left;">Uses gzip compression.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-f</code></td>
+<td style="text-align: left;">Specifies the name of the resulting file.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>$(date +%F)</code></td>
+<td style="text-align: left;">Adds the current date to the name.</td>
+</tr>
+</tbody>
+</table>
+<p>We can view the contents of a copy without extracting it with:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>sudo<span class="w"> </span>tar<span class="w"> </span>-tzf<span class="w"> </span>/var/backups/migration/etc-<span class="k">$(</span>date<span class="w"> </span>+%F<span class="k">)</span>.tar.gz
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Sensitive information</p>
+<p>The <code>/etc</code> directory may contain configuration files, keys and other sensitive data.</p>
+<p>Copies should be protected with suitable permissions and, where appropriate, encryption.</p>
+<p>A copy stored only on the same computer does not protect against the complete loss of that system.</p>
+</div>
+<h3 id="synchronising-files-with-rsync">Synchronising files with rsync<a class="headerlink" href="#synchronising-files-with-rsync" title="Permanent link">&para;</a></h3>
+<p>The <code>rsync</code> command transfers and synchronises files between different locations.</p>
+<p>In our business scenario we could use it to copy the documents in <code>/srv/migration/</code> to backup storage.</p>
+<p>Before making the copy we should check that the destination storage is available.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>mountpoint<span class="w"> </span>/mnt/respaldo
+</span></code></pre></div>
+<p>If the resource is correctly mounted, we can simulate the operation:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>sudo<span class="w"> </span>rsync<span class="w"> </span>-anv<span class="w"> </span>/srv/migration/<span class="w"> </span>/mnt/respaldo/migration/
+</span></code></pre></div>
+<p>Once we have reviewed the planned changes, we can make the copy:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>sudo<span class="w"> </span>rsync<span class="w"> </span>-av<span class="w"> </span>/srv/migration/<span class="w"> </span>/mnt/respaldo/migration/
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Option</th>
+<th style="text-align: left;">Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>-a</code></td>
+<td style="text-align: left;">Enables archive mode and preserves various characteristics of the elements.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-v</code></td>
+<td style="text-align: left;">Shows information about the operation.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>-n</code></td>
+<td style="text-align: left;">Simulates the changes without carrying out the transfer.</td>
+</tr>
+</tbody>
+</table>
+<p>The trailing slash in <code>/srv/migration/</code> indicates that the contents of the directory will be copied.</p>
+<div class="admonition danger">
+<p class="admonition-title">Take care with the --delete option</p>
+<p>The <code>--delete</code> option deletes from the destination any files that no longer exist in the source.</p>
+<p>This can be useful in certain synchronisations, but it can also propagate accidental deletions.</p>
+<p>For this reason, we will not use it in our basic backup example.</p>
+</div>
+<h3 id="difference-between-synchronisation-and-backup">Difference between synchronisation and backup<a class="headerlink" href="#difference-between-synchronisation-and-backup" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Synchronisation</th>
+<th style="text-align: left;">Backup</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Keeps files up to date in another location.</td>
+<td style="text-align: left;">Allows information to be recovered after a loss or incident.</td>
+</tr>
+<tr>
+<td style="text-align: left;">May propagate unwanted changes.</td>
+<td style="text-align: left;">Must provide suitable recovery mechanisms.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Does not necessarily keep earlier versions.</td>
+<td style="text-align: left;">May include history and retention policies.</td>
+</tr>
+</tbody>
+</table>
+<p>A simple synchronisation can be part of a backup strategy, but does not by itself replace a complete backup policy.</p>
+<h3 id="automation-with-cron">Automation with cron<a class="headerlink" href="#automation-with-cron" title="Permanent link">&para;</a></h3>
+<p>Linux lets you schedule periodic tasks with tools such as <code>cron</code>.</p>
+<p>For example, we can edit the administrator's task table with:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>sudo<span class="w"> </span>crontab<span class="w"> </span>-e
+</span></code></pre></div>
+<p>A guideline entry would be:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>30 2 * * * /usr/bin/mountpoint -q /mnt/respaldo &amp;&amp; /usr/bin/rsync -a /srv/migration/ /mnt/respaldo/migration/ &gt;&gt; /var/log/migration-backup.log 2&gt;&amp;1
+</span></code></pre></div>
+<p>This task is designed to run a synchronisation of the business documents every day at 02:30, provided the destination storage is mounted.</p>
+<p>The configuration requires the cron service, the backup storage and the corresponding permissions.</p>
+<div class="admonition note">
+<p class="admonition-title">Automation and recovery</p>
+<p>Scheduling a task does not guarantee that it runs correctly.</p>
+<p>You need to monitor the logs, detect failures and carry out regular restore tests.</p>
+</div>
+<h2 id="good-practices-for-employees">Good practices for employees<a class="headerlink" href="#good-practices-for-employees" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Use individual accounts and strong passwords.</li>
+<li>Lock the session when leaving the workstation.</li>
+<li>Avoid installing applications without authorisation.</li>
+<li>Save business documents in the intended locations.</li>
+<li>Do not share credentials or private keys.</li>
+<li>Report any suspicious behaviour to the systems department.</li>
+</ul>
+<h2 id="good-practices-for-administrators">Good practices for administrators<a class="headerlink" href="#good-practices-for-administrators" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Apply the principle of least privilege.</li>
+<li>Keep software up to date.</li>
+<li>Limit exposed services and ports.</li>
+<li>Regularly review users, groups and permissions.</li>
+<li>Monitor the operation and logs of services.</li>
+<li>Keep protected backups.</li>
+<li>Verify recovery procedures.</li>
+<li>Document the changes made.</li>
+</ul>
+<h2 id="security-during-the-migration">Security during the migration<a class="headerlink" href="#security-during-the-migration" title="Permanent link">&para;</a></h2>
+<p>A business migration is not just about installing a new operating system.</p>
+<p>It also requires ensuring that employees can keep carrying out their tasks, that information remains protected and that there are suitable procedures for responding to possible incidents.</p>
+<pre class="mermaid"><code>flowchart LR
+    A["Planning"] --&gt; B["Secure configuration"]
+    B --&gt; C["Employee training"]
+    C --&gt; D["Monitoring"]
+    D --&gt; E["Maintenance"]
+    E --&gt; F["Continuous improvement"]
+    F --&gt; A</code></pre>
+<p>Security and maintenance should be understood as continuous processes that accompany the system throughout its working life.</p>
+<h2 id="reference-documentation">Reference documentation<a class="headerlink" href="#reference-documentation" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://www.debian.org/security/">Debian security</a></li>
+<li><a href="https://www.openssh.com/">OpenSSH documentation</a></li>
+<li><a href="https://docs.clamav.net/">ClamAV documentation</a></li>
+<li><a href="https://rsync.samba.org/documentation.html">rsync documentation</a></li>
+<li><a href="https://www.incibe.es/">INCIBE - Spanish National Cybersecurity Institute</a></li>
+<li><a href="https://manpages.debian.org/">Debian manual pages</a></li>
+</ul>
+<p><a href="../">Back to Networks and security</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../dns/" class="md-footer__link md-footer__link--prev" aria-label="Previous: DNS and name resolution">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                DNS and name resolution
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../recursos/glosario-referencias/" class="md-footer__link md-footer__link--next" aria-label="Next: Glossary and references">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Glossary and references
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Migration · ASIR academic project
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
