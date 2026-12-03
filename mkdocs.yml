@@ -2,6 +2,7 @@ site_name: Migration
 site_description: Guía práctica de migración, uso, administración y seguridad de Linux en entornos empresariales
 site_author: Alberto Ruiz Galera y Blanca Pacheco Cabrera
 copyright: Copyright &copy; 2026 Migration · Proyecto académico ASIR
+site_url: https://blpc0cplb-ctrl.github.io/linux-empresa/
 
 theme:
   name: material
@@ -39,8 +40,77 @@ theme:
     - content.code.annotate
     - content.tabs.link
 plugins:
-  - search:
-      lang: es
+  - search
+  # Documentación bilingüe (español / inglés)
+  # Cada página en inglés es una copia traducida con sufijo .en.md
+  # (por ejemplo, index.md -> index.en.md). Si una página no tiene
+  # traducción, se muestra la versión en español.
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: es
+          name: Español
+          default: true
+          build: true
+        - locale: en
+          name: English
+          build: true
+          site_description: Practical guide to migrating to, using, administering and securing Linux in business environments
+          site_author: Alberto Ruiz Galera and Blanca Pacheco Cabrera
+          copyright: Copyright &copy; 2026 Migration · ASIR academic project
+          theme:
+            palette:
+              - toggle:
+                  name: Switch to dark mode
+              - toggle:
+                  name: Switch to light mode
+          nav_translations:
+            Inicio: Home
+            Conocer Linux: Getting to know Linux
+            Principales distribuciones: Main distributions
+            Windows, GUI y terminal: Windows, GUI and terminal
+            Sistema de archivos: File system
+            Primeros pasos: First steps
+            Instalación de Debian: Installing Debian
+            Preparación de VirtualBox: Preparing VirtualBox
+            Instalación paso a paso: Step-by-step installation
+            Comprobaciones y puesta a punto: Checks and fine-tuning
+            Primeros pasos con la terminal: First steps with the terminal
+            Fundamentos y primeros comandos: Basics and first commands
+            Explorar archivos y directorios: Exploring files and directories
+            Navegar entre directorios: Navigating between directories
+            Ayuda e historial: Help and history
+            Gestión de archivos y directorios: Managing files and directories
+            Creación de archivos y directorios: Creating files and directories
+            Consulta y edición de archivos: Viewing and editing files
+            Copia, movimiento y renombrado: Copying, moving and renaming
+            Búsqueda de archivos y contenido: Searching for files and content
+            Eliminación de archivos y directorios: Deleting files and directories
+            Usuarios, grupos y permisos: Users, groups and permissions
+            Gestión de usuarios: User management
+            Identificación y consulta: Identification and lookup
+            Creación de cuentas: Creating accounts
+            Cambio de identidad: Switching identity
+            Gestión de cuentas: Account management
+            Eliminación de cuentas: Deleting accounts
+            Gestión de grupos: Group management
+            Propiedad de archivos y directorios: File and directory ownership
+            Gestión de permisos: Permission management
+            Privilegios administrativos: Administrative privileges
+            Administración del sistema: System administration
+            Herramientas para la empresa: Business tools
+            Software y servicios: Software and services
+            Autenticación centralizada con OpenLDAP: Centralized authentication with OpenLDAP
+            Redes y seguridad: Networks and security
+            Redes y DHCP: Networks and DHCP
+            DNS y resolución de nombres: DNS and name resolution
+            Ciberseguridad y mantenimiento: Cybersecurity and maintenance
+            Recursos: Resources
+            Glosario y referencias: Glossary and references
+            Mejoras futuras: Future improvements
 extra_css:
   - stylesheets/extra.css
 nav:
@@ -95,6 +165,7 @@ nav:
       - Ciberseguridad y mantenimiento: redes-seguridad/ciberseguridad.md                
   - Recursos:
       - Glosario y referencias: recursos/glosario-referencias.md
+      - Mejoras futuras: recursos/mejoras-futuras.md
 markdown_extensions:
   - abbr
   - admonition
@@ -104,7 +175,8 @@ markdown_extensions:
   - tables
   - toc:
       permalink: true
-      title: En esta página
+      # El título "En esta página" / "On this page" se pone en
+      # overrides/partials/toc.html según el idioma de la página
   - pymdownx.details
   - pymdownx.superfences:
       custom_fences:
@@ -125,8 +197,12 @@ markdown_extensions:
       anchor_linenums: true
       line_spans: __span
       pygments_lang_class: true
-  - pymdownx.snippets:
-      auto_append:
-        - docs/includes/abreviaturas.md
+  - pymdownx.snippets
+  # Las abreviaturas (docs/includes/abreviaturas.md y abreviaturas.en.md)
+  # se añaden a cada página desde hooks/abreviaturas.py según el idioma.
+
+hooks:
+  - hooks/abreviaturas.py
+  - hooks/buscador_idioma.py
 exclude_docs: |
-  includes/
+  includes/

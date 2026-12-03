@@ -685,3 +685,53 @@
 .mg-hero__inner {
   grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
 }
+/* ==========================================================================
+   DOCUMENTACIÓN BILINGÜE (español / inglés)
+   ========================================================================== */
+
+/* Interruptor de idioma ES | EN en la cabecera (overrides/partials/alternate.html) */
+.mg-idioma {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  margin: 0 0.4rem;
+  border: 1px solid rgba(241, 229, 203, 0.35);
+  font-family: var(--mg-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1;
+}
+
+.mg-idioma__opcion {
+  padding: 0.35rem 0.5rem;
+  color: var(--mg-crema);
+  opacity: 0.75;
+  transition: opacity 0.15s, background-color 0.15s, color 0.15s;
+}
+
+.mg-idioma__opcion + .mg-idioma__opcion {
+  border-left: 1px solid rgba(241, 229, 203, 0.35);
+}
+
+.mg-idioma__opcion:hover,
+.mg-idioma__opcion:focus-visible {
+  color: var(--mg-naranja);
+  opacity: 1;
+}
+
+.mg-idioma__opcion--activa,
+.mg-idioma__opcion--activa:hover {
+  background-color: var(--mg-naranja);
+  color: var(--mg-petroleo);
+  opacity: 1;
+}
+
+/* Etiquetas de manual traducidas en las páginas en inglés */
+html[lang="en"] .md-typeset h1::before {
+  content: "MIGRATION / TECHNICAL MANUAL";
+}
+
+html[lang="en"] .mg-explora ~ h1::before {
+  content: "MIGRATION / WELCOME";
+}

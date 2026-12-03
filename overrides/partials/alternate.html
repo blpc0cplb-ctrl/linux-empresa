@@ -1,0 +1,16 @@
+{#-
+  Selector de idioma de Migration.
+  Sustituye el desplegable de Material por un interruptor ES | EN
+  siempre visible en la cabecera. Cada enlace lleva a la misma página
+  en el otro idioma (los enlaces los calcula el plugin i18n).
+-#}
+<nav class="md-header__option mg-idioma" aria-label="{{ lang.t('select.language') }}">
+  {% for alt in config.extra.alternate %}
+    {% set activo = alt.lang == config.theme.language %}
+    <a href="{{ alt.link | url }}" hreflang="{{ alt.lang }}" lang="{{ alt.lang }}"
+       class="mg-idioma__opcion{% if activo %} mg-idioma__opcion--activa{% endif %}"
+       title="{{ alt.name }}"{% if activo %} aria-current="true"{% endif %}>
+      {{ alt.lang | upper }}
+    </a>
+  {% endfor %}
+</nav>

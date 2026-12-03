@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{#-
+  Índice de búsqueda en inglés: las páginas en inglés cargan
+  en/search/search_index.json en lugar del índice en español.
+  El índice se separa al compilar (hooks/buscador_idioma.py).
+-#}
+{% block extrahead %}
+  {{ super() }}
+  {% if config.theme.language == "en" %}
+    <script>
+      (function () {
+        var abrir = XMLHttpRequest.prototype.open;
+        XMLHttpRequest.prototype.open = function (metodo, url) {
+          var ruta = String(url);
+          if (/\/search\/search_index\.json$/.test(ruta) && ruta.indexOf("/en/search/") === -1) {
+            arguments[1] = ruta.replace(/search\/search_index\.json$/, "en/search/search_index.json");
+          }
+          return abrir.apply(this, arguments);
+        };
+      })();
+    </script>
+  {% endif %}
+{% endblock %}
+
+{#-
+  Aviso para las páginas que todavía no tienen versión en inglés:
+  el plugin muestra el texto en español y aquí se avisa al lector.
+-#}
+{% block content %}
+  {% if i18n_page_locale and i18n_file_locale and i18n_page_locale != i18n_file_locale %}
+    <div class="admonition info mg-aviso-idioma">
+      <p class="admonition-title">Translation in progress</p>
+      <p>This page is not available in English yet, so it is shown in Spanish.</p>
+    </div>
+  {% endif %}
+  {{ super() }}
+{% endblock %}
